@@ -1,4 +1,3 @@
-
 import { useEffect, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -46,12 +45,15 @@ export function useWorkAnimation(
       const projectMoveDuration = 1.05;
       const pauseDuration = 0;
 
-      const totalDuration =
+      const contentDuration =
         entryDuration +
         (groupCount > 0
           ? introMoveDuration +
             (groupCount - 1) * (projectMoveDuration + pauseDuration)
           : 0);
+
+      const exitDuration = 1.3;
+      const totalDuration = contentDuration + exitDuration;
 
       const getTravelDistance = () =>
         Math.max(0, track.scrollWidth - viewport.clientWidth);
@@ -157,8 +159,7 @@ export function useWorkAnimation(
           timeline.to(
             track,
             {
-              x: () =>
-                -((getTravelDistance() * (groupIndex + 1)) / groupCount),
+              x: () => -((getTravelDistance() * (groupIndex + 1)) / groupCount),
               duration: moveDuration,
               ease: "none",
             },
@@ -174,6 +175,14 @@ export function useWorkAnimation(
           }
         }
       }
+
+      timeline.to(
+        {},
+        {
+          duration: exitDuration,
+        },
+        contentDuration,
+      );
 
       let touchStartX = 0;
       let touchStartY = 0;
@@ -229,8 +238,7 @@ export function useWorkAnimation(
         if (!touchAxis) {
           if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 8) return;
 
-          touchAxis =
-            Math.abs(deltaX) > Math.abs(deltaY) ? "x" : "y";
+          touchAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "x" : "y";
         }
 
         if (touchAxis !== "x") return;

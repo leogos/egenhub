@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header/Header";
 import "../styles/globals.css";
 
+
 const manrope = localFont({
   src: "../../public/fonts/Manrope-VariableFont_wght.ttf",
   variable: "--font-manrope",
