@@ -60,28 +60,30 @@
 .eyebrow {
   display: inline-block;
   color: #b6ff32;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-  line-height: 1.4;
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  letter-spacing: var(--font-label-letter-spacing);
+  line-height: var(--font-label-line-height);
   text-transform: uppercase;
 }
 
 .hero-title {
   max-width: 720px;
   margin: 25px 0 20px;
-  font-size: clamp(46px, 5.7vw, 76px);
-  font-weight: 700;
-  letter-spacing: -0.075em;
-  line-height: 0.99;
+  font-size: var(--font-display-size);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--font-display-letter-spacing);
+  line-height: var(--font-display-line-height);
 }
 
 .hero-description {
   max-width: 530px;
   margin: 0;
   color: #b7c1bc;
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: var(--font-body-small-size);
+  font-weight: var(--font-body-small-weight);
+  line-height: var(--font-body-small-line-height);
+  letter-spacing: var(--font-body-small-letter-spacing);
 }
 
 .hero-actions {
@@ -149,17 +151,20 @@
 .benefit-item h2 {
   margin: 0 0 5px;
   color: #f1f5f2;
-  font-size: 16px;
-  font-weight: 650;
-  letter-spacing: -0.035em;
+  font-size: var(--font-h4-size);
+  font-weight: var(--font-h4-weight);
+  line-height: var(--font-h4-line-height);
+  letter-spacing: var(--font-h4-letter-spacing);
 }
 
 .benefit-item p {
   max-width: 230px;
   margin: 0;
   color: #aab5af;
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: var(--font-body-small-size);
+  font-weight: var(--font-body-small-weight);
+  line-height: var(--font-body-small-line-height);
+  letter-spacing: var(--font-body-small-letter-spacing);
 }
 
 .packages-section {
@@ -177,10 +182,10 @@
 
 .packages-heading h2 {
   margin: 12px 0 0;
-  font-size: clamp(30px, 3.2vw, 43px);
-  font-weight: 680;
-  letter-spacing: -0.065em;
-  line-height: 1.1;
+  font-size: var(--font-h2-size);
+  font-weight: var(--font-h2-weight);
+  letter-spacing: var(--font-h2-letter-spacing);
+  line-height: var(--font-h2-line-height);
 }
 
 .packages-grid {
@@ -279,9 +284,10 @@
 
 .package-number {
   color: #b6ff32;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line-height);
+  letter-spacing: var(--font-label-letter-spacing);
 }
 
 .package-icon {
@@ -298,37 +304,42 @@
   border-radius: 30px;
   background: #b6ff32;
   color: #11190e;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line-height);
+  letter-spacing: var(--font-label-letter-spacing);
   text-transform: uppercase;
 }
 
 .package-label {
   margin-top: 18px;
   color: #aebbb3;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line-height);
+  letter-spacing: var(--font-label-letter-spacing);
   text-transform: uppercase;
 }
 
 .package-card h3 {
   position: relative;
   z-index: 1;
-  margin: 10px 0 10px;
+  margin: 10px 0;
   color: #f1f5f2;
-  font-size: clamp(20px, 1.8vw, 24px);
-  font-weight: 680;
-  letter-spacing: -0.055em;
-  line-height: 1.2;
+  font-size: var(--font-h3-size);
+  font-weight: var(--font-h3-weight);
+  letter-spacing: var(--font-h3-letter-spacing);
+  line-height: var(--font-h3-line-height);
 }
 
 .package-description {
   min-height: 54px;
   margin: 0;
   color: #b7c1bc;
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: var(--font-body-small-size);
+  font-weight: var(--font-body-small-weight);
+  line-height: var(--font-body-small-line-height);
+  letter-spacing: var(--font-body-small-letter-spacing);
 }
 
 .package-price {
@@ -340,21 +351,27 @@
 
 .price-dash {
   color: #f1f5f2;
-  font-size: 27px;
-  font-weight: 500;
+  font-size: var(--font-h3-size);
+  font-weight: var(--font-h3-weight);
+  line-height: var(--font-h3-line-height);
+  letter-spacing: var(--font-h3-letter-spacing);
 }
 
 .package-price strong {
   color: #b6ff32;
-  font-size: 30px;
-  font-weight: 750;
-  letter-spacing: -0.055em;
+  font-size: var(--font-h3-size);
+  font-weight: var(--font-h3-weight);
+  line-height: var(--font-h3-line-height);
+  letter-spacing: var(--font-h3-letter-spacing);
 }
 
 .package-payment {
   margin-top: 4px;
   color: #b7c1bc;
-  font-size: 12px;
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line-height);
+  letter-spacing: var(--font-caption-letter-spacing);
 }
 
 .package-divider {
@@ -366,9 +383,10 @@
 .features-label {
   margin-bottom: 13px;
   color: #9eaaa3;
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 0.12em;
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line-height);
+  letter-spacing: var(--font-label-letter-spacing);
   text-transform: uppercase;
 }
 
@@ -385,8 +403,10 @@
   align-items: flex-start;
   gap: 10px;
   color: #d3dcd6;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: var(--font-body-small-size);
+  font-weight: var(--font-body-small-weight);
+  line-height: var(--font-body-small-line-height);
+  letter-spacing: var(--font-body-small-letter-spacing);
 }
 
 .package-features li svg {
@@ -418,18 +438,20 @@
 .contact-section h2 {
   max-width: 700px;
   margin: 15px auto;
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 700;
-  letter-spacing: -0.065em;
-  line-height: 1.08;
+  font-size: var(--font-h2-size);
+  font-weight: var(--font-h2-weight);
+  letter-spacing: var(--font-h2-letter-spacing);
+  line-height: var(--font-h2-line-height);
 }
 
 .contact-section p {
   max-width: 540px;
   margin: 0 auto 25px;
   color: #aebbb3;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-body-letter-spacing);
 }
 
 @media (min-width: 1500px) {
@@ -450,10 +472,6 @@
 
   .hero-inner {
     grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
-  }
-
-  .hero-title {
-    font-size: clamp(44px, 6vw, 64px);
   }
 
   .benefit-item {
@@ -495,8 +513,8 @@
   }
 
   .hero-visual {
-    
-    order: -1;width: min(100%, 570px);
+    order: -1;
+    width: min(100%, 570px);
     margin: -5px auto -25px;
     transform: none;
   }
@@ -516,17 +534,9 @@
     padding: 10px 18px;
   }
 
-  .benefit-item p {
-    font-size: 12px;
-  }
-
   .packages-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-  }
-
-  .package-card h3 {
-    font-size: 21px;
   }
 }
 
@@ -535,13 +545,8 @@
     padding: 65px 20px 0;
   }
 
-  .hero-title {
-    margin-top: 20px;
-    font-size: clamp(42px, 12vw, 58px);
-  }
-
   .hero-description {
-    font-size: 14px;
+    font-size: var(--font-body-small-size);
   }
 
   .hero-actions {
@@ -588,10 +593,6 @@
     margin: 0 2px 24px;
   }
 
-  .packages-heading h2 {
-    font-size: 32px;
-  }
-
   .packages-grid {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -603,10 +604,6 @@
 
   .package-description {
     min-height: 0;
-  }
-
-  .package-price strong {
-    font-size: 29px;
   }
 
   .contact-section {

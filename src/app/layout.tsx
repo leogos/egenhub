@@ -5,9 +5,9 @@ import { Header } from "@/components/layout/Header/Header";
 import "../styles/globals.css";
 
 
-const manrope = localFont({
-  src: "../../public/fonts/Manrope-VariableFont_wght.ttf",
-  variable: "--font-manrope",
+const outfit = localFont({
+  src: "../../public/fonts/Outfit-VariableFont_wght.ttf",
+  variable: "--font-outfit",
   weight: "100 900",
   display: "swap",
 });
@@ -23,7 +23,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={outfit.variable}>
       <body>
         <div className="site-shell" data-site-shell>
           <Header />

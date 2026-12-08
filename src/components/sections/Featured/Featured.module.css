@@ -92,20 +92,16 @@
   transition-delay: 340ms;
 }
 
-.featured-number,
-.featured-infinity {
+.featured-number {
   display: inline-block;
   width: fit-content;
-  font-size: clamp(3rem, 5.5vw, 5.25rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.065em;
-  font-variant-numeric: tabular-nums;
-}
-
-.featured-number {
   color: var(--color-text);
-  text-shadow: 0 0 28px rgba(183, 255, 60, 0.08);
+  font-size: var(--font-display-size);
+  font-weight: var(--font-display-weight);
+  line-height: var(--font-display-line-height);
+  letter-spacing: var(--font-display-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 28px rgb(183 255 60 / 8%);
 }
 
 .featured-infinity {
@@ -125,10 +121,10 @@
 
 .featured-label {
   color: var(--color-text-muted);
-  font-size: clamp(0.875rem, 1.2vw, 1.125rem);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-body-letter-spacing);
 }
 
 .featured-stat[data-visible="true"] .featured-infinity {
@@ -155,63 +151,39 @@
   transform: translateY(0);
 }
 
-
 .featured-value {
   display: flex;
   align-items: baseline;
   justify-content: center;
   gap: 2px;
+  font-size: var(--font-display-size);
+  font-weight: var(--font-display-weight);
+  line-height: var(--font-display-line-height);
+  letter-spacing: var(--font-display-letter-spacing);
 }
 
 .featured-symbol {
   display: inline-block;
   color: var(--color-text);
-  font-size: clamp(3rem, 5.5vw, 5.25rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.065em;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
   transform-origin: center;
   will-change: transform, opacity;
+  font-variant-numeric: tabular-nums;
 }
 
 .featured-percent {
-  display: block;
-  width: 0.72em;
-  height: 0.85em;
-  overflow: visible;
-}
-
-
-.featured-value {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 2px;
-  font-size: clamp(3rem, 5.5vw, 5.25rem);
-}
-
-.featured-symbol {
-  display: inline-block;
-  color: var(--color-text);
-  font-size: clamp(3rem, 5.5vw, 5.25rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.065em;
-  transform-origin: center;
-  will-change: transform, opacity;
-}
-
-.featured-percent {
-  display: block;
   position: relative;
   top: 3px;
+  display: block;
   flex: none;
   width: 0.72em;
   height: 0.81em;
   align-self: center;
   overflow: visible;
 }
-
 
 @keyframes featured-gradient-flow {
   from {

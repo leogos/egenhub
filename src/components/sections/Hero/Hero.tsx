@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef } from "react";
@@ -89,10 +90,8 @@ export function Hero() {
         </h2>
 
         <p className={styles.description}>
-          <span>
-            Strateji, tasarım ve teknolojinin bir bütün olarak çalıştığı
-          </span>
-          <span>markalar, platformlar ve dijital deneyimler tasarlıyoruz.</span>
+          Strateji, tasarım ve teknolojinin bir bütün olarak çalıştığı markalar,
+          platformlar ve dijital deneyimler tasarlıyoruz.
         </p>
 
         <div className={styles["hero-actions"]}>
