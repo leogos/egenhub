@@ -133,11 +133,12 @@ function ArrowIcon() {
 
 export function Customers() {
   const sectionRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useCustomersParticles(stageRef, canvasRef);
-  useCustomersAnimation(sectionRef, stageRef);
+  useCustomersAnimation(sectionRef, pinRef, stageRef);
 
   const reversedCustomers = [...customers].reverse();
 
@@ -148,50 +149,60 @@ export function Customers() {
       className={styles["customers-section"]}
       aria-labelledby="customers-heading"
     >
-      <div ref={stageRef} className={styles["customers-stage"]}>
-        <canvas
-          ref={canvasRef}
-          className={styles["customers-particles"]}
-          aria-hidden="true"
-        />
+      <div
+        ref={pinRef}
+        className={styles["customers-pin"]}
+        data-customers-pin
+      >
+        <div
+          ref={stageRef}
+          className={styles["customers-stage"]}
+          data-customers-stage
+        >
+          <canvas
+            ref={canvasRef}
+            className={styles["customers-particles"]}
+            aria-hidden="true"
+          />
 
-        <div className={styles["customers-container"]}>
-          <header
-            className={styles["customers-header"]}
-            data-customers-header
-          >
-            <span className={styles["customers-eyebrow"]}>
-              SEÇİLMİŞ İŞLER
-            </span>
-
-            <h2
-              id="customers-heading"
-              className={styles["customers-title"]}
+          <div className={styles["customers-container"]}>
+            <header
+              className={styles["customers-header"]}
+              data-customers-header
             >
-              Tamamlanmış Projeler
-            </h2>
+              <span className={styles["customers-eyebrow"]}>
+                SEÇİLMİŞ İŞLER
+              </span>
 
-            <p className={styles["customers-description"]}>
-              eGenHub tarafından geliştirilmiş tüm işlere göz atın.
-            </p>
-          </header>
+              <h2
+                id="customers-heading"
+                className={styles["customers-title"]}
+              >
+                Tamamlanmış Projeler
+              </h2>
 
-          <div className={styles["customers-marquees"]}>
-            <CustomerMarquee items={customers} direction="right" />
-            <CustomerMarquee items={reversedCustomers} direction="left" />
-          </div>
+              <p className={styles["customers-description"]}>
+                eGenHub tarafından geliştirilmiş tüm işlere göz atın.
+              </p>
+            </header>
 
-          <div className={styles["customers-cta"]} data-customers-cta>
-            <ButtonLink
-              href="#contact"
-              variant="primary"
-              theme="lime"
-              size="md"
-              icon={<ArrowIcon />}
-              iconPosition="end"
-            >
-              Birlikte Çalışalım
-            </ButtonLink>
+            <div className={styles["customers-marquees"]}>
+              <CustomerMarquee items={customers} direction="right" />
+              <CustomerMarquee items={reversedCustomers} direction="left" />
+            </div>
+
+            <div className={styles["customers-cta"]} data-customers-cta>
+              <ButtonLink
+                href="#contact"
+                variant="primary"
+                theme="lime"
+                size="md"
+                icon={<ArrowIcon />}
+                iconPosition="end"
+              >
+                Birlikte Çalışalım
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </div>

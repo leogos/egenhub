@@ -45,7 +45,7 @@ function PlusIcon() {
 export function FAQ() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState<number | null>(0);
+   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useFAQAnimation(sectionRef, stageRef);
 

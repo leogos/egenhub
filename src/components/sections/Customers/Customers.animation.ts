@@ -217,16 +217,16 @@ export function useCustomersParticles(
 
 export function useCustomersAnimation(
   sectionRef: RefObject<HTMLElement | null>,
+  pinRef: RefObject<HTMLDivElement | null>,
   stageRef: RefObject<HTMLDivElement | null>,
 ) {
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    const stage = stageRef.current;
     const workStage = document.querySelector<HTMLElement>(
       "[data-work-stage]",
     );
 
-    if (!section || !stage || !workStage) return;
+    if (!section || !workStage) return;
 
     const previousMarginTop = section.style.marginTop;
     const reducedMotion = window.matchMedia(
@@ -241,9 +241,49 @@ export function useCustomersAnimation(
       };
     }
 
+    let refreshFrame = 0;
+
     const syncWorkOverlap = () => {
       section.style.marginTop = `-${workStage.offsetHeight}px`;
     };
+
+    const refreshOverlap = () => {
+      syncWorkOverlap();
+
+      window.cancelAnimationFrame(refreshFrame);
+
+      refreshFrame = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    };
+
+    syncWorkOverlap();
+
+    const resizeObserver = new ResizeObserver(refreshOverlap);
+    resizeObserver.observe(workStage);
+
+    window.addEventListener("resize", refreshOverlap, {
+      passive: true,
+    });
+
+    return () => {
+      window.cancelAnimationFrame(refreshFrame);
+      window.removeEventListener("resize", refreshOverlap);
+      resizeObserver.disconnect();
+      section.style.marginTop = previousMarginTop;
+    };
+  }, [sectionRef]);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const pin = pinRef.current;
+    const stage = stageRef.current;
+
+    if (!section || !pin || !stage) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
 
     const header = stage.querySelector<HTMLElement>(
       "[data-customers-header]",
@@ -254,10 +294,6 @@ export function useCustomersAnimation(
     );
 
     const cta = stage.querySelector<HTMLElement>("[data-customers-cta]");
-
-    if (!rows.length) return;
-
-    syncWorkOverlap();
 
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
@@ -274,11 +310,9 @@ export function useCustomersAnimation(
       timeline.fromTo(
         stage,
         {
-          yPercent: 100,
           clipPath: "inset(12% 0 0 0 round 28px)",
         },
         {
-          yPercent: 0,
           clipPath: "inset(0% 0 0 0 round 0px)",
           duration: 1,
           ease: "none",
@@ -290,11 +324,9 @@ export function useCustomersAnimation(
         timeline.fromTo(
           header,
           {
-            y: 32,
             autoAlpha: 0,
           },
           {
-            y: 0,
             autoAlpha: 1,
             duration: 0.75,
             ease: "power3.out",
@@ -303,59 +335,19 @@ export function useCustomersAnimation(
         );
       }
 
-      rows.forEach((row, index) => {
+      rows.forEach((row) => {
         const cards = Array.from(
           row.querySelectorAll<HTMLElement>("[data-customers-card]"),
         );
 
-        const logos = Array.from(
-          row.querySelectorAll<HTMLElement>("[data-customers-logo]"),
-        );
-
-        const contents = Array.from(
-          row.querySelectorAll<HTMLElement>("[data-customers-content]"),
-        );
-
-        const direction = index === 0 ? -1 : 1;
-
         timeline.fromTo(
           cards,
           {
-            y: 18,
             autoAlpha: 0,
           },
           {
-            y: 0,
             autoAlpha: 1,
             duration: 0.8,
-            stagger: 0.025,
-            ease: "power3.out",
-          },
-          0.08,
-        );
-
-        timeline.fromTo(
-          logos,
-          {
-            x: () => direction * window.innerWidth * 0.16,
-          },
-          {
-            x: 0,
-            duration: 0.85,
-            stagger: 0.025,
-            ease: "power3.out",
-          },
-          0.08,
-        );
-
-        timeline.fromTo(
-          contents,
-          {
-            x: () => -direction * window.innerWidth * 0.16,
-          },
-          {
-            x: 0,
-            duration: 0.85,
             stagger: 0.025,
             ease: "power3.out",
           },
@@ -367,11 +359,9 @@ export function useCustomersAnimation(
         timeline.fromTo(
           cta,
           {
-            y: 24,
             autoAlpha: 0,
           },
           {
-            y: 0,
             autoAlpha: 1,
             duration: 0.65,
             ease: "power3.out",
@@ -379,38 +369,26 @@ export function useCustomersAnimation(
           0.28,
         );
       }
+
+      ScrollTrigger.create({
+        id: "customers-hold",
+        trigger: section,
+        start: "bottom bottom",
+        end: () => `+=${window.innerHeight}`,
+        pin,
+        pinSpacing: false,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      });
     }, section);
 
-    let refreshFrame = 0;
-
-    const refreshOverlap = () => {
-      syncWorkOverlap();
-
-      window.cancelAnimationFrame(refreshFrame);
-
-      refreshFrame = window.requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
-    };
-
-    const resizeObserver = new ResizeObserver(refreshOverlap);
-    resizeObserver.observe(workStage);
-
-    window.addEventListener("resize", refreshOverlap, {
-      passive: true,
-    });
-
-    refreshFrame = window.requestAnimationFrame(() => {
+    const refreshFrame = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
 
     return () => {
       window.cancelAnimationFrame(refreshFrame);
-      window.removeEventListener("resize", refreshOverlap);
-      resizeObserver.disconnect();
-
       context.revert();
-      section.style.marginTop = previousMarginTop;
     };
-  }, [sectionRef, stageRef]);
+  }, [sectionRef, pinRef, stageRef]);
 }

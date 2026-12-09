@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useLayoutEffect, type RefObject } from "react";
+import { useEffect, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -11,39 +10,17 @@ export function useFAQAnimation(
   sectionRef: RefObject<HTMLElement | null>,
   stageRef: RefObject<HTMLDivElement | null>,
 ) {
-  useLayoutEffect(() => {
+  useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
 
-    const customersStage = document.querySelector<HTMLElement>(
-      "[data-customers-stage]",
-    );
+    if (!section || !stage) return;
 
-    if (!section || !stage || !customersStage) return;
-
-    const previousMarginTop = section.style.marginTop;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-
-    if (reducedMotion.matches) {
-      section.style.marginTop = "0px";
-
-      return () => {
-        section.style.marginTop = previousMarginTop;
-      };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
     }
 
-    const syncCustomersOverlap = () => {
-      section.style.marginTop = `-${customersStage.offsetHeight}px`;
-    };
-
-    syncCustomersOverlap();
-
-    const header = stage.querySelector<HTMLElement>(
-      "[data-faq-header]",
-    );
+    const header = stage.querySelector<HTMLElement>("[data-faq-header]");
 
     const items = Array.from(
       stage.querySelectorAll<HTMLElement>("[data-faq-item]"),
@@ -64,11 +41,9 @@ export function useFAQAnimation(
       timeline.fromTo(
         stage,
         {
-          y: () => window.innerHeight,
           clipPath: "inset(12% 0 0 0 round 28px)",
         },
         {
-          y: 0,
           clipPath: "inset(0% 0 0 0 round 0px)",
           duration: 1,
           ease: "none",
@@ -112,33 +87,13 @@ export function useFAQAnimation(
       }
     }, section);
 
-    const resizeObserver = new ResizeObserver(() => {
-      syncCustomersOverlap();
-      ScrollTrigger.refresh();
-    });
-
-    resizeObserver.observe(customersStage);
-
-    const handleResize = () => {
-      syncCustomersOverlap();
-      ScrollTrigger.refresh();
-    };
-
-    window.addEventListener("resize", handleResize, {
-      passive: true,
-    });
-
     const refreshFrame = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
 
     return () => {
       window.cancelAnimationFrame(refreshFrame);
-      window.removeEventListener("resize", handleResize);
-      resizeObserver.disconnect();
-
       context.revert();
-      section.style.marginTop = previousMarginTop;
     };
   }, [sectionRef, stageRef]);
 }

@@ -5,7 +5,12 @@
   z-index: 4;
   width: 100%;
   min-height: 100svh;
-  background: #f3f4ef;
+  background: transparent;
+}
+
+.customers-pin {
+  position: relative;
+  width: 100%;
 }
 
 .customers-stage {
@@ -50,20 +55,20 @@
 .customers-eyebrow {
   display: inline-block;
   color: #526b32;
-  font-size: clamp(0.68rem, 1.2svh, 0.875rem);
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line-height);
+  letter-spacing: var(--font-label-letter-spacing);
   text-transform: uppercase;
 }
 
 .customers-title {
   margin-top: clamp(0.5rem, 1.5svh, 0.875rem);
   color: #101820;
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.055em;
+  font-size: var(--font-h1-size);
+  font-weight: var(--font-h1-weight);
+  line-height: var(--font-h1-line-height);
+  letter-spacing: var(--font-h1-letter-spacing);
   text-wrap: balance;
 }
 
@@ -71,10 +76,10 @@
   max-width: 620px;
   margin: clamp(0.5rem, 1.5svh, 1rem) auto 0;
   color: #626a63;
-  font-size: clamp(0.875rem, 1.4vw, 1.125rem);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.015em;
+  font-size: var(--font-body-large-size);
+  font-weight: var(--font-body-large-weight);
+  line-height: var(--font-body-large-line-height);
+  letter-spacing: var(--font-body-large-letter-spacing);
 }
 
 .customers-marquees {
@@ -170,17 +175,18 @@
 
 .customer-name {
   color: #17221b;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  font-size: var(--font-body-small-size);
+  font-weight: var(--font-body-small-weight);
+  line-height: var(--font-body-small-line-height);
+  letter-spacing: var(--font-body-small-letter-spacing);
 }
 
 .customer-category {
   color: #727a70;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line-height);
+  letter-spacing: var(--font-caption-letter-spacing);
 }
 
 .customers-cta {
@@ -251,10 +257,6 @@
     margin-bottom: clamp(0.875rem, 2.5svh, 1.5rem);
   }
 
-  .customers-title {
-    font-size: clamp(1.85rem, 4.5vw, 3.5rem);
-  }
-
   .customers-marquees {
     gap: clamp(0.5rem, 1.5svh, 1rem);
   }
@@ -285,12 +287,10 @@
 
   .customers-title {
     margin-top: 0.4rem;
-    font-size: clamp(1.6rem, 3.5vw, 2.25rem);
   }
 
   .customers-description {
     margin-top: 0.4rem;
-    font-size: 0.875rem;
   }
 
   .customers-marquees {

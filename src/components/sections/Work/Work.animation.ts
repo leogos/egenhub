@@ -52,7 +52,7 @@ export function useWorkAnimation(
             (groupCount - 1) * (projectMoveDuration + pauseDuration)
           : 0);
 
-      const exitDuration = 1.3;
+      const exitDuration = 1;
       const totalDuration = contentDuration + exitDuration;
 
       const getTravelDistance = () =>
