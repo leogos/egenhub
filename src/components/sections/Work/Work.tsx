@@ -4,50 +4,36 @@
 import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/Button/Button";
+import type { Locale } from "@/i18n/config";
+import type { WorkContent } from "@/i18n/dictionaries/types";
 import { useFeaturedParticles } from "../Featured/Featured.animation";
 import { useWorkAnimation } from "./Work.animation";
 import styles from "./Work.module.css";
 
-const projects = [
+const projectMedia = [
   {
-    title: "Web Tasarımı & Geliştirme",
-    description:
-      "Markaların ihtiyaçlarına uygun, kullanıcı odaklı ve performans odaklı web siteleri tasarlayıp geliştiriyoruz.",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "",
-    href: "/",
   },
   {
-    title: "Marka ve Kimlik Tasarımı",
-    description:
-      "Oluşturulan anlamlı görsel kimliklerle tutarlı ve tanınabilir dijital varlık yaratıyoruz.",
     image:
       "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "",
-    href: "/",
   },
   {
-    title: "Sosyal Medya Yönetimi",
-    description:
-      "Markaların sosyal medya platformlarında etkili içerik stratejileri geliştiriyor ve uyguluyoruz.",
     image:
       "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "",
-    href: "/",
   },
   {
-    title: "Etkileşimli Deneyimler",
-    description:
-      "Markaların dijital dünyada öne çıkmasını sağlayan yaratıcı ve etkili etkileşimli deneyimler tasarlıyoruz.",
     image:
       "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "",
-    href: "/",
   },
 ];
 
-const workItemCount = projects.length + 1;
+const workItemCount = projectMedia.length + 1;
 
 function ArrowIcon() {
   return (
@@ -63,7 +49,12 @@ function ArrowIcon() {
   );
 }
 
-export function Work() {
+type WorkProps = {
+  lang: Locale;
+  content: WorkContent;
+};
+
+export function Work({ lang, content }: WorkProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -73,6 +64,12 @@ export function Work() {
   useFeaturedParticles(stageRef, canvasRef);
 
   useWorkAnimation(sectionRef, viewportRef, trackRef, workItemCount);
+
+  const projects = projectMedia.map((media, index) => ({
+    ...media,
+    ...content.projects[index],
+    href: `/${lang}`,
+  }));
 
   return (
     <section
@@ -107,13 +104,11 @@ export function Work() {
                   data-work-content
                 >
                   <h2 id="work-heading" className={styles["work-intro-title"]}>
-                    Hizmetler
+                    {content.heading}
                   </h2>
 
                   <p className={styles["work-intro-description"]}>
-                    eGenHub olarak web tasarımı, marka ve kimlik dizaynı, sosyal
-                    medya yönetimi gibi alanlarda markanıza özel çözümler
-                    sunuyoruz.
+                    {content.description}
                   </p>
                 </div>
               </article>
@@ -149,7 +144,10 @@ export function Work() {
                         theme="lime"
                         size="md"
                         icon={<ArrowIcon />}
-                        aria-label={`Explore ${project.title}`}
+                        aria-label={content.exploreProject.replace(
+                          "{title}",
+                          project.title,
+                        )}
                         className={
                           index === projects.length - 1
                             ? styles["work-arrow-button-hidden"]
@@ -192,7 +190,7 @@ export function Work() {
                           iconPosition="end"
                           className={styles["work-project-cta"]}
                         >
-                          Explore all projects
+                          {content.allProjects}
                         </ButtonLink>
                       )}
                     </div>

@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ButtonLink } from "@/components/ui/Button/Button";
+import type { FeaturedContent } from "@/i18n/dictionaries/types";
 import {
   useFeaturedCounters,
   useFeaturedParticles,
@@ -13,7 +14,11 @@ import styles from "./Featured.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function Featured() {
+type FeaturedProps = {
+  content: FeaturedContent;
+};
+
+export function Featured({ content }: FeaturedProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -212,7 +217,7 @@ export function Featured() {
 
       <div className={styles["featured-container"]} data-featured-content>
         <h2 id="featured-title" className={styles["visually-hidden"]}>
-          eGenHub hakkında öne çıkanlar
+          {content.heading}
         </h2>
 
         <ul className={styles["featured-stats"]}>
@@ -223,7 +228,7 @@ export function Featured() {
                 data-counter
                 data-target="150"
                 data-suffix=""
-                aria-label="150 üzeri"
+                aria-label={content.stats[0].valueLabel}
               >
                 0
               </span>
@@ -236,7 +241,7 @@ export function Featured() {
               </span>
             </div>
             <span className={styles["featured-label"]}>
-              Proje Deneyimi
+              {content.stats[0].label}
             </span>
           </li>
 
@@ -247,7 +252,7 @@ export function Featured() {
                 data-counter
                 data-target="20"
                 data-suffix=""
-                aria-label="20 üzeri"
+                aria-label={content.stats[1].valueLabel}
               >
                 0
               </span>
@@ -260,7 +265,7 @@ export function Featured() {
               </span>
             </div>
             <span className={styles["featured-label"]}>
-              Farklı Sektör
+              {content.stats[1].label}
             </span>
           </li>
 
@@ -271,7 +276,7 @@ export function Featured() {
                 data-counter
                 data-target="360"
                 data-suffix=""
-                aria-label="360 derece"
+                aria-label={content.stats[2].valueLabel}
               >
                 0
               </span>
@@ -284,7 +289,7 @@ export function Featured() {
               </span>
             </div>
             <span className={styles["featured-label"]}>
-              Dijital Çözüm
+              {content.stats[2].label}
             </span>
           </li>
 
@@ -295,7 +300,7 @@ export function Featured() {
                 data-counter
                 data-target="100"
                 data-suffix=""
-                aria-label="yüzde 100"
+                aria-label={content.stats[3].valueLabel}
               >
                 0
               </span>
@@ -347,14 +352,14 @@ export function Featured() {
             </div>
 
             <span className={styles["featured-label"]}>
-              Özgün Yaklaşım
+              {content.stats[3].label}
             </span>
           </li>
 
           <li
             className={styles["featured-stat"]}
             data-featured-stat
-            aria-label="Sonsuz yaratıcı olasılık"
+            aria-label={content.stats[4].valueLabel}
           >
             <span
               className={styles["featured-infinity"]}
@@ -387,7 +392,7 @@ export function Featured() {
             </span>
 
             <span className={styles["featured-label"]}>
-              Yaratıcı Olasılık
+              {content.stats[4].label}
             </span>
           </li>
         </ul>
@@ -400,7 +405,7 @@ export function Featured() {
             size="lg"
             icon={<span aria-hidden="true">↗</span>}
           >
-            Projeleri Keşfet
+            {content.action}
           </ButtonLink>
         </div>
       </div>

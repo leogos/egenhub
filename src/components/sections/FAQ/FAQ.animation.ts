@@ -6,9 +6,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+export type FAQVariant = "transition" | "reveal";
+
 export function useFAQAnimation(
   sectionRef: RefObject<HTMLElement | null>,
   stageRef: RefObject<HTMLDivElement | null>,
+  variant: FAQVariant = "transition",
 ) {
   useEffect(() => {
     const section = sectionRef.current;
@@ -27,6 +30,63 @@ export function useFAQAnimation(
     );
 
     const context = gsap.context(() => {
+      if (variant === "reveal") {
+        const reveal = gsap.timeline({
+          scrollTrigger: {
+            id: "faq-reveal",
+            trigger: section,
+            start: "top 80%",
+            once: true,
+          },
+        });
+
+        reveal.fromTo(
+          stage,
+          {
+            clipPath: "inset(4% 0 0 0 round 28px)",
+          },
+          {
+            clipPath: "inset(0% 0 0 0 round 0px)",
+            duration: 0.9,
+            ease: "power3.out",
+          },
+          0,
+        );
+
+        if (header) {
+          reveal.fromTo(
+            header,
+            {
+              autoAlpha: 0,
+            },
+            {
+              autoAlpha: 1,
+              duration: 0.7,
+              ease: "power2.out",
+            },
+            0.1,
+          );
+        }
+
+        if (items.length) {
+          reveal.fromTo(
+            items,
+            {
+              autoAlpha: 0,
+            },
+            {
+              autoAlpha: 1,
+              duration: 0.6,
+              stagger: 0.06,
+              ease: "power2.out",
+            },
+            0.18,
+          );
+        }
+
+        return;
+      }
+
       const timeline = gsap.timeline({
         scrollTrigger: {
           id: "faq-transition",
@@ -95,5 +155,5 @@ export function useFAQAnimation(
       window.cancelAnimationFrame(refreshFrame);
       context.revert();
     };
-  }, [sectionRef, stageRef]);
+  }, [sectionRef, stageRef, variant]);
 }

@@ -16,6 +16,11 @@ type Particle = {
   phase: number;
 };
 
+type GlowSprite = {
+  canvas: HTMLCanvasElement;
+  size: number;
+};
+
 export function useCustomersParticles(
   stageRef: RefObject<HTMLDivElement | null>,
   canvasRef: RefObject<HTMLCanvasElement | null>,
@@ -41,9 +46,53 @@ export function useCustomersParticles(
     let rotation = 0;
 
     let particles: Particle[] = [];
+    let spriteRatio = 0;
 
     const lime = "#91bd3f";
     const dark = "#18221c";
+
+    const glowRadius = 2.5;
+    const maxGlowBlur = 18;
+    const glowSprites = new Map<string, GlowSprite[]>();
+
+    const createGlowSprites = (ratio: number) => {
+      glowSprites.clear();
+
+      [lime, dark].forEach((color) => {
+        const sprites: GlowSprite[] = [];
+
+        for (let blur = 0; blur <= maxGlowBlur; blur++) {
+          const padding = Math.ceil(glowRadius * ratio + blur * 1.5 + 2);
+          const deviceSize = padding * 2;
+          const sprite = document.createElement("canvas");
+
+          sprite.width = deviceSize;
+          sprite.height = deviceSize;
+
+          const spriteContext = sprite.getContext("2d");
+
+          if (spriteContext && blur > 0) {
+            spriteContext.fillStyle = color;
+            spriteContext.shadowColor = color;
+            spriteContext.shadowBlur = blur;
+            spriteContext.shadowOffsetX = deviceSize;
+            spriteContext.beginPath();
+            spriteContext.arc(
+              padding - deviceSize,
+              padding,
+              glowRadius * ratio,
+              0,
+              Math.PI * 2,
+            );
+            spriteContext.fill();
+          }
+
+          sprites.push({ canvas: sprite, size: deviceSize / ratio });
+        }
+
+        glowSprites.set(color, sprites);
+      });
+    };
 
     const createParticles = () => {
       const count = Math.min(
@@ -98,17 +147,32 @@ export function useCustomersParticles(
         const alpha = 0.2 + particle.z * 0.5;
         const color = index % 5 === 0 ? dark : lime;
 
+        const blurLevel = Math.min(
+          maxGlowBlur,
+          Math.round(particle.z * 10 + influence * 8),
+        );
+        const glow = glowSprites.get(color)?.[blurLevel];
+
+        if (glow && blurLevel > 0) {
+          context.globalAlpha =
+            alpha * Math.min(1, (radius * radius) / (glowRadius * glowRadius));
+          context.drawImage(
+            glow.canvas,
+            x - glow.size / 2,
+            y - glow.size / 2,
+            glow.size,
+            glow.size,
+          );
+        }
+
         context.beginPath();
         context.fillStyle = color;
         context.globalAlpha = alpha;
-        context.shadowColor = color;
-        context.shadowBlur = particle.z * 10 + influence * 8;
         context.arc(x, y, radius, 0, Math.PI * 2);
         context.fill();
       });
 
       context.globalAlpha = 1;
-      context.shadowBlur = 0;
     };
 
     const animate = () => {
@@ -128,6 +192,11 @@ export function useCustomersParticles(
       height = rect.height;
 
       if (!width || !height) return;
+
+      if (dpr !== spriteRatio) {
+        spriteRatio = dpr;
+        createGlowSprites(dpr);
+      }
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);

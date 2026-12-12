@@ -1,9 +1,17 @@
 import type { NextConfig } from "next";
+import {
+  getLocalizedRedirects,
+  getLocalizedRewrites,
+} from "./src/i18n/config";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  experimental: {
+    globalNotFound: true,
+  },
   partialPrefetching: true,
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
@@ -11,6 +19,12 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
     ],
+  },
+  async redirects() {
+    return getLocalizedRedirects();
+  },
+  async rewrites() {
+    return getLocalizedRewrites();
   },
 };
 

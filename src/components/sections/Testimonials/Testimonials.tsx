@@ -3,7 +3,8 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTestimonialsAnimation } from "./Testimonials.animation";
 import styles from "./Testimonials.module.css";
-import { featuredTestimonials as testimonials } from "./testimonials.data";
+import type { Testimonial } from "./testimonials.data";
+import type { TestimonialsContent } from "@/i18n/dictionaries/types";
 
 function getInitials(name: string) {
   const parts = name.split(" ");
@@ -24,7 +25,12 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   );
 }
 
-export function Testimonials() {
+type TestimonialsProps = {
+  content: TestimonialsContent;
+  testimonials: Testimonial[];
+};
+
+export function Testimonials({ content, testimonials }: TestimonialsProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -110,21 +116,21 @@ export function Testimonials() {
                 data-testimonials-header
               >
                 <span className={styles["testimonials-eyebrow"]}>
-                  MÜŞTERİ YORUMLARI
+                  {content.eyebrow}
                 </span>
 
                 <h2
                   id="testimonials-heading"
                   className={styles["testimonials-title"]}
                 >
-                  Birlikte çalıştıklarımız anlatıyor.
+                  {content.title}
                 </h2>
               </header>
 
               <div
                 className={styles["testimonials-list"]}
                 role="tablist"
-                aria-label="Müşteri yorumları"
+                aria-label={content.listLabel}
                 data-testimonials-list
               >
                 {testimonials.map((item, index) => {
@@ -291,7 +297,7 @@ export function Testimonials() {
                   <button
                     type="button"
                     className={styles["testimonials-arrow"]}
-                    aria-label="Önceki yorum"
+                    aria-label={content.previous}
                     onClick={() => goTo(activeIndex - 1)}
                   >
                     <ArrowIcon direction="left" />
@@ -300,7 +306,7 @@ export function Testimonials() {
                   <button
                     type="button"
                     className={styles["testimonials-arrow"]}
-                    aria-label="Sonraki yorum"
+                    aria-label={content.next}
                     onClick={() => goTo(activeIndex + 1)}
                   >
                     <ArrowIcon direction="right" />

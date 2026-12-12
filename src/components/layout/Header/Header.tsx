@@ -3,24 +3,59 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
 import { useHeaderMenuAnimation } from "./Header.animation";
-
-const menuItems = [
-  { number: "01", label: "The Studio" },
-  { number: "02", label: "What We Do" },
-  { number: "03", label: "Selected Work" },
-  { number: "04", label: "Contact" },
-];
+import { useHeaderScroll } from "./Header.scroll";
+import {
+  getLocalizedPath,
+  getRouteFromSlug,
+  defaultLocale,
+  hasLocale,
+  localeCookieName,
+  publishedLocales,
+  routeLocales,
+  type Locale,
+} from "@/i18n/config";
+import type { HeaderContent } from "@/i18n/dictionaries/types";
 
 const PANEL_COUNT = 6;
 
-export function Header() {
+type HeaderProps = {
+  lang: Locale;
+  content: HeaderContent;
+};
+
+function getLanguageHref(pathname: string, locale: Locale) {
+  const [currentLang, ...rest] = pathname.split("/").filter(Boolean);
+  const slug = `/${rest.join("/")}`;
+  const route = hasLocale(currentLang ?? "")
+    ? (getRouteFromSlug(slug, currentLang as Locale) ??
+      (routeLocales[slug] ? slug : undefined))
+    : undefined;
+
+  if (!route || !routeLocales[route]?.includes(locale)) return `/${locale}`;
+
+  return getLocalizedPath(locale, route);
+}
+
+function rememberLocale(locale: Locale) {
+  document.cookie = `${localeCookieName}=${locale}; path=/; max-age=31536000; samesite=lax`;
+}
+
+export function Header({ lang, content }: HeaderProps) {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const targetLocale =
+    publishedLocales.find((locale) => locale !== lang) ?? defaultLocale;
+  const targetHref = getLanguageHref(pathname, targetLocale);
+
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useHeaderMenuAnimation(menuRef, isOpen);
+  useHeaderScroll(headerRef, isOpen, pathname);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -43,6 +78,8 @@ export function Header() {
     const currentPaddingRight =
       Number.parseFloat(getComputedStyle(body).paddingRight) || 0;
 
+    html.dataset.menuOpen = "true";
+    html.style.setProperty("--menu-scrollbar-width", `${scrollbarWidth}px`);
     html.style.overflow = "hidden";
 
     body.style.position = "fixed";
@@ -111,6 +148,8 @@ export function Header() {
       document.removeEventListener("touchmove", handleTouchMove);
 
       html.style.overflow = previousHtmlOverflow;
+      html.style.removeProperty("--menu-scrollbar-width");
+      delete html.dataset.menuOpen;
 
       body.style.position = previousBodyPosition;
       body.style.top = previousBodyTop;
@@ -128,12 +167,12 @@ export function Header() {
 
   return (
     <>
-      <header className={styles["site-header"]}>
+      <header ref={headerRef} className={styles["site-header"]}>
         <div className={`container ${styles["site-header-inner"]}`}>
           <Link
             className={styles["site-brand"]}
-            href="/"
-            aria-label="eGenHub home"
+            href={`/${lang}`}
+            aria-label={content.homeLabel}
           >
             <span
               className={styles["site-brand-mark"]}
@@ -145,23 +184,47 @@ export function Header() {
             </span>
           </Link>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            className={styles["site-menu-toggle"]}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isOpen}
-            aria-controls="site-menu"
-            onClick={() => setIsOpen((current) => !current)}
-          >
-            <span className={styles["site-menu-icon"]} aria-hidden="true">
-              <span className={styles["site-menu-icon-line"]} />
-              <span className={styles["site-menu-icon-line"]} />
-            </span>
-            <span className={styles["site-menu-toggle-label"]}>
-              {isOpen ? "CLOSE" : "MENU"}
-            </span>
-          </button>
+          <div className={styles["site-header-actions"]}>
+            <Link
+              href={targetHref}
+              hrefLang={targetLocale}
+              lang={targetLocale}
+              className={styles["site-language-link"]}
+              aria-label={content.languageSwitchLabel}
+              onClick={() => rememberLocale(targetLocale)}
+            >
+              {targetLocale.toUpperCase()}
+            </Link>
+
+            <button
+              ref={toggleRef}
+              type="button"
+              className={styles["site-menu-toggle"]}
+              aria-label={isOpen ? content.closeMenu : content.openMenu}
+              aria-expanded={isOpen}
+              aria-controls="site-menu"
+              onClick={() => setIsOpen((current) => !current)}
+            >
+              <span className={styles["site-menu-icon"]} aria-hidden="true">
+                <span className={styles["site-menu-icon-line"]} />
+                <span className={styles["site-menu-icon-line"]} />
+              </span>
+              <span className={styles["site-menu-toggle-label"]}>
+                <span
+                  className={styles["site-menu-toggle-text"]}
+                  aria-hidden={isOpen}
+                >
+                  {content.menuLabel}
+                </span>
+                <span
+                  className={styles["site-menu-toggle-text"]}
+                  aria-hidden={!isOpen}
+                >
+                  {content.closeLabel}
+                </span>
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -171,7 +234,7 @@ export function Header() {
         ref={menuRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Main navigation"
+        aria-label={content.navigationLabel}
         aria-hidden={!isOpen}
         inert={!isOpen}
       >
@@ -191,12 +254,16 @@ export function Header() {
         >
           <nav
             className={styles["site-menu-navigation"]}
-            aria-label="Main navigation"
+            aria-label={content.navigationLabel}
           >
-            {menuItems.map((item) => (
+            {content.menuItems.map((item) => (
               <Link
                 key={item.number}
-                href="/"
+                href={
+                  item.route
+                    ? getLocalizedPath(lang, item.route)
+                    : `/${lang}`
+                }
                 className={styles["site-menu-link"]}
                 onClick={() => setIsOpen(false)}
               >

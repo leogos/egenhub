@@ -43,22 +43,24 @@ export function useServicesAnimation(
             delay: 0.15,
           });
 
-          gsap.from("[data-hero-visual]", {
-            x: 55,
-            opacity: 0,
-            scale: 0.92,
-            duration: 1.35,
-            ease: "power3.out",
-            delay: 0.25,
-          });
-
-          gsap.to(`.${styles["hero-glow"]}`, {
+          const glowTween = gsap.to(`.${styles["hero-glow"]}`, {
             scale: 1.18,
             opacity: 0.7,
             duration: 4,
             ease: "sine.inOut",
             yoyo: true,
             repeat: -1,
+            paused: true,
+          });
+
+          ScrollTrigger.create({
+            trigger: `.${styles["hero-section"]}`,
+            start: "top bottom",
+            end: "bottom top",
+            onToggle: (self) => {
+              if (self.isActive) glowTween.play();
+              else glowTween.pause();
+            },
           });
 
           gsap.from("[data-benefit]", {
@@ -103,6 +105,42 @@ export function useServicesAnimation(
             scrollTrigger: {
               trigger: `.${styles["packages-grid"]}`,
               start: "top 82%",
+            },
+          });
+
+          gsap.utils
+            .toArray<HTMLElement>("[data-package-card]", page)
+            .forEach((card) => {
+              ScrollTrigger.create({
+                trigger: card,
+                start: "top bottom",
+                end: "bottom top",
+                onToggle: (self) => {
+                  card.dataset.iconPlay = self.isActive ? "true" : "false";
+                },
+              });
+            });
+
+          gsap.from("[data-included-panel]", {
+            autoAlpha: 0,
+            clipPath: "inset(0 0 100% 0)",
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: `.${styles["included-section"]}`,
+              start: "top 85%",
+            },
+          });
+
+          gsap.from("[data-included-item]", {
+            autoAlpha: 0,
+            clipPath: "inset(0 0 100% 0)",
+            duration: 0.7,
+            stagger: 0.06,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: `.${styles["included-grid"]}`,
+              start: "top 88%",
             },
           });
 

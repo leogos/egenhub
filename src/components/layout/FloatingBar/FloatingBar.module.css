@@ -1,0 +1,342 @@
+.floating-bar {
+  --bar-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bar-compact: calc(100% - 6.75rem);
+
+  position: fixed;
+  z-index: 70;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem;
+  border-radius: 9999px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, calc(100% + 2rem));
+  transition:
+    transform 400ms var(--bar-ease),
+    opacity 250ms ease,
+    visibility 0s linear 400ms;
+}
+
+.floating-bar::before,
+.floating-bar::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.floating-bar::before {
+  background: var(--color-background);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-text) 8%, transparent);
+  clip-path: inset(0 var(--bar-compact) 0 0 round 9999px);
+  transition: clip-path 300ms var(--bar-ease);
+}
+
+.floating-bar::after {
+  box-shadow:
+    0 12px 32px color-mix(in srgb, var(--color-background) 70%, transparent),
+    0 0 24px color-mix(in srgb, var(--color-primary) 12%, transparent);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.floating-bar-icon {
+  position: relative;
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    color 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease,
+    translate 250ms var(--bar-ease),
+    scale 200ms ease,
+    opacity 200ms ease;
+}
+
+.floating-bar-icon svg {
+  transform-origin: 50% 50%;
+}
+
+.floating-bar-dot {
+  position: absolute;
+  top: 0.4375rem;
+  right: 0.4375rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-primary);
+  border-radius: 9999px;
+  box-shadow:
+    0 0 0 2px var(--color-background),
+    0 0 8px color-mix(in srgb, var(--color-primary) 60%, transparent);
+  pointer-events: none;
+}
+
+.floating-bar .floating-bar-quote {
+  --button-height: 2.75rem;
+  --button-padding-inline: 1.25rem;
+  --button-font-size: calc(var(--font-body-small-size) * 0.875);
+  --button-icon-size: 1rem;
+  --button-gap: 0.5rem;
+
+  flex: 0 0 auto;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--font-label-letter-spacing);
+  opacity: 0;
+  clip-path: inset(0 100% 0 0 round 9999px);
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    filter 180ms ease,
+    clip-path 300ms var(--bar-ease),
+    opacity 200ms ease;
+}
+
+.floating-bar .floating-bar-quote::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-text) 40%, transparent) 50%,
+    transparent 70%
+  );
+  content: "";
+  pointer-events: none;
+  transform: translateX(-120%);
+}
+
+.floating-bar .floating-bar-quote [class*="button-label"] {
+  text-box: trim-both cap alphabetic;
+}
+
+.floating-bar .floating-bar-quote svg {
+  transition: transform 250ms var(--bar-ease);
+}
+
+.floating-bar .floating-bar-quote:hover svg,
+.floating-bar .floating-bar-quote:focus-visible svg {
+  transform: translateX(3px);
+}
+
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition:
+    transform 500ms var(--bar-ease),
+    opacity 300ms ease,
+    visibility 0s linear 0s;
+}
+
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar::before {
+  clip-path: inset(0 0 0 0 round 9999px);
+  transition: clip-path 600ms var(--bar-ease) 220ms;
+}
+
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar::after {
+  opacity: 1;
+  transition: opacity 500ms ease 500ms;
+}
+
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar-icon {
+  opacity: 1;
+  scale: 1;
+  transition:
+    color 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease,
+    translate 250ms var(--bar-ease),
+    scale 450ms var(--bar-ease) var(--bar-delay, 0ms),
+    opacity 300ms ease var(--bar-delay, 0ms);
+}
+
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar-icon:nth-child(1) {
+  --bar-delay: 80ms;
+}
+
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar-icon:nth-child(2) {
+  --bar-delay: 160ms;
+}
+
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar-dot {
+  animation: floating-bar-breathe 2400ms ease-in-out 800ms infinite;
+}
+
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar .floating-bar-quote {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round 9999px);
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    filter 180ms ease,
+    clip-path 600ms var(--bar-ease) 300ms,
+    opacity 300ms ease 300ms;
+}
+
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar .floating-bar-quote::after {
+  animation: floating-bar-sweep 5200ms ease-in-out 1400ms infinite;
+}
+
+:global(html[data-page-loader]) .floating-bar {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.floating-bar-icon:hover {
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary) 60%, transparent);
+  translate: 0 -2px;
+}
+
+.floating-bar-icon:focus-visible {
+  color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 60%, transparent);
+}
+
+.floating-bar-phone:hover svg,
+.floating-bar-phone:focus-visible svg {
+  animation: floating-bar-ring 650ms ease-in-out;
+}
+
+.floating-bar-icon:focus-visible,
+.floating-bar .floating-bar-quote:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar .floating-bar-quote:hover::after {
+    animation: floating-bar-sweep-once 900ms ease-out;
+  }
+}
+
+@keyframes floating-bar-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes floating-bar-ring {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  20% {
+    transform: rotate(-14deg);
+  }
+
+  40% {
+    transform: rotate(12deg);
+  }
+
+  60% {
+    transform: rotate(-8deg);
+  }
+
+  80% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes floating-bar-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  22%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes floating-bar-sweep-once {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-bar,
+  :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar {
+    transform: translate(-50%, 0);
+    transition: opacity 150ms linear, visibility 0s linear 150ms;
+  }
+
+  :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar {
+    transition: opacity 150ms linear;
+  }
+
+  .floating-bar::before,
+  .floating-bar::after,
+  .floating-bar-icon,
+  .floating-bar .floating-bar-quote,
+  :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar::before,
+  :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar::after,
+  :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar-icon,
+  :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar .floating-bar-quote {
+    opacity: 1;
+    scale: 1;
+    clip-path: none;
+    transition: none;
+  }
+
+  .floating-bar-icon:hover {
+    translate: none;
+  }
+
+  .floating-bar .floating-bar-quote svg,
+  .floating-bar .floating-bar-quote:hover svg,
+  .floating-bar .floating-bar-quote:focus-visible svg {
+    transform: none;
+    transition: none;
+  }
+
+  .floating-bar-dot,
+  .floating-bar-phone:hover svg,
+  .floating-bar-phone:focus-visible svg,
+  :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar-dot {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .floating-bar .floating-bar-quote::after,
+  :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar .floating-bar-quote::after {
+    display: none;
+    animation: none;
+  }
+}

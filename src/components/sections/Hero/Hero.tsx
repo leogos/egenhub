@@ -5,10 +5,16 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Button, ButtonLink } from "@/components/ui/Button/Button";
+import type { HeroContent } from "@/i18n/dictionaries/types";
 import { useHeroGalaxy } from "./Hero.animation";
 import styles from "./Hero.module.css";
 
-export function Hero() {
+type HeroProps = {
+  content: HeroContent;
+  contactHref: string;
+};
+
+export function Hero({ content, contactHref }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -68,21 +74,21 @@ export function Hero() {
 
       <div className={styles.content}>
         <h1 id="hero-title" className={styles.eyebrow}>
-          Dijital Pazarlama Ajansı | İzmir'den dünyaya
+          {content.eyebrow}
         </h1>
 
         <h2
           className={styles.title}
-          aria-label="Markaların Geleceğini Tasarlayan Entegre Dijital Çözümler"
+          aria-label={`${content.titleLine} ${content.titleHighlight}`}
         >
-          <span>Markaların Geleceğini Tasarlayan</span>
+          <span>{content.titleLine}</span>
 
           <span className={styles["title-line-animated"]}>
             <span
               className={styles["title-gradient-text"]}
-              data-text="Entegre Dijital Çözümler"
+              data-text={content.titleHighlight}
             >
-              Entegre Dijital Çözümler
+              {content.titleHighlight}
             </span>
 
             <span className={styles["title-sweep"]} aria-hidden="true" />
@@ -90,18 +96,17 @@ export function Hero() {
         </h2>
 
         <p className={styles.description}>
-          Strateji, tasarım ve teknolojinin bir bütün olarak çalıştığı markalar,
-          platformlar ve dijital deneyimler tasarlıyoruz.
+          {content.description}
         </p>
 
         <div className={styles["hero-actions"]}>
           <ButtonLink
-            href="#contact"
+            href={contactHref}
             variant="secondary"
             theme="lime"
             size="md"
           >
-            Contact
+            {content.contact}
           </ButtonLink>
 
           <Button
@@ -122,7 +127,7 @@ export function Hero() {
             }
             iconPosition="end"
           >
-            Explore our range
+            {content.explore}
           </Button>
         </div>
       </div>
@@ -130,24 +135,27 @@ export function Hero() {
       <button
         type="button"
         className={styles["scroll-indicator"]}
-        aria-label="Scroll to explore"
+        aria-label={content.scrollAriaLabel}
         onClick={handleScroll}
       >
-        <span className={styles["scroll-indicator-icon"]}>
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M12 5v14m-7-7 7 7 7-7"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <span className={styles["scroll-indicator-label"]}>
+          {content.scrollLabel}
         </span>
 
-        <span className={styles["scroll-indicator-label"]}>
-          SCROLL TO EXPLORE
-        </span>
+        <svg
+          className={styles["scroll-indicator-arrow"]}
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="m6 9 6 6 6-6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </button>
     </section>
   );

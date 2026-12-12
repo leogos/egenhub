@@ -12,6 +12,11 @@ type Particle = {
   orbit: number;
 };
 
+type GlowSprite = {
+  canvas: HTMLCanvasElement;
+  size: number;
+};
+
 export function useFeaturedCounters(
   sectionRef: RefObject<HTMLElement | null>
 ) {
@@ -144,6 +149,50 @@ export function useFeaturedParticles(
     let pointerY = -1000;
     let rotation = 0;
     let particles: Particle[] = [];
+    let spriteRatio = 0;
+
+    const glowRadius = 2.5;
+    const maxGlowBlur = 22;
+    const glowSprites = new Map<string, GlowSprite[]>();
+
+    const createGlowSprites = (ratio: number) => {
+      glowSprites.clear();
+
+      [lime, violet].forEach((color) => {
+        const sprites: GlowSprite[] = [];
+
+        for (let blur = 0; blur <= maxGlowBlur; blur++) {
+          const padding = Math.ceil(glowRadius * ratio + blur * 1.5 + 2);
+          const deviceSize = padding * 2;
+          const sprite = document.createElement("canvas");
+
+          sprite.width = deviceSize;
+          sprite.height = deviceSize;
+
+          const spriteContext = sprite.getContext("2d");
+
+          if (spriteContext && blur > 0) {
+            spriteContext.fillStyle = color;
+            spriteContext.shadowColor = color;
+            spriteContext.shadowBlur = blur;
+            spriteContext.shadowOffsetX = deviceSize;
+            spriteContext.beginPath();
+            spriteContext.arc(
+              padding - deviceSize,
+              padding,
+              glowRadius * ratio,
+              0,
+              Math.PI * 2
+            );
+            spriteContext.fill();
+          }
+
+          sprites.push({ canvas: sprite, size: deviceSize / ratio });
+        }
+
+        glowSprites.set(color, sprites);
+      });
+    };
 
     const createParticles = () => {
       const count = Math.min(
@@ -165,6 +214,11 @@ export function useFeaturedParticles(
     const resize = () => {
       const rect = section.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      if (dpr !== spriteRatio) {
+        spriteRatio = dpr;
+        createGlowSprites(dpr);
+      }
 
       width = rect.width;
       height = rect.height;
@@ -221,17 +275,32 @@ export function useFeaturedParticles(
         const alpha = 0.18 + particle.z * 0.58;
         const color = index % 5 === 0 ? violet : lime;
 
+        const blurLevel = Math.min(
+          maxGlowBlur,
+          Math.round(particle.z * 12 + influence * 10)
+        );
+        const glow = glowSprites.get(color)?.[blurLevel];
+
+        if (glow && blurLevel > 0) {
+          context.globalAlpha =
+            alpha * Math.min(1, (radius * radius) / (glowRadius * glowRadius));
+          context.drawImage(
+            glow.canvas,
+            x - glow.size / 2,
+            y - glow.size / 2,
+            glow.size,
+            glow.size
+          );
+        }
+
         context.beginPath();
         context.fillStyle = color;
         context.globalAlpha = alpha;
-        context.shadowColor = color;
-        context.shadowBlur = particle.z * 12 + influence * 10;
         context.arc(x, y, radius, 0, Math.PI * 2);
         context.fill();
       });
 
       context.globalAlpha = 1;
-      context.shadowBlur = 0;
     };
 
     const animate = () => {

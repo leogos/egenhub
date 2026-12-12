@@ -1,0 +1,327 @@
+.icon {
+  --icon-iterations: 1;
+  --icon-ease: cubic-bezier(0.45, 0, 0.2, 1);
+
+  display: block;
+  overflow: visible;
+}
+
+.panel,
+.drop,
+.tilt,
+.pulse,
+.node,
+.pen,
+.ring,
+.lens,
+.rec,
+.spin,
+.orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tilt {
+  transform-origin: 50% 100%;
+}
+
+.needle {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+
+.line {
+  stroke-dasharray: 8;
+  stroke-dashoffset: 0;
+}
+
+.draw {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 0;
+}
+
+.pulse {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(a:hover, a:focus-visible) .icon {
+    --icon-iterations: infinite;
+  }
+
+  [data-icon-stage] .icon {
+    --icon-iterations: infinite;
+    --icon-scale: 2.3;
+    --icon-state: paused;
+    --icon-ease: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  [data-icon-stage][data-icon-play="true"] .icon {
+    --icon-state: running;
+  }
+
+  [data-icon-stage] :is(.line, .draw, .pen, .spin) {
+    --icon-direction: alternate;
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .panel {
+    animation: icon-panel calc(1.4s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .line {
+    animation: icon-line calc(1.4s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .drop {
+    animation: icon-drop calc(1.3s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .tilt {
+    animation: icon-tilt calc(1.3s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .pulse {
+    animation: icon-pulse calc(1.4s * var(--icon-scale, 1)) ease-out var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .node {
+    animation: icon-node calc(1.2s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .node:nth-of-type(2) {
+    animation-delay: calc(var(--icon-delay, 0s) + 0.15s);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .node:nth-of-type(3) {
+    animation-delay: calc(var(--icon-delay, 0s) + 0.3s);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .draw {
+    animation: icon-draw calc(1.5s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .pen {
+    animation: icon-pen calc(1.5s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .ring {
+    animation: icon-ring calc(1.3s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .ring:nth-of-type(2) {
+    animation-delay: calc(var(--icon-delay, 0s) + 0.12s);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .ring:nth-of-type(3) {
+    animation-delay: calc(var(--icon-delay, 0s) + 0.24s);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .lens {
+    animation: icon-lens calc(1.4s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .rec {
+    animation: icon-rec calc(1.4s * var(--icon-scale, 1)) steps(2, jump-none) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .spin {
+    animation: icon-spin calc(1.4s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .orbit {
+    animation: icon-orbit calc(1.4s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+
+  :is(a:hover, a:focus-visible, a[aria-current], [data-icon-stage]) .needle {
+    animation: icon-needle calc(1.6s * var(--icon-scale, 1)) var(--icon-ease) var(--icon-delay, 0s) var(--icon-iterations) var(--icon-direction, normal) none var(--icon-state, running);
+  }
+}
+
+@keyframes icon-panel {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  40%,
+  60% {
+    transform: translateX(3.5px);
+  }
+}
+
+@keyframes icon-line {
+  0%,
+  30% {
+    stroke-dashoffset: 8;
+  }
+
+  80%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes icon-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  60% {
+    transform: translateY(-1.5px);
+  }
+
+  75%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes icon-tilt {
+  0%,
+  40%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  55% {
+    transform: rotate(-6deg);
+  }
+
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes icon-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes icon-node {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  40% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes icon-draw {
+  0% {
+    stroke-dashoffset: 20;
+  }
+
+  85%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes icon-pen {
+  0% {
+    transform: translate(-7px, 3px);
+  }
+
+  85%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes icon-ring {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  45% {
+    opacity: 0.55;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes icon-lens {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(0.7);
+  }
+
+  60% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes icon-rec {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes icon-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  70%,
+  100% {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes icon-orbit {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.85);
+  }
+}
+
+@keyframes icon-needle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  30% {
+    transform: rotate(-40deg);
+  }
+
+  65% {
+    transform: rotate(20deg);
+  }
+
+  85% {
+    transform: rotate(-6deg);
+  }
+}

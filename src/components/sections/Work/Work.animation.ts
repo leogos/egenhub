@@ -61,6 +61,7 @@ export function useWorkAnimation(
       const transitionTimeline = gsap.timeline({
         scrollTrigger: {
           id: "work-transition",
+          refreshPriority: 2,
           trigger: section,
           start: "top bottom",
           end: "top top",
@@ -92,7 +93,6 @@ export function useWorkAnimation(
             scale: 0.84,
             y: -70,
             opacity: 0,
-            filter: "blur(10px)",
             ease: "none",
             duration: 0.75,
           },
@@ -103,6 +103,7 @@ export function useWorkAnimation(
       const timeline = gsap.timeline({
         scrollTrigger: {
           id: "work-section",
+          refreshPriority: 1,
           trigger: section,
           start: "top top",
           end: () => `+=${window.innerHeight * totalDuration}`,
@@ -316,7 +317,15 @@ export function useWorkAnimation(
         viewport.addEventListener("touchcancel", handleTouchEnd);
       }
 
+      ScrollTrigger.sort();
+
+      const refreshFrame = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+
       return () => {
+        window.cancelAnimationFrame(refreshFrame);
+
         viewport.removeEventListener("focusin", handleFocusIn);
 
         viewport.removeEventListener("touchstart", handleTouchStart);

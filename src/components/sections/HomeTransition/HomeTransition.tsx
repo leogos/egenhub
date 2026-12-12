@@ -5,11 +5,25 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Hero } from "@/components/sections/Hero/Hero";
 import { Featured } from "@/components/sections/Featured/Featured";
+import type {
+  FeaturedContent,
+  HeroContent,
+} from "@/i18n/dictionaries/types";
 import styles from "./HomeTransition.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function HomeTransition() {
+type HomeTransitionProps = {
+  heroContent: HeroContent;
+  featuredContent: FeaturedContent;
+  contactHref: string;
+};
+
+export function HomeTransition({
+  heroContent,
+  featuredContent,
+  contactHref,
+}: HomeTransitionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -24,7 +38,7 @@ export function HomeTransition() {
     if (!container || !stage || !hero || !featured) return;
 
     const context = gsap.context(() => {
-      const heroContent = hero.querySelector("h1")?.parentElement;
+      const heroContent = hero.querySelector("h1")?.parentElement ?? [];
 
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -44,7 +58,6 @@ export function HomeTransition() {
           scale: 0.84,
           y: -70,
           opacity: 0,
-          filter: "blur(10px)",
           ease: "none",
           duration: 0.65,
         }, 0)
@@ -77,10 +90,10 @@ export function HomeTransition() {
     <div ref={containerRef} className={styles["transition-container"]}>
       <div ref={stageRef} className={styles["transition-stage"]}>
         <div ref={heroRef} className={styles["transition-hero"]}>
-          <Hero />
+          <Hero content={heroContent} contactHref={contactHref} />
         </div>
         <div ref={featuredRef} className={styles["transition-featured"]}>
-          <Featured />
+          <Featured content={featuredContent} />
         </div>
       </div>
     </div>

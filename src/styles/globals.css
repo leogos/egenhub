@@ -56,3 +56,12 @@ a {
   color: var(--color-background);
   background-color: var(--color-primary);
 }
+
+:root {
+  --site-header-height: 64px;
+  --site-header-offset: var(--site-header-height);
+}
+
+html[data-header-hidden="true"] {
+  --site-header-offset: 0px;
+}

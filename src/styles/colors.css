@@ -27,3 +27,13 @@
 :root {
   --gradient-brand: linear-gradient(125deg, #B7FF3C 0%, #B7FF3C 58%, #50E3A4 78%, #8B75FF 100%);
 }
+
+
+:root {
+  --color-light-background: #F3F4EF;
+  --color-light-surface: #FFFFFF;
+  --color-light-border: #DDE1D7;
+  --color-light-text: #101820;
+  --color-light-text-muted: #4E5650;
+  --color-light-accent: #526B32;
+}
