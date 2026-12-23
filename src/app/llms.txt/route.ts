@@ -1,55 +1,70 @@
 import { NextResponse } from "next/server";
-import { getLocalizedPath } from "@/i18n/config";
+import { getLocalizedPath, type Locale } from "@/i18n/config";
+import { getPageMeta, isPageIndexable } from "@/seo/seo";
 import { seoConfig } from "@/seo/seo.config";
 import { seoPages, type SeoPageKey } from "@/seo/seo.pages";
 import { blogPosts } from "@/components/sections/Blog/blog.data";
 import { getBlogPostPath } from "@/components/sections/Blog/blog.utils";
 
+const pageOrder: SeoPageKey[] = [
+  "home",
+  "services",
+  "websites",
+  "socialMedia",
+  "seoGeo",
+  "packages",
+  "about",
+  "faq",
+  "contact",
+  "references",
+];
+
 function absoluteUrl(path: string) {
   return new URL(path, seoConfig.siteUrl).toString();
 }
 
-function pageLink(key: SeoPageKey) {
+function isIncludedPage(key: SeoPageKey) {
   const page = seoPages[key];
-  const meta = page.meta.tr;
-  const url = absoluteUrl(getLocalizedPath("tr", page.route));
+
+  return page.sitemap.include && !page.noindex;
+}
+
+function pageLink(key: SeoPageKey, lang: Locale) {
+  if (!isIncludedPage(key) || !isPageIndexable(key, lang)) return undefined;
+
+  const meta = getPageMeta(key, lang);
+
+  if (!meta) return undefined;
+
+  const url = absoluteUrl(getLocalizedPath(lang, seoPages[key].route));
 
   return `- [${meta.title}](${url}): ${meta.description}`;
 }
 
-export async function GET() {
-  const trBlogPosts = blogPosts.filter((post) => post.lang === "tr");
+function languageSection(lang: Locale, heading: string) {
+  const pageLinks = pageOrder
+    .map((key) => pageLink(key, lang))
+    .filter((link): link is string => Boolean(link));
 
+  const blogLinks = blogPosts
+    .filter((post) => post.lang === lang)
+    .map(
+      (post) =>
+        `- [${post.title}](${absoluteUrl(getBlogPostPath(post))}): ${post.description}`,
+    );
+
+  return [`## ${heading}`, "", ...pageLinks, ...blogLinks];
+}
+
+export async function GET() {
   const lines = [
     "# eGenHub",
     "",
     "> İzmir merkezli dijital ajans eGenHub: web tasarımı, SEO-GEO ve sosyal medya yönetimini tek ekipte sunar. Online görüşme herkese açık, yüz yüze görüşme İzmir'de yapılır.",
     "",
-    "## Hizmetler",
+    ...languageSection("tr", "Türkçe"),
     "",
-    pageLink("services"),
-    pageLink("websites"),
-    pageLink("socialMedia"),
-    pageLink("seoGeo"),
-    pageLink("packages"),
-    "",
-    "## Kurumsal",
-    "",
-    pageLink("about"),
-    pageLink("references"),
-    pageLink("faq"),
-    pageLink("contact"),
-    "",
-    "## Blog",
-    "",
-    ...trBlogPosts.map(
-      (post) =>
-        `- [${post.title}](${absoluteUrl(getBlogPostPath(post))}): ${post.description}`,
-    ),
-    "",
-    "## Optional",
-    "",
-    `- [English](${absoluteUrl(getLocalizedPath("en", "/"))}): Site in English.`,
+    ...languageSection("en", "English"),
     "",
   ];
 
