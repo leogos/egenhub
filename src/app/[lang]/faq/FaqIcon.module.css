@@ -1,0 +1,148 @@
+.icon {
+  display: block;
+  overflow: visible;
+}
+
+.mark,
+.tile-a,
+.tile-b,
+.tile-c,
+.tile-d,
+.meridian,
+.heart,
+.head-a,
+.head-b,
+.flap {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flap {
+  transform-origin: 50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark {
+    animation: icon-wobble 2.2s ease-in-out infinite;
+    animation-play-state: var(--icon-state, paused);
+  }
+
+  .tile-a,
+  .tile-b,
+  .tile-c,
+  .tile-d {
+    animation: icon-tile 1.6s ease-in-out infinite;
+    animation-play-state: var(--icon-state, paused);
+  }
+
+  .tile-b {
+    animation-delay: 0.15s;
+  }
+
+  .tile-d {
+    animation-delay: 0.3s;
+  }
+
+  .tile-c {
+    animation-delay: 0.45s;
+  }
+
+  .meridian {
+    animation: icon-meridian 2.4s ease-in-out infinite;
+    animation-play-state: var(--icon-state, paused);
+  }
+
+  .heart {
+    animation: icon-beat 1.2s ease-in-out infinite;
+    animation-play-state: var(--icon-state, paused);
+  }
+
+  .head-a,
+  .head-b {
+    animation: icon-bob 1.4s ease-in-out infinite;
+    animation-play-state: var(--icon-state, paused);
+  }
+
+  .head-b {
+    animation-delay: 0.2s;
+  }
+
+  .flap {
+    animation: icon-flap 1.6s ease-in-out infinite;
+    animation-play-state: var(--icon-state, paused);
+  }
+}
+
+@keyframes icon-wobble {
+  0%,
+  100% {
+    rotate: -8deg;
+    scale: 1;
+  }
+
+  50% {
+    rotate: 8deg;
+    scale: 1.08;
+  }
+}
+
+@keyframes icon-tile {
+  0%,
+  60%,
+  100% {
+    scale: 1;
+  }
+
+  30% {
+    scale: 0.7;
+  }
+}
+
+@keyframes icon-meridian {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+
+  50% {
+    scale: 0.15 1;
+  }
+}
+
+@keyframes icon-beat {
+  0%,
+  50%,
+  100% {
+    scale: 1;
+  }
+
+  20% {
+    scale: 1.18;
+  }
+
+  35% {
+    scale: 0.98;
+  }
+}
+
+@keyframes icon-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -1.5px;
+  }
+}
+
+@keyframes icon-flap {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+
+  50% {
+    scale: 1 0.55;
+  }
+}

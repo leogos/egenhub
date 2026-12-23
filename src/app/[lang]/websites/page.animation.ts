@@ -121,6 +121,19 @@ export function useServicesAnimation(
               });
             });
 
+          gsap.from("[data-references-item]", {
+            autoAlpha: 0,
+            clipPath: "inset(0 0 100% 0)",
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "clipPath",
+            scrollTrigger: {
+              trigger: "[data-references-strip]",
+              start: "top 85%",
+            },
+          });
+
           gsap.from("[data-included-panel]", {
             autoAlpha: 0,
             clipPath: "inset(0 0 100% 0)",

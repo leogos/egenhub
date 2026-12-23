@@ -26,7 +26,7 @@ export function getPageLoaderScript(oncePerSession: boolean) {
       root.dataset.pageLoader = "leaving";
       window.dispatchEvent(new Event("egenhub:page-loader-leave"));
       setTimeout(function () {
-        root.dataset.pageLoader = "done";
+        delete root.dataset.pageLoader;
         window.dispatchEvent(new Event("egenhub:page-loader-done"));
       }, ${EXIT_DURATION});
     }, wait);

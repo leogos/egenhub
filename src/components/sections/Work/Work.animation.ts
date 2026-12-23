@@ -1,6 +1,7 @@
 import { useEffect, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { requestScrollRefresh } from "@/lib/scroll/refresh";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +20,63 @@ export function useWorkAnimation(
 
     const stage = section.querySelector<HTMLElement>("[data-work-stage]");
     if (!stage) return;
+
+    const breakpoints = [
+      "(max-width: 639px)",
+      "(min-width: 640px) and (max-width: 1157px)",
+      "(min-width: 1158px)",
+    ].map((query) => window.matchMedia(query));
+
+    let heldScroll: {
+      y: number;
+      start: number;
+      end: number;
+      height: number;
+    } | null = null;
+
+    const restoreScroll = () => {
+      const held = heldScroll;
+
+      if (!held) return;
+
+      heldScroll = null;
+      document.body.style.minHeight = "";
+
+      const trigger = ScrollTrigger.getById("work-section");
+
+      if (!trigger) return;
+
+      let y = held.y;
+
+      if (held.y > held.end) {
+        y = held.y + (trigger.end - held.end);
+      } else if (held.y >= held.start) {
+        const progress = (held.y - held.start) / Math.max(1, held.end - held.start);
+        y = trigger.start + progress * (trigger.end - trigger.start);
+      }
+
+      window.scrollTo(0, Math.round(y));
+    };
+
+    const holdScroll = () => {
+      const trigger = ScrollTrigger.getById("work-section");
+
+      if (!trigger || heldScroll) return;
+
+      heldScroll = {
+        y: window.scrollY,
+        start: trigger.start,
+        end: trigger.end,
+        height: document.documentElement.scrollHeight,
+      };
+
+      document.body.style.minHeight = `${heldScroll.height}px`;
+      requestScrollRefresh(restoreScroll);
+    };
+
+    breakpoints.forEach((query) => {
+      query.addEventListener("change", holdScroll);
+    });
 
     const media = gsap.matchMedia();
 
@@ -317,15 +375,9 @@ export function useWorkAnimation(
         viewport.addEventListener("touchcancel", handleTouchEnd);
       }
 
-      ScrollTrigger.sort();
-
-      const refreshFrame = window.requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
+      requestScrollRefresh();
 
       return () => {
-        window.cancelAnimationFrame(refreshFrame);
-
         viewport.removeEventListener("focusin", handleFocusIn);
 
         viewport.removeEventListener("touchstart", handleTouchStart);
@@ -356,6 +408,14 @@ export function useWorkAnimation(
       () => createAnimation(5),
     );
 
-    return () => media.revert();
+    return () => {
+      breakpoints.forEach((query) => {
+        query.removeEventListener("change", holdScroll);
+      });
+
+      heldScroll = null;
+      document.body.style.minHeight = "";
+      media.revert();
+    };
   }, [projectCount, sectionRef, viewportRef, trackRef]);
 }

@@ -9,17 +9,34 @@ export const en: Dictionary = {
     closeLabel: "Close",
     navigationLabel: "Main navigation",
     languageSwitchLabel: "Türkçeye geç",
+    liveLabel: "Reach us now",
+    callLabel: "Call",
     menuItems: [
-      { number: "01", label: "The Studio" },
-      { number: "02", label: "What We Do" },
-      { number: "03", label: "Selected Work" },
-      { number: "04", label: "Contact", route: "/contact" },
+      { number: "01", label: "Home", route: "/" },
+      { number: "02", label: "Services", route: "/services" },
+      {
+        number: "03",
+        label: "Packages",
+        overview: { label: "All Packages", route: "/packages" },
+        children: [
+          { label: "Website", route: "/websites" },
+          { label: "Social Media", route: "/social-media" },
+          { label: "SEO-GEO", route: "/seo-geo" },
+        ],
+      },
+      { number: "04", label: "References", route: "/references" },
+      { number: "05", label: "About Us", route: "/about" },
+      { number: "06", label: "FAQ", route: "/faq" },
+      { number: "07", label: "Blog", route: "/blog" },
+      { number: "08", label: "Contact", route: "/contact" },
     ],
   },
   floatingBar: {
     navigationLabel: "Quick contact",
     phoneLabel: "Call us",
     whatsappLabel: "Message us on WhatsApp",
+    meeting: "Request a Meeting",
+    meetingLabel: "Request a Meeting: go to the online meeting form",
     quote: "Get a Quote",
     quoteLabel: "Get a Quote: go to the project form",
   },
@@ -46,36 +63,40 @@ export const en: Dictionary = {
         valueLabel: "Infinite creative possibilities",
       },
     ],
-    action: "Explore Projects",
+    action: "Explore All Projects",
   },
   work: {
     heading: "Services",
     description:
-      "At eGenHub, we offer solutions tailored to your brand in web design, brand and identity design, social media management and more.",
+      "At eGenHub, we offer solutions tailored to your brand in web design, SEO-GEO and social media management.",
     projects: [
       {
         title: "Web Design & Development",
+        imageAlt: "Illustration of a web design and development project",
         description:
           "We design and build user-focused, high-performance websites tailored to each brand's needs.",
       },
       {
-        title: "Brand & Identity Design",
+        title: "SEO-GEO",
+        imageAlt: "SEO-GEO illustration showing visibility in search results and AI answers",
         description:
-          "We create a consistent, recognisable digital presence through meaningful visual identities.",
+          "We help your website show up correctly in search engines and AI-generated answers through SEO and GEO work, and share the progress through reports.",
       },
       {
         title: "Social Media Management",
+        imageAlt: "Illustration of a social media management project",
         description:
           "We develop and execute effective content strategies for brands across social media platforms.",
       },
       {
-        title: "Interactive Experiences",
+        title: "More in Digital",
+        imageAlt: "",
         description:
-          "We design creative, impactful interactive experiences that help brands stand out in the digital world.",
+          "Explore all our digital services in one place, including e-commerce setup, content production, ad management, photo and promotional film production, brand identity and brand consulting, alongside web design, SEO-GEO and social media.",
       },
     ],
     exploreProject: "Explore {title}",
-    allProjects: "Explore all projects",
+    allServices: "Explore Services",
   },
   customers: {
     eyebrow: "SELECTED WORK",
@@ -120,7 +141,7 @@ export const en: Dictionary = {
       {
         question: "Which services do you offer?",
         answer:
-          "We work in web design and development, brand and visual identity design, social media management and interactive digital experiences. Depending on what your project needs, we can deliver these services individually or as one integrated digital solution.",
+          "We work in web design and development, SEO-GEO and social media management. Depending on what your project needs, we can deliver these services individually or as one integrated digital solution.",
       },
       {
         question: "Which technologies and platforms do you use?",
@@ -138,6 +159,8 @@ export const en: Dictionary = {
     hero: {
       eyebrow: "Web Design & Development",
       titleLines: ["Websites that", "move your business", "forward."],
+      titleHighlight: "forward",
+      titleEmphasis: "your business",
       description:
         "Website solutions tailored to your brand. Whether you need a quick start or a fully custom digital experience, let's build the right solution together.",
       imageAlt: "Layered web interfaces and digital design illustration",
@@ -159,7 +182,7 @@ export const en: Dictionary = {
     packages: {
       eyebrow: "Packages",
       title: "Choose the solution that fits your needs.",
-      featuredLabel: "Featured",
+      featuredLabel: "Popular",
       featuresLabel: "What's included",
       action: "Get a quote",
       actionLabel: "Get a quote for {title}",
@@ -169,7 +192,7 @@ export const en: Dictionary = {
           title: "One Page Website",
           description:
             "An effective digital showcase that presents all your key information on a single, flowing page.",
-          price: "9,999 ₺",
+          price: "7,000 ₺",
           priceNote: "+ VAT",
           features: [
             "Custom page design",
@@ -183,11 +206,11 @@ export const en: Dictionary = {
           title: "Local Business Website",
           description:
             "A simple, practical digital showcase for restaurants, hairdressers and businesses that display their products.",
-          price: "12,000 ₺",
+          price: "11,000 ₺",
           priceNote: "+ VAT",
           features: [
-            "One Page design",
-            "QR menu or product and service list",
+            "Two pages: Presentation page + Showcase page",
+            "QR menu or product and service catalog",
             "Basic SEO settings",
             "Appointment or reservation request form, or requests via WhatsApp",
             "Google Maps and a WhatsApp button",
@@ -198,38 +221,22 @@ export const en: Dictionary = {
           title: "Business Website",
           description:
             "Present your brand, your services and your story with a professional website.",
-          price: "16,000 ₺",
+          price: "15,000 ₺",
           priceNote: "+ VAT",
           features: [
-            "Custom design",
+            "Professional design",
             "Multi-page structure",
-            "Advanced SEO with SEO research",
+            "Basic SEO setup",
             "Blog infrastructure",
+            "Content management panel (CMS) for your blog",
             "Content and image layout",
           ],
         },
         {
-          label: "Areas of expertise",
-          title: "Professional Website",
-          description:
-            "A website for lawyers, doctors, clinics, dentists and psychologists that clearly presents your expertise and practice areas.",
-          price: "19,000 ₺",
-          priceNote: "+ VAT",
-          features: [
-            "Professional profile and practice area pages",
-            "Advanced SEO and SEO research",
-            "5 approved blog posts, published with your approval",
-            "Local SEO and Google Business Profile setup",
-            "Appointment or initial consultation form",
-            "WhatsApp and Google Maps",
-            "Content structure aligned with KVKK and regulations",
-          ],
-        },
-        {
           label: "Remove the limits",
-          title: "Custom Design Website",
+          title: "Advanced Website",
           description:
-            "An original digital experience built around your needs and brand identity.",
+            "An original digital experience with an interface designed from scratch around your needs and brand identity.",
           price: "26,000 ₺",
           priceNote: "+ VAT",
           features: [
@@ -238,6 +245,7 @@ export const en: Dictionary = {
             "Up to 11 pages",
             "Advanced SEO",
             "Blog infrastructure",
+            "Content management panel (CMS) for your blog",
             "Custom functions and integrations",
             "Scalable infrastructure",
           ],
@@ -247,7 +255,7 @@ export const en: Dictionary = {
           title: "E-Commerce Website",
           description:
             "Showcase, manage and sell your products online.",
-          price: "Custom pricing",
+          price: "Project-based pricing",
           features: [
             "Advanced SEO",
             "Blog infrastructure",
@@ -263,17 +271,18 @@ export const en: Dictionary = {
       eyebrow: "Technical foundation",
       title: "Included in every package",
       items: [
-        "Free domain for the first year",
+        "Domain name consulting",
         "Hosting (first year)",
         "SSL certificate",
         "Mobile-friendly design",
         "Speed optimisation",
         "Google Analytics and Search Console setup",
-        "Business email",
+        "Google Business Profile consulting",
         "KVKK and cookie notices",
-        "Backups and security",
+        "Secure infrastructure and version backups",
+        "Ongoing support for small changes",
       ],
-      note: "Domain and hosting are included for the first year; renewal in the following years is the customer's responsibility.",
+      note: "Hosting is included for the first year; renewal in the following years is the customer's responsibility. The domain is registered in the customer's own name.",
     },
     contact: {
       eyebrow: "Let's get started",
@@ -291,7 +300,7 @@ export const en: Dictionary = {
         {
           question: "Which website packages do you offer?",
           answer:
-            "We offer six website packages: One Page, Local Business, Business, Professional, Custom Design and E-Commerce. Whether you need a quick start or a fully custom digital experience, let's find the right solution together.",
+            "We offer five website packages: One Page, Local Business, Business, Advanced and E-Commerce. Whether you need a quick start or a fully custom digital experience, let's find the right solution together.",
         },
         {
           question: "Are the websites mobile-friendly?",
@@ -301,7 +310,7 @@ export const en: Dictionary = {
         {
           question: "Do the packages include SEO?",
           answer:
-            "The One Page and Local Business packages include basic SEO settings. The Business, Professional, Custom Design and E-Commerce packages include advanced SEO, and the Business and Professional packages also include SEO research.",
+            "The One Page, Local Business and Business packages include basic SEO settings. The Advanced and E-Commerce packages include advanced SEO.",
         },
         {
           question: "Which package should I choose to sell online?",
@@ -320,6 +329,8 @@ export const en: Dictionary = {
     hero: {
       eyebrow: "Social Media Management",
       titleLines: ["Make your brand", "visible on", "social media."],
+      titleHighlight: "visible",
+      titleEmphasis: "social media",
       description:
         "We manage strategy, content and the publishing plan for you. Post regularly and consistently in a voice that fits your brand.",
       imageAlt: "Illustration of social media accounts and a content feed",
@@ -472,6 +483,162 @@ export const en: Dictionary = {
       ],
     },
   },
+  seoGeo: {
+    hero: {
+      eyebrow: "SEO and GEO Packages",
+      titleLines: ["Your brand,", "described right in", "search and AI answers."],
+      titleHighlight: "right",
+      titleEmphasis: "search and AI answers",
+      description:
+        "We prepare your website for search engines and AI-generated answers, and share the work we do through reports. Choose the package that fits your needs.",
+      imageAlt:
+        "Illustration of a search bar, a map pin, business reviews and a growth chart",
+    },
+    intro: {
+      eyebrow: "In short",
+      title: "What are SEO and GEO?",
+      text: "SEO is the set of work that makes your website findable and understandable in search engines such as Google. GEO is about preparing your content clearly, in a structured and trustworthy way, so your brand is described accurately and consistently in AI-powered answers. Together, they help both searchers and AI tools understand you correctly.",
+    },
+    packages: {
+      eyebrow: "Packages",
+      title: "Choose the SEO and GEO package that fits your business.",
+      featuredLabel: "Popular",
+      featuresLabel: "What's included",
+      action: "Get a quote",
+      actionLabel: "Get a quote for {title}",
+      note: "VAT is added to all prices. We recommend at least 3 months of work on monthly packages. Work is based on the tasks we complete and the reports we share; no guarantee is given for search rankings or for appearing in AI answers.",
+      items: [
+        {
+          label: "One-time package",
+          title: "Starter",
+          description:
+            "For businesses that want their technical and core SEO foundation set up once.",
+          price: "6,000 ₺",
+          priceNote: "+ VAT · one-time",
+          features: [
+            "Technical SEO audit and fixes",
+            "Title, meta description and h1 structure",
+            "Sitemap and robots setup",
+            "Speed and mobile check",
+            "Structured data setup",
+            "Google Search Console and Analytics setup",
+            "Google Business Profile optimization",
+            "Short status report",
+          ],
+        },
+        {
+          label: "Monthly package",
+          title: "Growth",
+          description:
+            "For businesses that want to build visibility step by step with regular content and GEO work.",
+          price: "4,500 ₺",
+          priceNote: "+ VAT / month",
+          features: [
+            "Starter scope +",
+            "4 SEO-friendly blog posts per month",
+            "GEO optimization for up to 3 core pages (such as home, about and contact)",
+            "Local SEO and review management recommendations",
+            "Updates to existing content",
+            "Internal linking structure",
+            "Monthly report",
+          ],
+        },
+        {
+          label: "Monthly package",
+          title: "Breakthrough",
+          description:
+            "For businesses in competitive markets that want deeper content and a stronger strategy.",
+          price: "8,000 ₺",
+          priceNote: "+ VAT / month",
+          features: [
+            "Growth scope +",
+            "8 blog posts per month",
+            "Advanced strategy",
+            "New pages and added content depth when needed (up to 2 new pages per month)",
+            "Topic cluster strategy",
+            "Competitor gap analysis",
+            "Conversion-focused page improvements",
+            "Broad GEO for up to 10 pages with short answer and FAQ blocks",
+            "Monthly strategy meeting",
+          ],
+        },
+        {
+          label: "Monthly package",
+          title: "Comprehensive",
+          description:
+            "For businesses that want site-wide work, brand tracking and reputation support.",
+          price: "13,000 ₺",
+          priceNote: "+ VAT / month",
+          features: [
+            "Breakthrough scope +",
+            "12 blog posts per month",
+            "Site-wide GEO optimization",
+            "Brand visibility tracking in AI search",
+            "Reputation and off-site work (directory and profile listings, review flow, guest post suggestions)",
+            "Multilingual SEO",
+            "Monthly strategy meeting",
+          ],
+        },
+      ],
+    },
+    contact: {
+      eyebrow: "Let's get started",
+      title: "Let's choose the right SEO and GEO package for your brand.",
+      description:
+        "Let's talk about the current state of your website and decide on the package and work plan that fit your needs together.",
+      action: "Get in touch",
+    },
+    faq: {
+      eyebrow: "SEO and GEO",
+      title: "Questions about our SEO and GEO packages.",
+      description:
+        "What you need to know about scope, timing, the approval process and contract terms.",
+      items: [
+        {
+          question: "What is the difference between SEO and GEO?",
+          answer:
+            "SEO is the technical, content and link work that makes your site findable in search engines such as Google. GEO is about preparing the same content clearly, in a structured and trustworthy way, so AI-powered answer tools can give accurate and consistent information about your brand. The two complement each other; a solid SEO foundation also makes GEO work easier.",
+        },
+        {
+          question: "How long does it take to see the effect of the work?",
+          answer:
+            "It depends on the current state of your site, the competition in your sector and how quickly content goes live. Technical fixes are completed quickly, but search engines usually take weeks or months to evaluate content. That is why we recommend at least 3 months of work on monthly packages.",
+        },
+        {
+          question: "Do you guarantee rankings or appearing in AI answers?",
+          answer:
+            "No. Search rankings and AI answers are controlled by search engines and AI tools, so we do not guarantee rankings, traffic or appearing in AI answers. We openly share the work we do and the indicators we track through reports.",
+        },
+        {
+          question: "Who approves the blog posts?",
+          answer:
+            "Posts are submitted for your approval before publishing. We agree on topics together, share drafts with you, apply the revisions you ask for and publish after your approval. We confirm business-specific details with you to keep the content accurate.",
+        },
+        {
+          question: "Can I switch between packages, and what is the contract term?",
+          answer:
+            "If your needs change, switching packages can be discussed and is planned at the start of a work period. We recommend at least 3 months of work on monthly packages; the contract term and conditions are clarified at the quote stage.",
+        },
+      ],
+    },
+  },
+  faqPage: {
+    hero: {
+      eyebrow: "FAQ",
+      title: "Frequently asked questions",
+      description:
+        "Answers about our process, packages and the way we work.",
+    },
+    navLabel: "Question categories",
+    categories: {
+      egenhub: "eGenHub",
+      services: "Services",
+      websites: "Websites",
+      socialMedia: "Social Media",
+      about: "About Us",
+      contact: "Contact",
+    },
+  },
   about: {
     faq: {
       eyebrow: "Frequently Asked Questions",
@@ -601,6 +768,8 @@ export const en: Dictionary = {
     hero: {
       eyebrow: "Services",
       titleLines: ["Digital services", "that grow your brand,", "in one team."],
+      titleHighlight: "grow",
+      titleEmphasis: "your brand",
       description:
         "From websites to marketplace stores, from SEO to social media, from production to brand strategy, we plan and manage your brand's digital needs with one team.",
       indexLabel: "Service list",
@@ -811,6 +980,8 @@ export const en: Dictionary = {
     hero: {
       eyebrow: "Contact",
       titleLines: ["Start with an idea,", "we will build the rest together."],
+      titleHighlight: "together",
+      titleEmphasis: "idea",
       description:
         "Share what you have in mind for your brand, website or next campaign. Fill in the form, call us or message us on WhatsApp, and let's find the right path for your needs together.",
     },
@@ -821,8 +992,7 @@ export const en: Dictionary = {
       addressLabel: "Address",
       phoneLabel: "Phone",
       emailLabel: "Email",
-      directions: "Get directions",
-      directionsLabel: "Get directions, Google Maps opens in a new tab",
+      addressNote: "Visits are by appointment only.",
       copyLabel: "Copy {label}",
       copied: "{label} copied to clipboard",
       whatsapp: {
@@ -835,139 +1005,126 @@ export const en: Dictionary = {
       },
     },
     form: {
-      eyebrow: "Project form",
-      title: "Tell us about your project",
+      eyebrow: "Request form",
+      title: "Send your request",
       description:
-        "Share your needs in three short steps. Your entries stay in this tab even if you refresh the page, and they are deleted once you send the form.",
-      stepsLabel: "Form steps",
-      stepLabel: "Step {current} of {total}",
-      steps: ["Your needs", "Your details", "Your message"],
-      stepHints: [
-        "Choose the areas we can help you with.",
-        "Let us know how to reach you.",
-        "Tell us briefly about your project and give your consent.",
-      ],
-      services: {
-        legend: "What do you need?",
-        hint: "You can choose more than one service.",
-        none: "None / not sure yet",
+        "Anyone can request an online meeting, and visits are for İzmir only. Tell us your preferred day and we will settle the exact time together. You can also leave a short quote request for pricing.",
+      channel: {
+        legend: "What would you like?",
+        intro:
+          "Anyone can request an online meeting. Visits are for İzmir only. Use Get a Quote for pricing.",
+        visit: {
+          title: "Request a Visit",
+          description: "İzmir only. We will visit you.",
+          info: "İzmir only: you do not need to come to our office, we come to you.",
+        },
+        online: {
+          title: "Request an Online Meeting",
+          description: "Open to everyone. Google Meet, phone or WhatsApp.",
+          info: "From anywhere: we meet on Google Meet, by phone or on WhatsApp.",
+        },
+        quote: {
+          title: "Get a Quote",
+          description: "Ask for a price quote with a short form.",
+          info: "Leave your message and we will get back to you with a quote.",
+        },
       },
+      visit: {
+        legend: "Visit details",
+        districtLabel: "District",
+        districtPlaceholder: "Select a district",
+        addressLabel: "Address note",
+        addressPlaceholder: "Neighbourhood, street or business name",
+        addressHint: "We will confirm the exact address when we speak.",
+      },
+      online: {
+        legend: "Meeting platform",
+        platforms: {
+          meet: "Google Meet",
+          phone: "Phone",
+          whatsapp: "WhatsApp",
+        },
+      },
+      schedule: {
+        legend: "Your preferred time",
+        dateLabel: "Preferred day",
+        dateHint: "Past dates cannot be selected.",
+        periodLegend: "Time of day",
+        periods: { morning: "Morning", noon: "Midday", evening: "Evening" },
+        note: "We will confirm the exact time by getting back to you by email or phone.",
+      },
+      quote: {
+        serviceLabel: "Service you are interested in",
+        servicePlaceholder: "Select a service",
+        services: {
+          other: "Other",
+        },
+        noteLabel: "Your message",
+        notePlaceholder: "Describe what you need in a sentence or two.",
+        noteHint: "Optional, up to {max} characters.",
+        successText: "We have received your request. We will get back to you with a quote by email or phone.",
+      },
+      detailsLegend: "Your details and message",
       fields: {
         name: { label: "Full name", placeholder: "Your first and last name" },
         phone: {
           label: "Phone",
           placeholder: "+90 5xx xxx xx xx",
-          hint: "Use a Turkish or international format.",
+          hint: "You can use a Turkish or international format.",
         },
         email: { label: "Email", placeholder: "name@company.com" },
-        sector: {
-          label: "Industry",
-          placeholder: "Choose an industry",
-          options: {
-            ecommerce: "E-commerce and retail",
-            health: "Healthcare",
-            tourism: "Tourism and hospitality",
-            construction: "Construction and real estate",
-            education: "Education",
-            food: "Food and restaurants",
-            technology: "Technology and software",
-            manufacturing: "Manufacturing and industry",
-            other: "Other",
-          },
-        },
+        business: { label: "Business name", placeholder: "Your company or brand name" },
+        sector: { label: "Industry", placeholder: "For example tourism, health, e-commerce" },
         message: {
           label: "Your message",
           placeholder:
-            "Tell us briefly about your project, goals and timeline.",
-          hint: "Between {min} and {max} characters.",
+            "Briefly tell us about your project, your goals and what you would like to discuss.",
+          hint: "At least {min} and at most {max} characters.",
           counter: "{count} / {max}",
         },
       },
       optional: "Optional",
-      required: "Required",
       consent: {
         label:
-          "I give my explicit consent to the processing of my personal data under the Turkish Personal Data Protection Law (KVKK) so that my request can be answered.",
+          "I give my explicit consent to the processing of my personal data under KVKK in order to respond to my request.",
         summaryTitle: "Privacy notice summary",
         summary:
-          "The name, phone, email, industry and message you share in this form are processed under Turkish Law No. 6698 on the Protection of Personal Data only to review your request and get in touch with you. This information is not used for any other purpose. To exercise your rights under Article 11 of the law, write to {email}.",
+          "The name, phone, email, business name, industry, district, address note, preferred day and message you share in the form are processed under Law No. 6698 on the Protection of Personal Data only to review your request and get in touch with you. They are not used for any other purpose. For your rights under Article 11 of the Law, write to {email}.",
+        linkLabel: "Read the privacy policy",
       },
       honeypot: "Leave this field empty",
-      next: "Continue",
-      back: "Back",
-      submit: "Send",
+      submit: "Send request",
       sending: "Sending",
       errors: {
         required: "This field is required.",
+        channel: "Choose either a visit or an online meeting.",
+        district: "Select a district from the list.",
+        platform: "Select a meeting platform.",
+        service: "Select a service from the list.",
+        date: "Select a valid date.",
+        datePast: "Past dates cannot be selected.",
+        dateFar: "Please choose a nearer date.",
+        period: "Select a time of day from the list.",
         name: "Please enter your first and last name.",
         phone: "Enter a valid phone number, for example +90 532 123 45 67.",
         email: "Enter a valid email address, for example name@company.com.",
-        services: "Select at least one option.",
-        sector: "Choose an industry from the list.",
         messageShort: "Your message must be at least {min} characters.",
         messageLong: "Your message can be at most {max} characters.",
         tooLong: "This field is too long.",
-        consent: "Your explicit consent is required to send the form.",
+        consent: "Explicit consent is required to send the form.",
         server:
-          "Your message could not be sent right now. Your entries are saved, please try again shortly.",
+          "Your request could not be sent right now. Your entries are kept, please try again shortly.",
         rateLimited:
           "Too many attempts in a short time. Please try again in a few minutes.",
         invalid: "The form could not be sent. Please check the fields and try again.",
+        unavailable:
+          "The form is unavailable right now. Please call us or send an email.",
       },
       success: {
-        title: "Your message has reached us",
-        text: "Thank you. We will review your request and get back to you using the contact details you shared.",
-        again: "Send another message",
+        title: "Your request has reached us, thank you",
+        text: "We will confirm the exact time and get back to you by email or phone.",
+        again: "Send a new request",
       },
-      whatsapp: {
-        action: "Send via WhatsApp",
-        actionLabel: "Send the form via WhatsApp, opens in a new tab",
-        greeting: "Hello, I'm {name}.",
-        request:
-          "We need help with {services} for our activities in the {sector} sector.",
-        requestNoSector: "We need help with {services} for our activities.",
-        unsure:
-          "We would like advice on which services would suit our activities in the {sector} sector.",
-        unsureNoSector:
-          "We would like advice on which services would suit our activities.",
-        closing: "Could you help us with this?",
-        listSeparator: ", ",
-        listLastSeparator: " and ",
-        listLastSeparatorAlt: ", as well as ",
-        services: {
-          "web-design": "web design",
-          "e-commerce": "e-commerce",
-          "seo-geo": "SEO and GEO",
-          "social-media": "social media",
-          "content-production": "content production",
-          advertising: "advertising",
-          "photo-video": "photo and video",
-          "brand-identity": "brand identity",
-          "brand-strategy": "brand strategy",
-        },
-        sectors: {
-          ecommerce: "e-commerce and retail",
-          health: "healthcare",
-          tourism: "tourism and hospitality",
-          construction: "construction and real estate",
-          education: "education",
-          food: "food and restaurant",
-          technology: "technology and software",
-          manufacturing: "manufacturing and industry",
-          other: "",
-        },
-        successTitle: "Your message is ready in WhatsApp",
-        successText:
-          "Press send in the WhatsApp window that opened to deliver your message to us. The form details have been cleared from this page.",
-      },
-    },
-    map: {
-      eyebrow: "Office",
-      title: "Where to find us",
-      description: "Our office is at Folkart Towers in Bayraklı, İzmir.",
-      iframeTitle: "Location of the eGenHub office, OpenStreetMap",
-      directions: "Get directions",
-      directionsLabel: "Get directions, Google Maps opens in a new tab",
     },
     faq: {
       eyebrow: "Contact",
@@ -983,27 +1140,27 @@ export const en: Dictionary = {
         {
           question: "Where is your office?",
           answer:
-            "Our office is at {address}. Use the Get directions link in the map section to find your way to us.",
+            "Our office is at {address}. Visits are by appointment only; if you are in İzmir you can request a visit through the form.",
         },
         {
           question: "What information do I need to share in the form?",
           answer:
-            "Your full name, phone, email, the services you need and a short message are enough. Your industry is optional and helps us understand your request better.",
+            "The type of request, your full name, phone, email, business name and industry are enough. For a quote we also ask for the service and an optional message, for a meeting a message and your preferred day. You choose a district for a visit or a platform for an online meeting; your preferred day and time of day are optional.",
         },
         {
-          question: "I am not sure which service I need. What should I do?",
+          question: "Should I request a visit or an online meeting?",
           answer:
-            "Select None / not sure yet in the form and describe your goals in your message. We will work out the right services together.",
+            "Anyone, in or outside İzmir, can request an online meeting and we will meet on Google Meet, by phone or on WhatsApp. Visits are for İzmir only; if you choose a visit, just select your district. If you only want pricing, choose Get a Quote and fill in a short form.",
         },
         {
-          question: "Can I ask about several services with one form?",
+          question: "How is the meeting time set?",
           answer:
-            "Yes. You can select several services at once in the form, and we will review your request as a whole.",
+            "In the form you pick your preferred day and a morning, midday or evening time of day. We confirm the exact time by getting back to you by email or phone.",
         },
         {
           question: "How is the information I share used?",
           answer:
-            "Based on the explicit consent you give under KVKK, your information is used only to review your request and get in touch with you. While you fill in the form, your entries are kept temporarily in this browser tab only and are deleted after you send it.",
+            "Based on the explicit consent you give under KVKK, your information is used only to review your request and get in touch with you.",
         },
       ],
     },

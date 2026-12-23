@@ -1,11 +1,12 @@
 "use client";
 
-import { Fragment, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button/Button";
 import { FAQ } from "@/components/sections/FAQ/FAQ";
 import { useSocialMediaAnimation } from "./page.animation";
 import styles from "./page.module.css";
+import { HeroTitleLines } from "../HeroTitleLines";
 import type { SocialMediaContent } from "@/i18n/dictionaries/types";
 
 const iconProps = {
@@ -192,12 +193,13 @@ export function SocialMediaPage({ content, contactHref }: SocialMediaPageProps) 
               id="social-media-hero-title"
               data-hero-item
             >
-              {content.hero.titleLines.map((line, index) => (
-                <Fragment key={line}>
-                  {index > 0 && <br />}
-                  {line}
-                </Fragment>
-              ))}
+              <HeroTitleLines
+                lines={content.hero.titleLines}
+                highlight={content.hero.titleHighlight}
+                emphasis={content.hero.titleEmphasis}
+                highlightClassName={styles["hero-highlight"]}
+                emphasisClassName={styles["hero-emphasis"]}
+              />
             </h1>
 
             <p className={styles["hero-description"]} data-hero-item>
@@ -306,7 +308,7 @@ export function SocialMediaPage({ content, contactHref }: SocialMediaPageProps) 
               </ul>
 
               <ButtonLink
-                href={`${contactHref}?service=social-media`}
+                href={`${contactHref}?kanal=teklif&service=social-media#contact-form`}
                 variant={item.featured ? "primary" : "secondary"}
                 theme={item.featured ? "lime" : "light"}
                 size="md"
@@ -381,7 +383,7 @@ export function SocialMediaPage({ content, contactHref }: SocialMediaPageProps) 
         <h2 id="social-media-contact-title">{content.contact.title}</h2>
         <p>{content.contact.description}</p>
         <ButtonLink
-          href={`${contactHref}?service=social-media`}
+          href={`${contactHref}?kanal=teklif&service=social-media#contact-form`}
           variant="primary"
           theme="lime"
           size="lg"

@@ -4,6 +4,7 @@
 import { useEffect, useLayoutEffect, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { requestScrollRefresh } from "@/lib/scroll/refresh";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -310,34 +311,28 @@ export function useCustomersAnimation(
       };
     }
 
-    let refreshFrame = 0;
+    let syncedHeight = 0;
 
     const syncWorkOverlap = () => {
-      section.style.marginTop = `-${workStage.offsetHeight}px`;
-    };
-
-    const refreshOverlap = () => {
-      syncWorkOverlap();
-
-      window.cancelAnimationFrame(refreshFrame);
-
-      refreshFrame = window.requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
+      syncedHeight = workStage.offsetHeight;
+      section.style.marginTop = `-${syncedHeight}px`;
     };
 
     syncWorkOverlap();
 
-    const resizeObserver = new ResizeObserver(refreshOverlap);
-    resizeObserver.observe(workStage);
+    ScrollTrigger.addEventListener("refreshInit", syncWorkOverlap);
 
-    window.addEventListener("resize", refreshOverlap, {
-      passive: true,
+    const resizeObserver = new ResizeObserver(() => {
+      if (workStage.offsetHeight === syncedHeight) return;
+
+      syncWorkOverlap();
+      requestScrollRefresh();
     });
 
+    resizeObserver.observe(workStage);
+
     return () => {
-      window.cancelAnimationFrame(refreshFrame);
-      window.removeEventListener("resize", refreshOverlap);
+      ScrollTrigger.removeEventListener("refreshInit", syncWorkOverlap);
       resizeObserver.disconnect();
       section.style.marginTop = previousMarginTop;
     };
@@ -451,12 +446,9 @@ export function useCustomersAnimation(
       });
     }, section);
 
-    const refreshFrame = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
+    requestScrollRefresh();
 
     return () => {
-      window.cancelAnimationFrame(refreshFrame);
       context.revert();
     };
   }, [sectionRef, pinRef, stageRef]);

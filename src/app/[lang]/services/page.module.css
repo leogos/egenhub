@@ -33,9 +33,10 @@
 }
 
 .hero-section {
+  --hero-eyebrow-gap: 25px;
   position: relative;
   isolation: isolate;
-  padding: 88px max(5.7vw, calc((100vw - 1440px) / 2)) 0;
+  padding: var(--hero-eyebrow-gap) max(5.7vw, calc((100vw - 1440px) / 2)) 0;
 }
 
 .hero-section::before {
@@ -62,9 +63,21 @@
   min-width: 0;
 }
 
+.hero-highlight {
+  padding: 0 0.14em;
+  background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat 0 0.52em / 100% 0.5em;
+  color: var(--color-light-text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hero-emphasis {
+  font-style: italic;
+}
+
 .hero-title {
   max-width: 780px;
-  margin-top: 25px;
+  margin-top: var(--hero-eyebrow-gap);
   font-size: var(--font-display-size);
   font-weight: var(--font-display-weight);
   letter-spacing: var(--font-display-letter-spacing);

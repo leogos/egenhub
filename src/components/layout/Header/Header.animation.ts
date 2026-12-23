@@ -39,7 +39,7 @@ export function useHeaderMenuAnimation(
     ).matches;
 
     gsap.set(menu, { visibility: "hidden" });
-    gsap.set(content, { autoAlpha: 0, y: 18 });
+    gsap.set(content, { autoAlpha: 0 });
 
     gsap.set(
       panels,
@@ -87,7 +87,6 @@ export function useHeaderMenuAnimation(
         content,
         {
           autoAlpha: 1,
-          y: 0,
           duration: 0.45,
           ease: "power2.out",
         },
@@ -124,7 +123,7 @@ export function useHeaderMenuAnimation(
 
       if (reducedMotion) {
         gsap.set(panels, { scaleX: 1, scaleY: 1 });
-        gsap.set(content, { autoAlpha: 1, y: 0 });
+        gsap.set(content, { autoAlpha: 1 });
       } else {
         gsap.set(panels, {
           transformOrigin: desktop ? "right center" : "center top",
@@ -133,7 +132,7 @@ export function useHeaderMenuAnimation(
       }
     } else if (previousOpen.current) {
       if (reducedMotion) {
-        gsap.set(content, { autoAlpha: 0, y: 18 });
+        gsap.set(content, { autoAlpha: 0 });
         gsap.set(
           panels,
           desktop

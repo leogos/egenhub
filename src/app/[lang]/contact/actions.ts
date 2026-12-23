@@ -1,10 +1,13 @@
 "use server";
 
+import { randomInt } from "node:crypto";
 import { headers } from "next/headers";
-import { hasLocale } from "@/i18n/config";
+import { getLocalizedPath, hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { sendContactMessage } from "@/lib/contact/send";
 import {
   contactLimits,
+  getTodayIso,
   normalizePhone,
   normalizeSpaces,
   parseSubmission,
@@ -36,6 +39,17 @@ function isRateLimited(key: string) {
   return recent.length > rateLimit;
 }
 
+const refAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function createRef() {
+  const date = getTodayIso().replaceAll("-", "");
+  const code = Array.from({ length: 4 }, () =>
+    refAlphabet[randomInt(refAlphabet.length)],
+  ).join("");
+
+  return `EGH-${date}-${code}`;
+}
+
 export async function submitContact(
   input: unknown,
   locale: string,
@@ -52,9 +66,11 @@ export async function submitContact(
     return { status: "success" };
   }
 
-  const errors = validateContact(submission);
+  const errors = validateContact(submission, getTodayIso());
 
-  if (Object.keys(errors).length) return { status: "error", errors };
+  if (Object.keys(errors).length || submission.channel === "") {
+    return { status: "error", errors };
+  }
 
   const requestHeaders = await headers();
   const clientKey =
@@ -66,18 +82,41 @@ export async function submitContact(
     return { status: "error", formError: "rateLimited" };
   }
 
+  const turkish = await getDictionary("tr");
+  const serviceName =
+    submission.service === "other"
+      ? turkish.contact.form.quote.services.other
+      : (turkish.services.list.items.find(
+          (item) => item.slug === submission.service,
+        )?.title ?? "");
+
+  const isVisit = submission.channel === "visit";
+  const isQuote = submission.channel === "quote";
+
   const result = await sendContactMessage({
+    ref: createRef(),
+    sourcePath: getLocalizedPath(locale, "/contact"),
+    channel: submission.channel,
     name: normalizeSpaces(submission.name),
     phone: normalizePhone(submission.phone),
     email: submission.email.trim().toLowerCase(),
-    sector: submission.sector,
-    services: submission.services,
+    business: normalizeSpaces(submission.business),
+    sector: normalizeSpaces(submission.sector),
+    service: isQuote ? serviceName : "",
+    district: isVisit ? submission.district : "",
+    address: isVisit ? normalizeSpaces(submission.address) : "",
+    platform: submission.channel === "online" ? submission.platform : "",
+    date: isQuote ? "" : submission.date,
+    period: isQuote ? "" : submission.period,
     message: submission.message.trim(),
     locale,
     consentAt: new Date().toISOString(),
   });
 
-  return result.ok
-    ? { status: "success" }
-    : { status: "error", formError: "server" };
+  if (result.ok) return { status: "success" };
+
+  return {
+    status: "error",
+    formError: result.reason === "unavailable" ? "unavailable" : "server",
+  };
 }

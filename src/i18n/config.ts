@@ -9,7 +9,7 @@ export const defaultLocale: Locale = "en";
 export const localeCookieName = "NEXT_LOCALE";
 
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://egenhub.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.egenhub.com";
 
 export const openGraphLocales: Record<Locale, string> = {
   tr: "tr_TR",
@@ -33,9 +33,17 @@ export const routeLocaleMap = {
   "/": locales,
   "/websites": locales,
   "/social-media": locales,
+  "/seo-geo": locales,
   "/services": locales,
+  "/packages": locales,
   "/contact": locales,
   "/about": locales,
+  "/faq": locales,
+  "/privacy": locales,
+  "/cookies": locales,
+  "/terms": locales,
+  "/references": locales,
+  "/blog": locales,
 } as const satisfies Record<string, readonly Locale[]>;
 
 export type AppRoute = keyof typeof routeLocaleMap;
@@ -46,12 +54,20 @@ export const routeLocales: Record<string, readonly Locale[]> = routeLocaleMap;
 
 export const routeSlugs: Record<string, Partial<Record<Locale, string>>> = {
   "/websites": {
-    tr: "/websitesi",
-    en: "/websites",
+    tr: "/web-tasarim",
+    en: "/web-design",
   },
   "/social-media": {
-    tr: "/sosyal-medya",
-    en: "/social-media",
+    tr: "/sosyal-medya-yonetimi",
+    en: "/social-media-management",
+  },
+  "/seo-geo": {
+    tr: "/seo-hizmeti",
+    en: "/seo-services",
+  },
+  "/packages": {
+    tr: "/paketler",
+    en: "/packages",
   },
   "/services": {
     tr: "/hizmetler",
@@ -65,11 +81,39 @@ export const routeSlugs: Record<string, Partial<Record<Locale, string>>> = {
     tr: "/hakkimizda",
     en: "/about",
   },
+  "/faq": {
+    tr: "/sss",
+    en: "/faq",
+  },
+  "/privacy": {
+    tr: "/gizlilik-politikasi",
+    en: "/privacy-policy",
+  },
+  "/cookies": {
+    tr: "/cerez-politikasi",
+    en: "/cookie-policy",
+  },
+  "/terms": {
+    tr: "/kullanim-kosullari",
+    en: "/terms-of-use",
+  },
+  "/references": {
+    tr: "/referanslar",
+    en: "/references",
+  },
 };
 
 export const legacyRouteSlugs: Record<string, Partial<Record<Locale, readonly string[]>>> = {
   "/websites": {
-    tr: ["/web-siteleri"],
+    tr: ["/web-siteleri", "/websitesi"],
+    en: ["/websitesi"],
+  },
+  "/social-media": {
+    tr: ["/sosyal-medya"],
+  },
+  "/faq": {
+    tr: ["/sikca-sorulan-sorular"],
+    en: ["/frequently-asked-questions"],
   },
 };
 

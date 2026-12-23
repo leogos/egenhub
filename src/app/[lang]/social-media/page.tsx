@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { buildMetadata, buildStructuredData } from "@/seo/seo";
 import { JsonLd } from "@/seo/JsonLd";
 import { SocialMediaPage } from "./SocialMediaPage";
+import { Breadcrumb } from "@/components/layout/Breadcrumb/Breadcrumb";
 
 type PageProps = {
   params: Promise<{ lang: string }>;
@@ -27,6 +28,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
+      <Breadcrumb lang={lang} route="/social-media" />
       <SocialMediaPage
         content={dictionary.socialMedia}
         contactHref={getLocalizedPath(lang, "/contact")}

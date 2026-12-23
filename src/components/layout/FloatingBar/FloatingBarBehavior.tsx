@@ -87,9 +87,15 @@ export function FloatingBarBehavior({
 
       if (!(target instanceof Element)) return;
 
-      const link = target.closest("[data-quote-link]");
+      const link = target.closest("[data-quote-link], [data-meeting-link]");
 
       if (!link || window.location.pathname !== contactPath) return;
+
+      window.dispatchEvent(
+        new CustomEvent("contact:channel", {
+          detail: link.hasAttribute("data-meeting-link") ? "online" : "quote",
+        }),
+      );
 
       const form = document.getElementById(formId);
 

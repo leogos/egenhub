@@ -1,21 +1,21 @@
-import { Fragment, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { FAQ } from "@/components/sections/FAQ/FAQ";
-import type { Locale } from "@/i18n/config";
+import { getLocalizedPath, type Locale } from "@/i18n/config";
 import {
   contactAddressText,
   contactDetails,
   fillContactPlaceholders,
-  getDirectionsUrl,
-  getMapEmbedUrl,
   getWhatsAppUrl,
 } from "@/i18n/dictionaries/contact.details";
-import type { ContactContent, ServiceSlug } from "@/i18n/dictionaries/types";
+import type { ContactContent } from "@/i18n/dictionaries/types";
+import type { ContactService } from "@/lib/contact/contact.data";
 import { ContactForm } from "./ContactForm";
 import { ContactMotion } from "./ContactMotion";
 import { CopyButton } from "./CopyButton";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import styles from "./page.module.css";
+import { HeroTitleLines } from "../HeroTitleLines";
 
 function ArrowIcon() {
   return (
@@ -40,42 +40,17 @@ function ArrowIcon() {
 type ContactPageProps = {
   lang: Locale;
   content: ContactContent;
-  services: { slug: ServiceSlug; title: string }[];
+  serviceLabels: Record<ContactService, string>;
 };
 
-export function ContactPage({ lang, content, services }: ContactPageProps) {
+export function ContactPage({
+  lang,
+  content,
+  serviceLabels,
+}: ContactPageProps) {
   const { info } = content;
-  const directionsUrl = getDirectionsUrl();
 
   const cards = [
-    {
-      key: "address",
-      label: info.addressLabel,
-      icon: <MapPin size={24} strokeWidth={1.6} />,
-      copyValue: contactAddressText,
-      value: (
-        <span className={styles["info-value-text"]}>
-          {contactDetails.addressLines.map((line, index) => (
-            <Fragment key={line}>
-              {index > 0 && <br />}
-              {line}
-            </Fragment>
-          ))}
-        </span>
-      ),
-      extra: (
-        <a
-          href={directionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles["info-extra-link"]}
-          aria-label={info.directionsLabel}
-        >
-          {info.directions}
-          <ArrowIcon />
-        </a>
-      ),
-    },
     {
       key: "phone",
       label: info.phoneLabel,
@@ -125,12 +100,13 @@ export function ContactPage({ lang, content, services }: ContactPageProps) {
           </span>
 
           <h1 id="contact-hero-title" className={styles["hero-title"]}>
-            {content.hero.titleLines.map((line, index) => (
-              <Fragment key={line}>
-                {index > 0 && <br />}
-                {line}
-              </Fragment>
-            ))}
+            <HeroTitleLines
+              lines={content.hero.titleLines}
+              highlight={content.hero.titleHighlight}
+              emphasis={content.hero.titleEmphasis}
+              highlightClassName={styles["hero-highlight"]}
+              emphasisClassName={styles["hero-emphasis"]}
+            />
           </h1>
 
           <p className={styles["hero-description"]} data-hero-item>
@@ -206,10 +182,15 @@ export function ContactPage({ lang, content, services }: ContactPageProps) {
                 </div>
                 <span className={styles["info-label"]}>{card.label}</span>
                 {card.value}
-                {card.extra}
               </li>
             ))}
           </ul>
+          <p className={styles["address-note"]}>
+            <MapPin size={18} strokeWidth={1.8} aria-hidden="true" />
+            <span>
+              {info.addressLabel}: {contactAddressText}. {info.addressNote}
+            </span>
+          </p>
         </address>
 
         <div className={styles["whatsapp-card"]} data-whatsapp data-loop>
@@ -249,7 +230,8 @@ export function ContactPage({ lang, content, services }: ContactPageProps) {
         <div className={styles["form-shell"]} data-form-shell>
           <ContactForm
             lang={lang}
-            whatsappNumber={contactDetails.whatsapp}
+            serviceLabels={serviceLabels}
+            privacyHref={getLocalizedPath(lang, "/privacy")}
             content={{
               ...content.form,
               consent: {
@@ -257,54 +239,11 @@ export function ContactPage({ lang, content, services }: ContactPageProps) {
                 summary: fillContactPlaceholders(content.form.consent.summary),
               },
             }}
-            services={services}
           >
             <span className={styles["eyebrow"]}>{content.form.eyebrow}</span>
             <h2 id="contact-form-title">{content.form.title}</h2>
             <p>{content.form.description}</p>
           </ContactForm>
-        </div>
-      </section>
-
-      <section
-        className={styles["map-section"]}
-        aria-labelledby="contact-map-title"
-      >
-        <div className={styles["map-heading"]}>
-          <div className={styles["section-heading"]}>
-            <span className={styles["eyebrow"]}>{content.map.eyebrow}</span>
-            <h2 id="contact-map-title">{content.map.title}</h2>
-            <p>{content.map.description}</p>
-          </div>
-
-          <a
-            href={directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles["map-directions"]}
-            aria-label={content.map.directionsLabel}
-          >
-            <MapPin size={20} strokeWidth={1.8} aria-hidden="true" />
-            <span>{content.map.directions}</span>
-            <ArrowIcon />
-          </a>
-        </div>
-
-        <div className={styles["map-frame"]} data-map-frame data-loop>
-          <iframe
-            src={getMapEmbedUrl()}
-            title={content.map.iframeTitle}
-            className={styles["map-iframe"]}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-          <span className={styles["map-pin"]} aria-hidden="true">
-            <span className={styles["map-pin-wave"]} />
-          </span>
-          <p className={styles["map-card"]} aria-hidden="true">
-            <span className={styles["map-card-label"]}>eGenHub</span>
-            <span>{contactAddressText}</span>
-          </p>
         </div>
       </section>
 

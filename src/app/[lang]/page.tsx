@@ -32,6 +32,7 @@ export default async function Home({ params }: HomeProps) {
 
   const dictionary = await getDictionary(lang);
   const contactHref = getLocalizedPath(lang, "/contact");
+  const referencesHref = getLocalizedPath(lang, "/references");
 
   return (
     <main>
@@ -39,6 +40,7 @@ export default async function Home({ params }: HomeProps) {
         heroContent={dictionary.hero}
         featuredContent={dictionary.featured}
         contactHref={contactHref}
+        referencesHref={referencesHref}
       />
       <Work lang={lang} content={dictionary.work} />
       <Customers content={dictionary.customers} contactHref={contactHref} />

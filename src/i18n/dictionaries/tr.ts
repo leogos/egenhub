@@ -9,17 +9,34 @@ export const tr: Dictionary = {
     closeLabel: "Kapat",
     navigationLabel: "Ana menü",
     languageSwitchLabel: "Switch to English",
+    liveLabel: "Hemen ulaşın",
+    callLabel: "Ara",
     menuItems: [
-      { number: "01", label: "Stüdyo" },
-      { number: "02", label: "Neler Yapıyoruz" },
-      { number: "03", label: "Seçili İşler" },
-      { number: "04", label: "İletişim", route: "/contact" },
+      { number: "01", label: "Ana Sayfa", route: "/" },
+      { number: "02", label: "Hizmetler", route: "/services" },
+      {
+        number: "03",
+        label: "Paketler",
+        overview: { label: "Tüm Paketler", route: "/packages" },
+        children: [
+          { label: "Web Tasarım", route: "/websites" },
+          { label: "Sosyal Medya", route: "/social-media" },
+          { label: "SEO-GEO", route: "/seo-geo" },
+        ],
+      },
+      { number: "04", label: "Referanslar", route: "/references" },
+      { number: "05", label: "Hakkımızda", route: "/about" },
+      { number: "06", label: "SSS", route: "/faq" },
+      { number: "07", label: "Blog", route: "/blog" },
+      { number: "08", label: "İletişim", route: "/contact" },
     ],
   },
   floatingBar: {
     navigationLabel: "Hızlı iletişim",
     phoneLabel: "Bizi arayın",
     whatsappLabel: "WhatsApp ile yazın",
+    meeting: "Görüşme Talep Et",
+    meetingLabel: "Görüşme Talep Et: online görüşme formuna git",
     quote: "Teklif Al",
     quoteLabel: "Teklif Al: proje formuna git",
   },
@@ -43,36 +60,40 @@ export const tr: Dictionary = {
       { label: "Özgün Yaklaşım", valueLabel: "yüzde 100" },
       { label: "Yaratıcı Olasılık", valueLabel: "Sonsuz yaratıcı olasılık" },
     ],
-    action: "Projeleri Keşfet",
+    action: "Tüm Projeleri Keşfet",
   },
   work: {
     heading: "Hizmetler",
     description:
-      "eGenHub olarak web tasarımı, marka ve kimlik dizaynı, sosyal medya yönetimi gibi alanlarda markanıza özel çözümler sunuyoruz.",
+      "eGenHub olarak web tasarımı, SEO-GEO ve sosyal medya yönetimi alanlarında markanıza özel çözümler sunuyoruz.",
     projects: [
       {
         title: "Web Tasarımı & Geliştirme",
+        imageAlt: "Web sitesi tasarımı ve geliştirme çalışmasını gösteren görsel",
         description:
           "Markaların ihtiyaçlarına uygun, kullanıcı odaklı ve performans odaklı web siteleri tasarlayıp geliştiriyoruz.",
       },
       {
-        title: "Marka ve Kimlik Tasarımı",
+        title: "SEO-GEO",
+        imageAlt: "Arama sonuçlarında ve yapay zekâ cevaplarında görünürlüğü anlatan SEO-GEO illüstrasyonu",
         description:
-          "Oluşturulan anlamlı görsel kimliklerle tutarlı ve tanınabilir dijital varlık yaratıyoruz.",
+          "Web sitenizin arama motorlarında ve yapay zekâ cevaplarında doğru anlatılması için SEO ve GEO çalışmaları yapıyor, süreci raporlarla paylaşıyoruz.",
       },
       {
         title: "Sosyal Medya Yönetimi",
+        imageAlt: "Sosyal medya yönetimi çalışmasını gösteren görsel",
         description:
           "Markaların sosyal medya platformlarında etkili içerik stratejileri geliştiriyor ve uyguluyoruz.",
       },
       {
-        title: "Etkileşimli Deneyimler",
+        title: "Dijitalde Daha Fazlası",
+        imageAlt: "",
         description:
-          "Markaların dijital dünyada öne çıkmasını sağlayan yaratıcı ve etkili etkileşimli deneyimler tasarlıyoruz.",
+          "Web tasarımı, SEO-GEO ve sosyal medyanın yanında e-ticaret kurulumu, içerik üretimi, reklam yönetimi, fotoğraf ve tanıtım filmi çekimi, marka kimliği ile marka danışmanlığı dahil tüm dijital hizmetlerimizi keşfedin.",
       },
     ],
     exploreProject: "{title} hizmetini incele",
-    allProjects: "Tüm Projeleri Keşfet",
+    allServices: "Hizmetleri Keşfet",
   },
   customers: {
     eyebrow: "SEÇİLMİŞ İŞLER",
@@ -117,7 +138,7 @@ export const tr: Dictionary = {
       {
         question: "Hangi alanlarda hizmet veriyorsunuz?",
         answer:
-          "Web tasarımı ve geliştirme, marka ve görsel kimlik tasarımı, sosyal medya yönetimi ve etkileşimli dijital deneyimler alanlarında çalışıyoruz. Projenizin ihtiyacına göre bu hizmetleri tek başına veya bütünleşik bir dijital çözüm olarak sunabiliyoruz.",
+          "Web tasarımı ve geliştirme, SEO-GEO ve sosyal medya yönetimi alanlarında çalışıyoruz. Projenizin ihtiyacına göre bu hizmetleri tek başına veya bütünleşik bir dijital çözüm olarak sunabiliyoruz.",
       },
       {
         question: "Hangi teknolojileri ve platformları kullanıyorsunuz?",
@@ -135,6 +156,8 @@ export const tr: Dictionary = {
     hero: {
       eyebrow: "Web Tasarım & Geliştirme",
       titleLines: ["İşinizi", "ileriye taşıyan", "web siteleri."],
+      titleHighlight: "ileriye",
+      titleEmphasis: "İşinizi",
       description:
         "Markanızın ihtiyaçlarına uygun web sitesi çözümleri. İster hızlı bir başlangıç ister tamamen özel bir dijital deneyim; doğru çözümü birlikte oluşturalım.",
       imageAlt: "Katmanlı web arayüzleri ve dijital tasarım illüstrasyonu",
@@ -156,17 +179,17 @@ export const tr: Dictionary = {
     packages: {
       eyebrow: "Paketler",
       title: "İhtiyacınıza uygun çözümü seçin.",
-      featuredLabel: "Öne çıkan",
+      featuredLabel: "Popüler",
       featuresLabel: "Pakete dahil olanlar",
       action: "Teklif al",
       actionLabel: "{title} için teklif al",
       items: [
         {
           label: "Hızlı başlangıç",
-          title: "One Page Web Sitesi",
+          title: "Tek Sayfa Web Sitesi",
           description:
             "Tüm önemli bilgilerinizi tek bir akıcı sayfada sunan etkili bir dijital vitrin.",
-          price: "9.999 ₺",
+          price: "7.000 ₺",
           priceNote: "+ KDV",
           features: [
             "Size özel sayfa tasarımı",
@@ -180,11 +203,11 @@ export const tr: Dictionary = {
           title: "Esnaf Web Sitesi",
           description:
             "Restoran, kuaför ve ürünlerini sergileyen işletmeler için sade ve işlevli bir dijital vitrin.",
-          price: "12.000 ₺",
+          price: "11.000 ₺",
           priceNote: "+ KDV",
           features: [
-            "One Page tasarım",
-            "QR menü veya ürün ve hizmet listesi",
+            "İki sayfa: Tanıtım sayfası + Vitrin sayfası",
+            "QR menü veya ürün ve hizmet kataloğu",
             "Temel SEO ayarları",
             "Randevu veya rezervasyon talebi formu ya da WhatsApp ile talep",
             "Google Haritalar ve WhatsApp butonu",
@@ -195,38 +218,22 @@ export const tr: Dictionary = {
           title: "Tanıtım Web Sitesi",
           description:
             "Markanızı, hizmetlerinizi ve hikâyenizi profesyonel bir web sitesiyle anlatın.",
-          price: "16.000 ₺",
+          price: "15.000 ₺",
           priceNote: "+ KDV",
           features: [
-            "Size özel tasarım",
+            "Profesyonel tasarım",
             "Çok sayfalı yapı",
-            "Gelişmiş SEO, SEO araştırmasıyla",
+            "SEO başlangıç seviyesi",
             "Blog altyapısı",
+            "Blog için içerik yönetim paneli (CMS)",
             "İçerik ve görsel yerleşimi",
           ],
         },
         {
-          label: "Uzmanlık alanları",
-          title: "Uzman Web Sitesi",
-          description:
-            "Avukat, doktor, klinik, diş hekimi ve psikologlar için uzmanlığınızı ve hizmet alanlarınızı net anlatan bir web sitesi.",
-          price: "19.000 ₺",
-          priceNote: "+ KDV",
-          features: [
-            "Uzman profil ve uzmanlık alanı sayfaları",
-            "Gelişmiş SEO ve SEO araştırması",
-            "5 onaylı blog yazısı, onayınızla yayınlanır",
-            "Yerel SEO ve Google İşletme Profili kurulumu",
-            "Randevu veya ön görüşme formu",
-            "WhatsApp ve Google Haritalar",
-            "KVKK ve mevzuata uygun içerik düzeni",
-          ],
-        },
-        {
           label: "Sınırları kaldırın",
-          title: "Özel Tasarım Web Sitesi",
+          title: "Gelişmiş Web Sitesi",
           description:
-            "İhtiyaçlarınıza ve marka kimliğinize özel, özgün bir dijital deneyim.",
+            "Sıfırdan, size özel tasarlanan arayüzle ihtiyaçlarınıza ve marka kimliğinize özel, özgün bir dijital deneyim.",
           price: "26.000 ₺",
           priceNote: "+ KDV",
           features: [
@@ -235,6 +242,7 @@ export const tr: Dictionary = {
             "11 sayfaya kadar",
             "Gelişmiş SEO",
             "Blog altyapısı",
+            "Blog için içerik yönetim paneli (CMS)",
             "Özel fonksiyon ve entegrasyonlar",
             "Ölçeklenebilir altyapı",
           ],
@@ -244,7 +252,7 @@ export const tr: Dictionary = {
           title: "E-Ticaret Web Sitesi",
           description:
             "Ürünlerinizi çevrimiçi ortamda sergileyin, yönetin ve satışa dönüştürün.",
-          price: "İhtiyaca özel fiyat",
+          price: "Projeye özel fiyat",
           features: [
             "Gelişmiş SEO",
             "Blog altyapısı",
@@ -260,17 +268,18 @@ export const tr: Dictionary = {
       eyebrow: "Teknik altyapı",
       title: "Tüm paketlere dahil",
       items: [
-        "İlk yıl ücretsiz alan adı",
+        "Alan adı danışmanlığı",
         "Hosting (ilk yıl)",
         "SSL sertifikası",
         "Mobil uyumlu tasarım",
         "Hız optimizasyonu",
         "Google Analytics ve Search Console kurulumu",
-        "Kurumsal e-posta",
+        "Google İşletme Profili danışmanlığı",
         "KVKK ve çerez metinleri",
-        "Yedekleme ve güvenlik",
+        "Güvenli altyapı ve sürüm yedekleme",
+        "Küçük değişiklikler için sürekli destek",
       ],
-      note: "Alan adı ve hosting ilk yıl dahildir; sonraki yıllarda yenileme müşteriye aittir.",
+      note: "Hosting ilk yıl dahildir; sonraki yıllarda yenileme müşteriye aittir. Alan adı müşterinin kendi adına alınır.",
     },
     contact: {
       eyebrow: "Birlikte başlayalım",
@@ -288,7 +297,7 @@ export const tr: Dictionary = {
         {
           question: "Hangi web sitesi paketlerini sunuyorsunuz?",
           answer:
-            "One Page, Esnaf, Tanıtım, Uzman, Özel Tasarım ve E-Ticaret olmak üzere altı web sitesi paketi sunuyoruz. İster hızlı bir başlangıç ister tamamen özel bir dijital deneyim; doğru çözümü birlikte belirleyelim.",
+            "Tek Sayfa, Esnaf, Tanıtım, Gelişmiş ve E-Ticaret olmak üzere beş web sitesi paketi sunuyoruz. İster hızlı bir başlangıç ister tamamen özel bir dijital deneyim; doğru çözümü birlikte belirleyelim.",
         },
         {
           question: "Web siteleri mobil uyumlu mu?",
@@ -298,7 +307,7 @@ export const tr: Dictionary = {
         {
           question: "Paketlerde SEO çalışması var mı?",
           answer:
-            "One Page ve Esnaf paketlerinde temel SEO ayarları yer alır. Tanıtım, Uzman, Özel Tasarım ve E-Ticaret paketlerinde gelişmiş SEO bulunur; Tanıtım ve Uzman paketlerinde SEO araştırması da yapılır.",
+            "Tek Sayfa, Esnaf ve Tanıtım paketlerinde temel SEO ayarları yer alır. Gelişmiş ve E-Ticaret paketlerinde gelişmiş SEO bulunur.",
         },
         {
           question: "Online satış için hangi paketi seçmeliyim?",
@@ -317,6 +326,8 @@ export const tr: Dictionary = {
     hero: {
       eyebrow: "Sosyal Medya Yönetimi",
       titleLines: ["Markanızı", "sosyal medyada", "görünür kılın."],
+      titleHighlight: "görünür",
+      titleEmphasis: "sosyal medyada",
       description:
         "Strateji, içerik ve yayın planını sizin için yönetiyoruz. Markanıza uygun bir dille düzenli ve tutarlı paylaşımlar yapın.",
       imageAlt: "Sosyal medya hesaplarını ve içerik akışını gösteren illüstrasyon",
@@ -469,6 +480,162 @@ export const tr: Dictionary = {
       ],
     },
   },
+  seoGeo: {
+    hero: {
+      eyebrow: "SEO ve GEO Paketleri",
+      titleLines: ["Markanız aramalarda", "ve yapay zekâda", "doğru anlatılsın."],
+      titleHighlight: "doğru",
+      titleEmphasis: "yapay zekâda",
+      description:
+        "Web sitenizi arama motorları ve yapay zekâ cevapları için düzenliyor, yaptığımız işleri raporlarla paylaşıyoruz. İhtiyacınıza uygun paketi seçin.",
+      imageAlt:
+        "Arama çubuğu, harita konumu, işletme yorumları ve büyüme grafiğini gösteren illüstrasyon",
+    },
+    intro: {
+      eyebrow: "Kısaca",
+      title: "SEO ve GEO nedir?",
+      text: "SEO, web sitenizin Google gibi arama motorlarında bulunabilir ve anlaşılır olması için yapılan çalışmaların bütünüdür. GEO ise markanızın yapay zekâ destekli cevaplarda doğru ve tutarlı anılması için içeriğin net, yapılandırılmış ve güvenilir hazırlanmasıdır. İkisi birlikte hem arayan kişinin hem de yapay zekâ araçlarının sizi doğru anlamasına yardımcı olur.",
+    },
+    packages: {
+      eyebrow: "Paketler",
+      title: "İşletmenize uygun SEO ve GEO paketini seçin.",
+      featuredLabel: "Popüler",
+      featuresLabel: "Pakete dahil olanlar",
+      action: "Teklif al",
+      actionLabel: "{title} için teklif al",
+      note: "Tüm fiyatlara KDV eklenir. Aylık paketlerde en az 3 aylık çalışma önerilir. Çalışmalar yapılan işler ve raporlar üzerinden ilerler; arama sıralaması veya yapay zekâ cevaplarında yer alma garantisi verilmez.",
+      items: [
+        {
+          label: "Tek seferlik paket",
+          title: "Başlangıç",
+          description:
+            "Teknik ve temel SEO altyapısını bir kez düzenlemek isteyen işletmeler için.",
+          price: "6.000 ₺",
+          priceNote: "+ KDV · tek seferlik",
+          features: [
+            "Teknik SEO denetimi ve düzeltmeler",
+            "Başlık, meta açıklama ve h1 düzeni",
+            "Sitemap ve robots düzenlemesi",
+            "Hız ve mobil uyum kontrolü",
+            "Yapılandırılmış veri kurulumu",
+            "Google Search Console ve Analytics kurulumu",
+            "Google İşletme Profili optimizasyonu",
+            "Kısa durum raporu",
+          ],
+        },
+        {
+          label: "Aylık paket",
+          title: "Büyüme",
+          description:
+            "Düzenli içerik ve GEO çalışmasıyla görünürlüğünü adım adım geliştirmek isteyenler için.",
+          price: "4.500 ₺",
+          priceNote: "+ KDV / ay",
+          features: [
+            "Başlangıç kapsamı +",
+            "Ayda 4 SEO uyumlu blog yazısı",
+            "En fazla 3 temel sayfa için GEO optimizasyonu (ana sayfa, hakkımızda, iletişim gibi)",
+            "Yerel SEO ve yorum yönetimi önerileri",
+            "Mevcut içeriklerin güncellenmesi",
+            "İç link düzeni",
+            "Aylık rapor",
+          ],
+        },
+        {
+          label: "Aylık paket",
+          title: "Atılım",
+          description:
+            "Daha derin içerik ve güçlü bir strateji isteyen, rekabetin yoğun olduğu işletmeler için.",
+          price: "8.000 ₺",
+          priceNote: "+ KDV / ay",
+          features: [
+            "Büyüme kapsamı +",
+            "Ayda 8 blog yazısı",
+            "Gelişmiş strateji",
+            "Gerekirse yeni sayfa oluşturma ve içerik derinliği katma (ayda en fazla 2 yeni sayfa)",
+            "Konu kümeleri stratejisi",
+            "Rakip boşluk analizi",
+            "Dönüşüm odaklı sayfa iyileştirmeleri",
+            "Kısa cevap ve SSS blokları ile 10 sayfaya kadar geniş GEO",
+            "Aylık strateji görüşmesi",
+          ],
+        },
+        {
+          label: "Aylık paket",
+          title: "Kapsamlı",
+          description:
+            "Tüm sitede kapsamlı çalışma, marka takibi ve itibar desteği isteyen işletmeler için.",
+          price: "13.000 ₺",
+          priceNote: "+ KDV / ay",
+          features: [
+            "Atılım kapsamı +",
+            "Ayda 12 blog yazısı",
+            "Tüm sitede GEO optimizasyonu",
+            "Yapay zekâ aramalarında marka görünürlüğü takibi",
+            "İtibar ve dış kaynak çalışması (dizin ve profil kayıtları, yorum akışı, konuk yazı önerileri)",
+            "Çok dilli SEO",
+            "Aylık strateji görüşmesi",
+          ],
+        },
+      ],
+    },
+    contact: {
+      eyebrow: "Birlikte başlayalım",
+      title: "Markanız için doğru SEO ve GEO paketini seçelim.",
+      description:
+        "Web sitenizin mevcut durumunu konuşalım, ihtiyacınıza uygun paketi ve çalışma planını birlikte belirleyelim.",
+      action: "İletişime geç",
+    },
+    faq: {
+      eyebrow: "SEO ve GEO",
+      title: "SEO ve GEO paketleri hakkında merak edilenler.",
+      description:
+        "Kapsam, süre, onay süreci ve sözleşme düzeniyle ilgili bilmeniz gerekenler.",
+      items: [
+        {
+          question: "SEO ile GEO arasındaki fark nedir?",
+          answer:
+            "SEO, sitenizin Google gibi arama motorlarında bulunabilir olması için yapılan teknik, içerik ve bağlantı çalışmalarıdır. GEO ise aynı içeriğin yapay zekâ destekli cevap araçlarında markanız hakkında doğru ve tutarlı bilgi verebilmesi için net, yapılandırılmış ve güvenilir hazırlanmasıdır. İkisi birbirini tamamlar; sağlam bir SEO temeli GEO çalışmasını da kolaylaştırır.",
+        },
+        {
+          question: "Çalışmaların etkisi ne kadar sürede görülür?",
+          answer:
+            "Süre; sitenizin mevcut durumuna, sektörünüzdeki rekabete ve içeriklerin yayına alınma hızına göre değişir. Teknik düzeltmeler kısa sürede tamamlanır, ancak arama motorlarının içerikleri değerlendirmesi genellikle haftalar ve aylar alır. Bu yüzden aylık paketlerde en az 3 aylık çalışma öneriyoruz.",
+        },
+        {
+          question: "Sıralama veya yapay zekâ cevaplarında yer alma garantisi veriyor musunuz?",
+          answer:
+            "Hayır. Arama sıralamaları ve yapay zekâ cevapları arama motorlarının ve yapay zekâ araçlarının kontrolündedir; bu nedenle sıralama, trafik veya yapay zekâ cevaplarında yer alma garantisi verilmez. Biz yaptığımız işleri ve takip ettiğimiz göstergeleri raporlarla açık biçimde paylaşırız.",
+        },
+        {
+          question: "Blog yazılarını kim onaylar?",
+          answer:
+            "Yazılar yayından önce onayınıza sunulur. Konu başlıklarını birlikte belirler, taslakları sizinle paylaşır, istediğiniz revizeleri uygular ve onayınızdan sonra yayına alırız. İşletmenize özgü bilgileri doğruluk için sizinle teyit ederiz.",
+        },
+        {
+          question: "Paketler arasında geçiş yapabilir miyim, sözleşme süresi nedir?",
+          answer:
+            "İhtiyaçlarınız değiştikçe paket geçişi konuşulabilir ve çalışma dönemi başında planlanır. Aylık paketlerde en az 3 aylık çalışma önerilir; sözleşme süresi ve koşulları teklif aşamasında netleştirilir.",
+        },
+      ],
+    },
+  },
+  faqPage: {
+    hero: {
+      eyebrow: "SSS",
+      title: "Sıkça sorulan sorular",
+      description:
+        "Süreç, paketler ve çalışma şeklimizle ilgili merak ettiklerinizin cevapları burada.",
+    },
+    navLabel: "Soru kategorileri",
+    categories: {
+      egenhub: "eGenHub",
+      services: "Hizmetler",
+      websites: "Websites",
+      socialMedia: "Sosyal Medya",
+      about: "Hakkımızda",
+      contact: "İletişim",
+    },
+  },
   about: {
     faq: {
       eyebrow: "Sıkça Sorulan Sorular",
@@ -595,6 +762,8 @@ export const tr: Dictionary = {
     hero: {
       eyebrow: "Hizmetler",
       titleLines: ["Markanızı büyüten", "dijital hizmetler,", "tek ekipte."],
+      titleHighlight: "büyüten",
+      titleEmphasis: "Markanızı",
       description:
         "Web sitesinden pazaryeri mağazasına, SEO'dan sosyal medyaya, çekimden marka stratejisine kadar markanızın dijitaldeki ihtiyaçlarını tek ekiple planlıyor ve yönetiyoruz.",
       indexLabel: "Hizmet listesi",
@@ -805,6 +974,8 @@ export const tr: Dictionary = {
     hero: {
       eyebrow: "İletişim",
       titleLines: ["Bir fikirle başlayın,", "gerisini birlikte kuralım."],
+      titleHighlight: "birlikte",
+      titleEmphasis: "fikirle",
       description:
         "Markanız, web siteniz ya da yeni bir kampanyanız için aklınızdakileri paylaşın. Formu doldurun, arayın ya da WhatsApp'tan yazın; ihtiyacınıza en uygun yolu birlikte belirleyelim.",
     },
@@ -815,8 +986,7 @@ export const tr: Dictionary = {
       addressLabel: "Adres",
       phoneLabel: "Telefon",
       emailLabel: "E-posta",
-      directions: "Yol tarifi al",
-      directionsLabel: "Yol tarifi al, Google Haritalar yeni sekmede açılır",
+      addressNote: "Ziyaretler yalnızca randevuyla gerçekleşir.",
       copyLabel: "{label} bilgisini kopyala",
       copied: "{label} panoya kopyalandı",
       whatsapp: {
@@ -829,23 +999,66 @@ export const tr: Dictionary = {
       },
     },
     form: {
-      eyebrow: "Proje formu",
-      title: "Projenizi anlatın",
+      eyebrow: "Talep formu",
+      title: "Talebinizi iletin",
       description:
-        "Üç kısa adımda ihtiyacınızı bize iletin. Sayfayı yenileseniz bile girdikleriniz bu sekmede korunur, gönderdiğinizde silinir.",
-      stepsLabel: "Form adımları",
-      stepLabel: "Adım {current} / {total}",
-      steps: ["İhtiyacınız", "Bilgileriniz", "Mesajınız"],
-      stepHints: [
-        "Size hangi konularda destek olabileceğimizi seçin.",
-        "Size nasıl ulaşacağımızı bilelim.",
-        "Projenizden kısaca bahsedin ve onayınızı verin.",
-      ],
-      services: {
-        legend: "Neye ihtiyacınız var?",
-        hint: "Birden fazla hizmet seçebilirsiniz.",
-        none: "Hiçbiri / henüz emin değilim",
+        "Online görüşmeyi herkes talep edebilir, ziyaret yalnızca İzmir içindir. Tercih ettiğiniz günü yazın, kesin saati sizinle konuşarak belirleyelim. Fiyat için kısa bir teklif talebi de bırakabilirsiniz.",
+      channel: {
+        legend: "Talebiniz nedir?",
+        intro:
+          "Online görüşmeyi herkes talep edebilir. Ziyaret talebi yalnızca İzmir içindir. Fiyat için Teklif Al seçeneğini kullanın.",
+        visit: {
+          title: "Ziyaret Talep Et",
+          description: "Yalnızca İzmir içi. Sizi ziyaret edelim.",
+          info: "Yalnızca İzmir içi: ofisimize gelmeniz gerekmez, biz size geliriz.",
+        },
+        online: {
+          title: "Online Görüşme Talep Et",
+          description: "Herkes için. Google Meet, telefon veya WhatsApp.",
+          info: "Her yerden: Google Meet, telefon veya WhatsApp ile görüşürüz.",
+        },
+        quote: {
+          title: "Teklif Al",
+          description: "Kısa bir formla fiyat teklifi isteyin.",
+          info: "Mesajınızı bırakın, size teklifle dönüş yapalım.",
+        },
       },
+      visit: {
+        legend: "Ziyaret bilgileri",
+        districtLabel: "İlçe",
+        districtPlaceholder: "İlçe seçin",
+        addressLabel: "Adres notu",
+        addressPlaceholder: "Mahalle, cadde veya işletme adı",
+        addressHint: "Ziyaret için kesin adresi görüşmede netleştiririz.",
+      },
+      online: {
+        legend: "Görüşme platformu",
+        platforms: {
+          meet: "Google Meet",
+          phone: "Telefon",
+          whatsapp: "WhatsApp",
+        },
+      },
+      schedule: {
+        legend: "Tercih ettiğiniz zaman",
+        dateLabel: "Tercih edilen gün",
+        dateHint: "Geçmiş tarih seçilemez.",
+        periodLegend: "Zaman dilimi",
+        periods: { morning: "Sabah", noon: "Öğle", evening: "Akşam" },
+        note: "Kesin saati size e-posta veya telefonla dönüş yaparak onaylayacağız.",
+      },
+      quote: {
+        serviceLabel: "İlgilendiğiniz hizmet",
+        servicePlaceholder: "Hizmet seçin",
+        services: {
+          other: "Diğer",
+        },
+        noteLabel: "Mesajınız",
+        notePlaceholder: "İhtiyacınızı bir iki cümleyle yazın.",
+        noteHint: "İsteğe bağlı, en fazla {max} karakter.",
+        successText: "Talebinizi aldık. Size e-posta veya telefonla teklifle dönüş yapacağız.",
+      },
+      detailsLegend: "Bilgileriniz ve mesajınız",
       fields: {
         name: { label: "Ad soyad", placeholder: "Adınız ve soyadınız" },
         phone: {
@@ -854,114 +1067,58 @@ export const tr: Dictionary = {
           hint: "Türkiye veya uluslararası formatta yazabilirsiniz.",
         },
         email: { label: "E-posta", placeholder: "ornek@firma.com" },
-        sector: {
-          label: "Sektör",
-          placeholder: "Sektör seçin",
-          options: {
-            ecommerce: "E-ticaret ve perakende",
-            health: "Sağlık",
-            tourism: "Turizm ve otelcilik",
-            construction: "İnşaat ve gayrimenkul",
-            education: "Eğitim",
-            food: "Gıda ve restoran",
-            technology: "Teknoloji ve yazılım",
-            manufacturing: "Üretim ve sanayi",
-            other: "Diğer",
-          },
-        },
+        business: { label: "İşletme adı", placeholder: "Şirketinizin veya markanızın adı" },
+        sector: { label: "Sektör", placeholder: "Örneğin turizm, sağlık, e-ticaret" },
         message: {
           label: "Mesajınız",
           placeholder:
-            "Projenizden, hedeflerinizden ve zaman planınızdan kısaca bahsedin.",
+            "Projenizden, hedeflerinizden ve görüşmede konuşmak istediklerinizden kısaca bahsedin.",
           hint: "En az {min}, en fazla {max} karakter.",
           counter: "{count} / {max}",
         },
       },
       optional: "İsteğe bağlı",
-      required: "Zorunlu",
       consent: {
         label:
           "Kişisel verilerimin, talebime yanıt verilmesi amacıyla KVKK kapsamında işlenmesine açık rıza veriyorum.",
         summaryTitle: "Aydınlatma metni özeti",
         summary:
-          "Formda paylaştığınız ad soyad, telefon, e-posta, sektör ve mesaj bilgileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında yalnızca talebinizi değerlendirmek ve sizinle iletişime geçmek amacıyla işlenir. Bu bilgiler başka bir amaçla kullanılmaz. Kanunun 11. maddesindeki haklarınız için {email} adresine yazabilirsiniz.",
+          "Formda paylaştığınız ad soyad, telefon, e-posta, işletme adı, sektör, ilçe, adres notu, tercih ettiğiniz gün ve mesaj bilgileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında yalnızca talebinizi değerlendirmek ve sizinle iletişime geçmek amacıyla işlenir. Bu bilgiler başka bir amaçla kullanılmaz. Kanunun 11. maddesindeki haklarınız için {email} adresine yazabilirsiniz.",
+        linkLabel: "Gizlilik politikasını oku",
       },
       honeypot: "Bu alanı boş bırakın",
-      next: "Devam",
-      back: "Geri",
-      submit: "Gönder",
+      submit: "Talebi gönder",
       sending: "Gönderiliyor",
       errors: {
         required: "Bu alan zorunludur.",
+        channel: "Ziyaret veya online görüşme seçeneklerinden birini seçin.",
+        district: "Listeden bir ilçe seçin.",
+        platform: "Bir görüşme platformu seçin.",
+        service: "Listeden bir hizmet seçin.",
+        date: "Geçerli bir tarih seçin.",
+        datePast: "Geçmiş bir tarih seçilemez.",
+        dateFar: "Lütfen daha yakın bir tarih seçin.",
+        period: "Listeden bir zaman dilimi seçin.",
         name: "Lütfen adınızı ve soyadınızı yazın.",
         phone: "Geçerli bir telefon numarası yazın, örneğin +90 532 123 45 67.",
         email: "Geçerli bir e-posta adresi yazın, örneğin ad@firma.com.",
-        services: "En az bir seçenek işaretleyin.",
-        sector: "Listeden bir sektör seçin.",
         messageShort: "Mesajınız en az {min} karakter olmalı.",
         messageLong: "Mesajınız en fazla {max} karakter olabilir.",
         tooLong: "Bu alan çok uzun.",
         consent: "Göndermek için açık rıza onayı gereklidir.",
         server:
-          "Mesajınız şu anda gönderilemedi. Girdikleriniz korunuyor, lütfen biraz sonra tekrar deneyin.",
+          "Talebiniz şu anda gönderilemedi. Girdikleriniz korunuyor, lütfen biraz sonra tekrar deneyin.",
         rateLimited:
           "Kısa sürede çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.",
         invalid: "Form gönderilemedi. Lütfen alanları kontrol edip tekrar deneyin.",
+        unavailable:
+          "Form şu anda kullanılamıyor. Lütfen bizi telefonla ya da e-posta ile arayın.",
       },
       success: {
-        title: "Mesajınız bize ulaştı",
-        text: "Teşekkürler. Talebinizi inceleyip paylaştığınız iletişim bilgileri üzerinden size dönüş yapacağız.",
-        again: "Yeni mesaj gönder",
+        title: "Talebiniz bize ulaştı, teşekkürler",
+        text: "Kesin saati onaylayıp size e-posta veya telefonla dönüş yapacağız.",
+        again: "Yeni talep gönder",
       },
-      whatsapp: {
-        action: "WhatsApp ile gönder",
-        actionLabel: "Formu WhatsApp ile gönder, yeni sekmede açılır",
-        greeting: "Merhaba, ben {name},",
-        request:
-          "{sector} sektöründeki faaliyetlerimiz için {services} hizmetlerine ihtiyacımız var.",
-        requestNoSector: "faaliyetlerimiz için {services} hizmetlerine ihtiyacımız var.",
-        unsure:
-          "{sector} sektöründeki faaliyetlerimiz için hangi hizmetlerin uygun olacağı konusunda destek almak istiyoruz.",
-        unsureNoSector:
-          "faaliyetlerimiz için hangi hizmetlerin uygun olacağı konusunda destek almak istiyoruz.",
-        closing: "Konu hakkında yardımcı olabilir misiniz?",
-        listSeparator: ", ",
-        listLastSeparator: " ve ",
-        listLastSeparatorAlt: " ile ",
-        services: {
-          "web-design": "web tasarım",
-          "e-commerce": "e-ticaret",
-          "seo-geo": "SEO ve GEO",
-          "social-media": "sosyal medya",
-          "content-production": "içerik üretimi",
-          advertising: "reklam",
-          "photo-video": "fotoğraf ve video çekimi",
-          "brand-identity": "marka kimliği",
-          "brand-strategy": "marka stratejisi",
-        },
-        sectors: {
-          ecommerce: "e-ticaret ve perakende",
-          health: "sağlık",
-          tourism: "turizm ve otelcilik",
-          construction: "inşaat ve gayrimenkul",
-          education: "eğitim",
-          food: "gıda ve restoran",
-          technology: "teknoloji ve yazılım",
-          manufacturing: "üretim ve sanayi",
-          other: "",
-        },
-        successTitle: "Mesajınız WhatsApp'ta hazır",
-        successText:
-          "Açılan WhatsApp penceresinde gönder tuşuna basarak mesajınızı bize iletebilirsiniz. Form bilgileri bu sayfadan silindi.",
-      },
-    },
-    map: {
-      eyebrow: "Ofis",
-      title: "Ofisimizin konumu",
-      description: "Ofisimiz İzmir Bayraklı'da, Folkart Towers'ta.",
-      iframeTitle: "eGenHub ofisinin konumu, OpenStreetMap haritası",
-      directions: "Yol tarifi al",
-      directionsLabel: "Yol tarifi al, Google Haritalar yeni sekmede açılır",
     },
     faq: {
       eyebrow: "İletişim",
@@ -977,27 +1134,27 @@ export const tr: Dictionary = {
         {
           question: "Ofisiniz nerede?",
           answer:
-            "Ofisimiz {address} adresinde. Harita bölümündeki Yol tarifi al bağlantısıyla konumumuza kolayca ulaşabilirsiniz.",
+            "Ofisimiz {address} adresinde. Ziyaretler yalnızca randevuyla gerçekleşir; İzmir içindeyseniz formdan ziyaret talep edebilirsiniz.",
         },
         {
           question: "Formda hangi bilgileri paylaşmam gerekiyor?",
           answer:
-            "Ad soyad, telefon, e-posta, ihtiyaç duyduğunuz hizmetler ve kısa bir mesaj yeterli. Sektör bilgisi isteğe bağlıdır ve talebinizi daha iyi anlamamıza yardımcı olur.",
+            "Talep türünü, ad soyad, telefon, e-posta, işletme adı ve sektör paylaşmanız yeterli. Teklif için ilgilendiğiniz hizmet ve isteğe bağlı mesaj, görüşme için mesaj ve tercih ettiğiniz gün istenir. Ziyaret için ilçe, online görüşme için platform seçilir; tercih ettiğiniz gün ve zaman dilimi isteğe bağlıdır.",
         },
         {
-          question: "Hangi hizmete ihtiyacım olduğundan emin değilim. Ne yapmalıyım?",
+          question: "Ziyaret mi online görüşme mi talep etmeliyim?",
           answer:
-            "Formdaki Hiçbiri / henüz emin değilim seçeneğini işaretleyip hedeflerinizi mesajınızda anlatmanız yeterli. Size uygun hizmetleri birlikte belirleriz.",
+            "Online görüşmeyi İzmir içi ve dışı herkes talep edebilir; Google Meet, telefon veya WhatsApp üzerinden görüşürüz. Ziyaret talebi yalnızca İzmir içindir; ziyaret seçerseniz ilçenizi belirtmeniz yeterli. Yalnızca fiyat öğrenmek istiyorsanız Teklif Al seçeneğiyle kısa bir form doldurmanız yeterli.",
         },
         {
-          question: "Birden fazla hizmet için tek formla başvurabilir miyim?",
+          question: "Görüşme saatini nasıl belirliyoruz?",
           answer:
-            "Evet. Formda birden fazla hizmeti aynı anda seçebilirsiniz; talebinizi bir bütün olarak değerlendiririz.",
+            "Formda tercih ettiğiniz günü ve sabah, öğle ya da akşam zaman dilimini seçersiniz. Kesin saati size e-posta veya telefonla dönüş yaparak onaylarız.",
         },
         {
           question: "Formda paylaştığım bilgiler nasıl kullanılıyor?",
           answer:
-            "Bilgileriniz, KVKK kapsamında verdiğiniz açık rızaya dayanarak yalnızca talebinizi değerlendirmek ve sizinle iletişime geçmek için kullanılır. Formu doldururken girdikleriniz yalnızca bu tarayıcı sekmesinde geçici olarak tutulur ve gönderimden sonra silinir.",
+            "Bilgileriniz, KVKK kapsamında verdiğiniz açık rızaya dayanarak yalnızca talebinizi değerlendirmek ve sizinle iletişime geçmek için kullanılır.",
         },
       ],
     },

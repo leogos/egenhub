@@ -17,12 +17,14 @@ type HomeTransitionProps = {
   heroContent: HeroContent;
   featuredContent: FeaturedContent;
   contactHref: string;
+  referencesHref: string;
 };
 
 export function HomeTransition({
   heroContent,
   featuredContent,
   contactHref,
+  referencesHref,
 }: HomeTransitionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -93,7 +95,7 @@ export function HomeTransition({
           <Hero content={heroContent} contactHref={contactHref} />
         </div>
         <div ref={featuredRef} className={styles["transition-featured"]}>
-          <Featured content={featuredContent} />
+          <Featured content={featuredContent} referencesHref={referencesHref} />
         </div>
       </div>
     </div>

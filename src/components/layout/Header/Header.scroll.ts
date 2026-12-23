@@ -53,7 +53,13 @@ export function useHeaderScroll(
         return;
       }
 
-      if (performance.now() < lockRef.current || root.dataset.pageLoader) {
+      const loader = root.dataset.pageLoader;
+
+      if (
+        performance.now() < lockRef.current ||
+        loader === "active" ||
+        loader === "leaving"
+      ) {
         lastY = y;
         return;
       }
@@ -69,7 +75,15 @@ export function useHeaderScroll(
         return;
       }
 
-      if (header?.contains(document.activeElement)) return;
+      const active = document.activeElement;
+
+      if (
+        active instanceof Element &&
+        header?.contains(active) &&
+        active.matches(":focus-visible")
+      ) {
+        return;
+      }
 
       setHeaderHidden(true);
     };

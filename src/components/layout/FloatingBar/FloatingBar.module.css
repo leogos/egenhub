@@ -75,6 +75,16 @@
   transform-origin: 50% 50%;
 }
 
+.floating-bar .floating-bar-meeting {
+  width: auto;
+  gap: 0.5rem;
+  padding-inline: 1rem;
+  font-size: calc(var(--font-body-small-size) * 0.875);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .floating-bar-dot {
   position: absolute;
   top: 0.4375rem;
@@ -179,6 +189,10 @@
   --bar-delay: 160ms;
 }
 
+:global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar-icon:nth-child(3) {
+  --bar-delay: 240ms;
+}
+
 :global(html[data-header-hidden="true"]:not([data-bar-field]):not([data-bar-form])) .floating-bar-dot {
   animation: floating-bar-breathe 2400ms ease-in-out 800ms infinite;
 }
@@ -224,6 +238,23 @@
 .floating-bar .floating-bar-quote:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+@media (max-width: 30rem) {
+  .floating-bar .floating-bar-meeting {
+    width: 2.75rem;
+    padding-inline: 0;
+  }
+
+  .floating-bar-meeting-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

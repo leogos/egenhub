@@ -1,126 +1,69 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useRef,
   useState,
   useTransition,
-  type CSSProperties,
   type FormEvent,
   type ReactNode,
 } from "react";
-import { gsap } from "gsap";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button/Button";
 import type { Locale } from "@/i18n/config";
-import type { ContactContent, ServiceSlug } from "@/i18n/dictionaries/types";
+import type { ContactContent } from "@/i18n/dictionaries/types";
 import {
+  channelQueryValues,
+  contactChannels,
+  contactPeriods,
+  contactPlatforms,
+  contactServices,
+  izmirDistricts,
+  type ContactService,
+} from "@/lib/contact/contact.data";
+import {
+  contactFieldOrder,
   contactLimits,
-  contactSteps,
   emptyContactValues,
-  getStepOfField,
-  isSectorKey,
-  isServiceValue,
-  noServiceValue,
-  sectorKeys,
+  getMaxDateIso,
+  getTodayIso,
+  isDistrict,
+  isService,
+  validateContact,
   validateField,
-  validateFields,
   type ContactErrors,
   type ContactField,
   type ContactFieldError,
   type ContactFormError,
-  type ContactServiceValue,
   type ContactValues,
 } from "@/lib/contact/validation";
-import { ServiceIcon } from "../services/ServiceIcon";
-import { buildWhatsAppMessage } from "@/lib/contact/whatsapp";
 import { submitContact } from "./actions";
-import { WhatsAppIcon } from "./WhatsAppIcon";
 import styles from "./ContactForm.module.css";
-
-const storageKey = "egenhub:contact-draft";
-const lastStep = contactSteps.length - 1;
-
-type Draft = {
-  step: number;
-  values: Omit<ContactValues, "consent">;
-};
 
 type ContactFormProps = {
   lang: Locale;
-  whatsappNumber: string;
   content: ContactContent["form"];
-  services: { slug: ServiceSlug; title: string }[];
+  serviceLabels: Record<ContactService, string>;
+  privacyHref: string;
   children: ReactNode;
 };
 
-type FocusTarget = "heading" | "success" | ContactField | null;
-
-function clampText(value: unknown, max: number) {
-  return typeof value === "string" ? value.slice(0, max) : "";
-}
-
-function readDraft(): Draft | null {
-  try {
-    const raw = window.sessionStorage.getItem(storageKey);
-
-    if (!raw) return null;
-
-    const parsed = JSON.parse(raw) as Partial<Draft>;
-    const values = (parsed.values ?? {}) as Partial<Draft["values"]>;
-    const services = Array.isArray(values.services)
-      ? values.services.filter(isServiceValue)
-      : [];
-    const step = Number(parsed.step);
-
-    return {
-      step: Number.isInteger(step) ? Math.min(Math.max(step, 0), lastStep) : 0,
-      values: {
-        services: services.includes(noServiceValue)
-          ? [noServiceValue]
-          : services,
-        name: clampText(values.name, contactLimits.name.max),
-        phone: clampText(values.phone, contactLimits.phone.max),
-        email: clampText(values.email, contactLimits.email.max),
-        sector: isSectorKey(values.sector) ? values.sector : "",
-        message: clampText(values.message, contactLimits.message.max),
-      },
-    };
-  } catch {
-    return null;
-  }
-}
-
-function writeDraft(draft: Draft | null) {
-  try {
-    if (!draft) {
-      window.sessionStorage.removeItem(storageKey);
-      return;
-    }
-
-    window.sessionStorage.setItem(storageKey, JSON.stringify(draft));
-  } catch {}
-}
-
-function toDraft(step: number, values: ContactValues): Draft | null {
-  const rest: Draft["values"] = {
-    services: values.services,
-    name: values.name,
-    phone: values.phone,
-    email: values.email,
-    sector: values.sector,
-    message: values.message,
-  };
-  const isEmpty =
-    !rest.services.length &&
-    !rest.name.trim() &&
-    !rest.phone.trim() &&
-    !rest.email.trim() &&
-    !rest.sector &&
-    !rest.message.trim();
-
-  return isEmpty ? null : { step, values: rest };
-}
+const fieldTargets: Record<ContactField, string> = {
+  channel: "contact-channel-visit",
+  district: "contact-district",
+  address: "contact-address",
+  platform: "contact-platform-meet",
+  date: "contact-date",
+  period: "contact-period-morning",
+  name: "contact-name",
+  phone: "contact-phone",
+  email: "contact-email",
+  service: "contact-service",
+  business: "contact-business",
+  sector: "contact-sector",
+  message: "contact-message",
+  consent: "contact-consent",
+};
 
 function CheckMark() {
   return (
@@ -131,6 +74,34 @@ function CheckMark() {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function SubmitSpinner() {
+  return (
+    <svg
+      className={styles["spinner"]}
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle
+        cx="9"
+        cy="9"
+        r="6.5"
+        stroke="currentColor"
+        strokeOpacity="0.3"
+        strokeWidth="2"
+      />
+      <path
+        d="M9 2.5a6.5 6.5 0 0 1 6.5 6.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
       />
     </svg>
   );
@@ -158,41 +129,32 @@ function ArrowIcon() {
 
 export function ContactForm({
   lang,
-  whatsappNumber,
   content,
-  services,
+  serviceLabels,
+  privacyHref,
   children,
 }: ContactFormProps) {
   const [values, setValues] = useState<ContactValues>(emptyContactValues);
-  const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [touched, setTouched] = useState<
     Partial<Record<ContactField, boolean>>
   >({});
   const [formError, setFormError] = useState<ContactFormError | null>(null);
-  const [success, setSuccess] = useState<"sent" | "whatsapp" | null>(null);
-  const isSuccess = success !== null;
+  const [success, setSuccess] = useState(false);
+  const [sentChannel, setSentChannel] = useState<ContactValues["channel"]>("");
   const [announcement, setAnnouncement] = useState("");
+  const [today, setToday] = useState("");
   const [isSending, startTransition] = useTransition();
   const startedAtRef = useRef(0);
-  const restoredRef = useRef(false);
-  const draftRef = useRef<Draft | null>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
-  const stepRef = useRef<HTMLDivElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
-  const focusRef = useRef<FocusTarget>(null);
-  const animateRef = useRef(false);
+  const focusRef = useRef<string | null>(null);
 
-  const total = contactSteps.length;
+  const submitLabel = values.channel
+    ? content.channel[values.channel].title
+    : content.submit;
 
-  const formatStep = useCallback(
-    (index: number) =>
-      content.stepLabel
-        .replace("{current}", String(index + 1))
-        .replace("{total}", String(total)),
-    [content.stepLabel, total],
-  );
+  const maxDate = today ? getMaxDateIso(today) : undefined;
 
   const getErrorText = (error: ContactFieldError | ContactFormError) =>
     content.errors[error]
@@ -203,52 +165,31 @@ export function ContactForm({
     startedAtRef.current = Date.now();
 
     const frame = window.requestAnimationFrame(() => {
-      const draft = readDraft();
-
-      if (draft) {
-        setValues({ ...emptyContactValues, ...draft.values });
-        setStep(draft.step);
-      } else {
-        const service = new URLSearchParams(window.location.search).get(
-          "service",
-        );
-
-        if (isServiceValue(service) && service !== noServiceValue) {
-          setValues((current) => ({ ...current, services: [service] }));
-        }
-      }
+      setToday(getTodayIso());
 
       const url = new URL(window.location.href);
+      const serviceParam = url.searchParams.get("service");
+      const service = isService(serviceParam) ? serviceParam : undefined;
+      const channel =
+        channelQueryValues[url.searchParams.get("kanal") ?? ""] ??
+        (service ? "quote" : undefined);
 
-      if (url.searchParams.has("service")) {
+      if (channel) {
+        setValues((current) => ({
+          ...current,
+          channel,
+          service: channel === "quote" && service ? service : current.service,
+        }));
+      }
+
+      if (url.searchParams.has("kanal") || url.searchParams.has("service")) {
+        url.searchParams.delete("kanal");
         url.searchParams.delete("service");
         window.history.replaceState(window.history.state, "", url);
       }
-
-      restoredRef.current = true;
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  useEffect(() => {
-    if (!restoredRef.current || isSuccess) return;
-
-    draftRef.current = toDraft(step, values);
-
-    const timer = window.setTimeout(() => writeDraft(draftRef.current), 300);
-
-    return () => window.clearTimeout(timer);
-  }, [values, step, isSuccess]);
-
-  useEffect(() => {
-    const flush = () => {
-      if (restoredRef.current) writeDraft(draftRef.current);
-    };
-
-    window.addEventListener("pagehide", flush);
-
-    return () => window.removeEventListener("pagehide", flush);
   }, []);
 
   useEffect(() => {
@@ -256,46 +197,12 @@ export function ContactForm({
 
     focusRef.current = null;
 
-    if (target === "heading") headingRef.current?.focus();
-    if (target === "success") successRef.current?.focus();
+    if (target) document.getElementById(target)?.focus();
+  }, [errors, success]);
 
-    if (target && target !== "heading" && target !== "success") {
-      const id =
-        target === "services"
-          ? `contact-service-${values.services[0] ?? services[0]?.slug}`
-          : `contact-${target}`;
-
-      document.getElementById(id)?.focus();
-    }
-
-    const panel = stepRef.current;
-
-    if (
-      animateRef.current &&
-      panel &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      animateRef.current = false;
-
-      const tween = gsap.fromTo(
-        panel,
-        { autoAlpha: 0, clipPath: "inset(0% 0% 0% 12%)" },
-        {
-          autoAlpha: 1,
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 0.55,
-          ease: "power3.out",
-          clearProps: "clipPath,opacity,visibility",
-        },
-      );
-
-      return () => {
-        tween.kill();
-      };
-    }
-
-    animateRef.current = false;
-  }, [step, isSuccess, errors, services, values.services]);
+  useEffect(() => {
+    if (success) successRef.current?.focus();
+  }, [success]);
 
   const revalidate = (
     field: ContactField,
@@ -304,7 +211,7 @@ export function ContactForm({
   ) => {
     if (!force && !touched[field] && !errors[field]) return;
 
-    const error = validateField(field, nextValues);
+    const error = validateField(field, nextValues, today);
 
     setErrors((current) => {
       if (current[field] === error) return current;
@@ -329,122 +236,53 @@ export function ContactForm({
     revalidate(field as ContactField, nextValues);
   };
 
+  const selectChannel = (channel: ContactValues["channel"]) => {
+    const nextValues = { ...values, channel };
+
+    setValues(nextValues);
+    setFormError(null);
+    setErrors((current) => {
+      const next = { ...current };
+
+      delete next.channel;
+      delete next.district;
+      delete next.platform;
+      delete next.service;
+
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    const handleChannel = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+
+      if (detail === "online" || detail === "visit" || detail === "quote") {
+        selectChannel(detail);
+      }
+    };
+
+    window.addEventListener("contact:channel", handleChannel);
+
+    return () => window.removeEventListener("contact:channel", handleChannel);
+  });
+
   const handleBlur = (field: ContactField) => {
     setTouched((current) => ({ ...current, [field]: true }));
     revalidate(field, values, true);
   };
 
-  const toggleService = (value: ContactServiceValue) => {
-    let next: ContactServiceValue[];
-
-    if (value === noServiceValue) {
-      next = values.services.includes(noServiceValue) ? [] : [noServiceValue];
-    } else {
-      const withoutNone = values.services.filter(
-        (item) => item !== noServiceValue,
-      );
-
-      next = withoutNone.includes(value)
-        ? withoutNone.filter((item) => item !== value)
-        : [...withoutNone, value];
-    }
-
-    const nextValues = { ...values, services: next };
-
-    setValues(nextValues);
-    setFormError(null);
-    setTouched((current) => ({ ...current, services: true }));
-    revalidate("services", nextValues, true);
-  };
-
   const showErrors = (nextErrors: ContactErrors) => {
     const fields = Object.keys(nextErrors) as ContactField[];
-    const first = contactSteps
-      .flat()
-      .find((field) => fields.includes(field));
+    const first = contactFieldOrder.find((field) => fields.includes(field));
 
-    setErrors((current) => ({ ...current, ...nextErrors }));
+    setErrors(nextErrors);
     setTouched((current) => ({
       ...current,
       ...Object.fromEntries(fields.map((field) => [field, true])),
     }));
 
-    if (!first) return;
-
-    const targetStep = getStepOfField(first);
-
-    if (targetStep !== step) {
-      animateRef.current = true;
-      setStep(targetStep);
-    }
-
-    focusRef.current = first;
-  };
-
-  const goToStep = (index: number) => {
-    animateRef.current = true;
-    focusRef.current = "heading";
-    setFormError(null);
-    setStep(index);
-    setAnnouncement(`${formatStep(index)}: ${content.steps[index]}`);
-  };
-
-  const handleNext = () => {
-    const stepErrors = validateFields(contactSteps[step], values);
-
-    if (Object.keys(stepErrors).length) {
-      showErrors(stepErrors);
-      return;
-    }
-
-    goToStep(Math.min(step + 1, lastStep));
-  };
-
-  const completeForm = (kind: "sent" | "whatsapp") => {
-    draftRef.current = null;
-    writeDraft(null);
-    setValues(emptyContactValues);
-    setErrors({});
-    setTouched({});
-    setFormError(null);
-    setStep(0);
-    setSuccess(kind);
-    setAnnouncement(
-      kind === "sent" ? content.success.title : content.whatsapp.successTitle,
-    );
-    focusRef.current = "success";
-    animateRef.current = true;
-
-    if (honeypotRef.current) honeypotRef.current.value = "";
-  };
-
-  const handleWhatsApp = () => {
-    if (isSending) return;
-
-    const allErrors = validateFields(contactSteps.flat(), values);
-
-    if (Object.keys(allErrors).length) {
-      showErrors(allErrors);
-      return;
-    }
-
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      buildWhatsAppMessage(values, content.whatsapp, lang),
-    )}`;
-    const opened = window.open(url, "_blank");
-
-    if (opened) {
-      opened.opener = null;
-    } else {
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.click();
-    }
-
-    completeForm("whatsapp");
+    if (first) focusRef.current = fieldTargets[first];
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -452,15 +290,11 @@ export function ContactForm({
 
     if (isSending) return;
 
-    if (step < lastStep) {
-      handleNext();
-      return;
-    }
-
-    const allErrors = validateFields(contactSteps.flat(), values);
+    const allErrors = validateContact(values, today);
 
     if (Object.keys(allErrors).length) {
       showErrors(allErrors);
+      setAnnouncement(content.errors.invalid);
       return;
     }
 
@@ -479,7 +313,12 @@ export function ContactForm({
         );
 
         if (result.status === "success") {
-          completeForm("sent");
+          setValues(emptyContactValues);
+          setErrors({});
+          setTouched({});
+          setSentChannel(values.channel);
+          setSuccess(true);
+          setAnnouncement(content.success.title);
           return;
         }
 
@@ -500,14 +339,15 @@ export function ContactForm({
 
   const handleRestart = () => {
     startedAtRef.current = Date.now();
-    setSuccess(null);
-    setAnnouncement(`${formatStep(0)}: ${content.steps[0]}`);
-    focusRef.current = "heading";
-    animateRef.current = true;
+    setSuccess(false);
+    setAnnouncement("");
   };
 
   const describedBy = (field: ContactField, hint?: boolean) =>
-    [hint ? `contact-${field}-hint` : "", errors[field] ? `contact-${field}-error` : ""]
+    [
+      hint ? `contact-${field}-hint` : "",
+      errors[field] ? `contact-${field}-error` : "",
+    ]
       .filter(Boolean)
       .join(" ") || undefined;
 
@@ -520,7 +360,7 @@ export function ContactForm({
     ) : null;
 
   const renderInput = (
-    field: "name" | "phone" | "email",
+    field: "name" | "phone" | "email" | "business" | "sector",
     options: {
       type: string;
       autoComplete: string;
@@ -567,59 +407,81 @@ export function ContactForm({
   };
 
   const messageLength = values.message.trim().length;
+  const isQuote = values.channel === "quote";
+  const isMeeting = values.channel === "visit" || values.channel === "online";
 
   return (
     <div className={styles["form-layout"]}>
       <div className={styles["form-aside"]}>
         <div className={styles["form-intro"]}>{children}</div>
 
-        <ol
-          className={styles["steps"]}
-          aria-label={content.stepsLabel}
-          style={
-            {
-              "--progress": isSuccess ? 1 : step / (total - 1),
-            } as CSSProperties
-          }
-        >
-          {content.steps.map((title, index) => {
-            const state = isSuccess
-              ? "done"
-              : index < step
-                ? "done"
-                : index === step
-                  ? "current"
-                  : "upcoming";
+        {!success && (
+          <fieldset
+            className={styles["fieldset"]}
+            aria-describedby={
+              ["contact-channel-intro", errors.channel ? "contact-channel-error" : ""]
+                .filter(Boolean)
+                .join(" ")
+            }
+          >
+            <legend className={styles["legend"]}>
+              <h3>{content.channel.legend}</h3>
+            </legend>
+            <p id="contact-channel-intro" className={styles["step-hint"]}>
+              {content.channel.intro}
+            </p>
 
-            return (
-              <li
-                key={title}
-                className={styles["step"]}
-                data-state={state}
-                aria-current={state === "current" ? "step" : undefined}
-              >
-                <span className={styles["step-index"]} aria-hidden="true">
-                  <span className={styles["step-number"]}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className={styles["step-check"]}>
-                    <CheckMark />
-                  </span>
-                </span>
-                <span className={styles["step-title"]}>{title}</span>
-              </li>
-            );
-          })}
-        </ol>
+            <ul className={styles["channels"]}>
+              {contactChannels.map((channel) => (
+                <li key={channel} className={styles["channel"]}>
+                  <input
+                    id={`contact-channel-${channel}`}
+                    type="radio"
+                    name="channel"
+                    value={channel}
+                    className={styles["channel-input"]}
+                    checked={values.channel === channel}
+                    required
+                    onChange={() => selectChannel(channel)}
+                  />
+                  <label
+                    htmlFor={`contact-channel-${channel}`}
+                    className={styles["channel-card"]}
+                  >
+                    <span className={styles["channel-title"]}>
+                      {content.channel[channel].title}
+                    </span>
+                    <span className={styles["channel-text"]}>
+                      {content.channel[channel].description}
+                    </span>
+                    <span className={styles["channel-check"]} aria-hidden="true">
+                      <CheckMark />
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            {values.channel !== "" && (
+              <p className={styles["channel-info"]} role="status">
+                {content.channel[values.channel].info}
+              </p>
+            )}
+            {renderError("channel")}
+          </fieldset>
+        )}
       </div>
 
       <div className={styles["form-panel"]}>
-        <p className={styles["visually-hidden"]} aria-live="polite">
+        <p
+          className={styles["visually-hidden"]}
+          role="status"
+          aria-live="polite"
+        >
           {announcement}
         </p>
 
-        {isSuccess ? (
-          <div className={styles["success"]} ref={stepRef}>
+        {success ? (
+          <div className={styles["success"]}>
             <span className={styles["success-mark"]} aria-hidden="true">
               <span className={styles["success-burst"]} />
               <svg viewBox="0 0 64 64" fill="none">
@@ -635,14 +497,16 @@ export function ContactForm({
                 />
               </svg>
             </span>
-            <h3 ref={successRef} tabIndex={-1} className={styles["success-title"]}>
-              {success === "whatsapp"
-                ? content.whatsapp.successTitle
-                : content.success.title}
+            <h3
+              ref={successRef}
+              tabIndex={-1}
+              className={styles["success-title"]}
+            >
+              {content.success.title}
             </h3>
             <p className={styles["success-text"]}>
-              {success === "whatsapp"
-                ? content.whatsapp.successText
+              {sentChannel === "quote"
+                ? content.quote.successText
                 : content.success.text}
             </p>
             <Button
@@ -674,268 +538,419 @@ export function ContactForm({
               />
             </div>
 
-            <p className={styles["step-counter"]}>
-              <span>{formatStep(step)}</span>
-              <span className={styles["step-bar"]} aria-hidden="true">
-                <span
-                  style={
-                    { "--progress": (step + 1) / total } as CSSProperties
-                  }
-                />
-              </span>
-            </p>
+            <fieldset className={styles["fieldset"]}>
+              <legend className={styles["visually-hidden"]}>
+                {content.detailsLegend}
+              </legend>
 
-            <div className={styles["step-panel"]} ref={stepRef} key={step}>
-              {step === 0 && (
-                <fieldset
-                  className={styles["fieldset"]}
-                  aria-describedby={describedBy("services", true)}
-                >
-                  <legend className={styles["legend"]}>
-                    <h3 ref={headingRef} tabIndex={-1}>
-                      {content.services.legend}
-                    </h3>
-                  </legend>
-                  <p
-                    id="contact-services-hint"
-                    className={styles["step-hint"]}
+              <div className={styles["field-grid"]}>
+                {renderInput("name", {
+                  type: "text",
+                  autoComplete: "name",
+                  maxLength: contactLimits.name.max,
+                })}
+                {renderInput("phone", {
+                  type: "tel",
+                  inputMode: "tel",
+                  autoComplete: "tel",
+                  hint: content.fields.phone.hint,
+                  maxLength: contactLimits.phone.max,
+                })}
+                {renderInput("email", {
+                  type: "email",
+                  inputMode: "email",
+                  autoComplete: "email",
+                  maxLength: contactLimits.email.max,
+                })}
+                {isQuote && (
+                  <div
+                    className={styles["field"]}
+                    data-invalid={Boolean(errors.service)}
                   >
-                    {content.stepHints[0]} {content.services.hint}
-                  </p>
+                    <label
+                      htmlFor="contact-service"
+                      className={styles["field-label"]}
+                    >
+                      {content.quote.serviceLabel}
+                      <span
+                        className={styles["field-required"]}
+                        aria-hidden="true"
+                      >
+                        *
+                      </span>
+                    </label>
+                    <div className={styles["select-wrap"]}>
+                      <select
+                        id="contact-service"
+                        name="service"
+                        required
+                        aria-required="true"
+                        className={styles["field-input"]}
+                        value={values.service}
+                        aria-invalid={Boolean(errors.service)}
+                        aria-describedby={describedBy("service")}
+                        onChange={(event) =>
+                          updateValue(
+                            "service",
+                            isService(event.target.value)
+                              ? event.target.value
+                              : "",
+                          )
+                        }
+                        onBlur={() => handleBlur("service")}
+                      >
+                        <option value="">
+                          {content.quote.servicePlaceholder}
+                        </option>
+                        {contactServices.map((service) => (
+                          <option key={service} value={service}>
+                            {serviceLabels[service]}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    {renderError("service")}
+                  </div>
+                )}
+                {renderInput("business", {
+                  type: "text",
+                  autoComplete: "organization",
+                  maxLength: contactLimits.business.max,
+                })}
+                {renderInput("sector", {
+                  type: "text",
+                  autoComplete: "off",
+                  maxLength: contactLimits.sector.max,
+                })}
 
-                  <ul className={styles["chips"]}>
-                    {services.map((service) => {
-                      const checked = values.services.includes(service.slug);
+                {isMeeting && (
+                  <div
+                    className={styles["field"]}
+                    data-invalid={Boolean(errors.date)}
+                  >
+                    <label
+                      htmlFor="contact-date"
+                      className={styles["field-label"]}
+                    >
+                      {content.schedule.dateLabel}
+                      <span className={styles["field-optional"]}>
+                        {content.optional}
+                      </span>
+                    </label>
+                    <input
+                      id="contact-date"
+                      name="date"
+                      type="date"
+                      min={today || undefined}
+                      max={maxDate}
+                      className={styles["field-input"]}
+                      value={values.date}
+                      aria-invalid={Boolean(errors.date)}
+                      aria-describedby={describedBy("date", true)}
+                      onChange={(event) =>
+                        updateValue("date", event.target.value)
+                      }
+                      onBlur={() => handleBlur("date")}
+                    />
+                    <p id="contact-date-hint" className={styles["field-hint"]}>
+                      {content.schedule.dateHint}
+                    </p>
+                    {renderError("date")}
+                  </div>
+                )}
 
-                      return (
-                        <li key={service.slug}>
+                {values.channel === "visit" && (
+                  <div
+                    className={styles["field"]}
+                    data-invalid={Boolean(errors.district)}
+                  >
+                    <label
+                      htmlFor="contact-district"
+                      className={styles["field-label"]}
+                    >
+                      {content.visit.districtLabel}
+                      <span
+                        className={styles["field-required"]}
+                        aria-hidden="true"
+                      >
+                        *
+                      </span>
+                    </label>
+                    <div className={styles["select-wrap"]}>
+                      <select
+                        id="contact-district"
+                        name="district"
+                        required
+                        aria-required="true"
+                        className={styles["field-input"]}
+                        value={values.district}
+                        aria-invalid={Boolean(errors.district)}
+                        aria-describedby={describedBy("district")}
+                        onChange={(event) =>
+                          updateValue(
+                            "district",
+                            isDistrict(event.target.value)
+                              ? event.target.value
+                              : "",
+                          )
+                        }
+                        onBlur={() => handleBlur("district")}
+                      >
+                        <option value="">
+                          {content.visit.districtPlaceholder}
+                        </option>
+                        {izmirDistricts.map((district) => (
+                          <option key={district} value={district}>
+                            {district}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    {renderError("district")}
+                  </div>
+                )}
+
+                {values.channel === "online" && (
+                  <fieldset
+                    className={`${styles["fieldset"]} ${styles["subset"]}`}
+                    aria-describedby={describedBy("platform")}
+                  >
+                    <legend className={styles["field-label"]}>
+                      {content.online.legend}
+                      <span
+                        className={styles["field-required"]}
+                        aria-hidden="true"
+                      >
+                        *
+                      </span>
+                    </legend>
+                    <ul className={styles["chips"]}>
+                      {contactPlatforms.map((platform) => (
+                        <li key={platform}>
                           <input
-                            id={`contact-service-${service.slug}`}
-                            type="checkbox"
-                            name="services"
-                            value={service.slug}
+                            id={`contact-platform-${platform}`}
+                            type="radio"
+                            name="platform"
+                            value={platform}
                             className={styles["chip-input"]}
-                            checked={checked}
-                            onChange={() => toggleService(service.slug)}
+                            checked={values.platform === platform}
+                            required
+                            onChange={() => updateValue("platform", platform)}
                           />
                           <label
-                            htmlFor={`contact-service-${service.slug}`}
-                            className={styles["chip"]}
+                            htmlFor={`contact-platform-${platform}`}
+                            className={`${styles["chip"]} ${styles["chip-plain"]}`}
                           >
-                            <span className={styles["chip-icon"]} aria-hidden="true">
-                              <ServiceIcon
-                                slug={service.slug}
-                                size={18}
-                                strokeWidth={1.7}
-                              />
-                            </span>
                             <span className={styles["chip-text"]}>
-                              {service.title}
-                            </span>
-                            <span className={styles["chip-check"]} aria-hidden="true">
-                              <CheckMark />
+                              {content.online.platforms[platform]}
                             </span>
                           </label>
                         </li>
-                      );
-                    })}
-                    <li className={styles["chip-none"]}>
-                      <input
-                        id={`contact-service-${noServiceValue}`}
-                        type="checkbox"
-                        name="services"
-                        value={noServiceValue}
-                        className={styles["chip-input"]}
-                        checked={values.services.includes(noServiceValue)}
-                        onChange={() => toggleService(noServiceValue)}
-                      />
-                      <label
-                        htmlFor={`contact-service-${noServiceValue}`}
-                        className={styles["chip"]}
-                      >
-                        <span className={styles["chip-text"]}>
-                          {content.services.none}
-                        </span>
-                        <span className={styles["chip-check"]} aria-hidden="true">
-                          <CheckMark />
-                        </span>
-                      </label>
-                    </li>
-                  </ul>
-                  {renderError("services")}
-                </fieldset>
-              )}
+                      ))}
+                    </ul>
+                    {renderError("platform")}
+                  </fieldset>
+                )}
 
-              {step === 1 && (
-                <fieldset className={styles["fieldset"]}>
-                  <legend className={styles["legend"]}>
-                    <h3 ref={headingRef} tabIndex={-1}>
-                      {content.steps[1]}
-                    </h3>
-                  </legend>
-                  <p className={styles["step-hint"]}>{content.stepHints[1]}</p>
+                {isMeeting && (
+                  <fieldset
+                    className={`${styles["fieldset"]} ${styles["subset"]}`}
+                    aria-describedby={describedBy("period")}
+                  >
+                    <legend className={styles["field-label"]}>
+                      {content.schedule.periodLegend}
+                      <span className={styles["field-optional"]}>
+                        {content.optional}
+                      </span>
+                    </legend>
+                    <ul className={styles["chips"]}>
+                      {contactPeriods.map((period) => (
+                        <li key={period}>
+                          <input
+                            id={`contact-period-${period}`}
+                            type="radio"
+                            name="period"
+                            value={period}
+                            className={styles["chip-input"]}
+                            checked={values.period === period}
+                            onChange={() => updateValue("period", period)}
+                            onClick={() => {
+                              if (values.period === period) {
+                                updateValue("period", "");
+                              }
+                            }}
+                          />
+                          <label
+                            htmlFor={`contact-period-${period}`}
+                            className={`${styles["chip"]} ${styles["chip-plain"]}`}
+                          >
+                            <span className={styles["chip-text"]}>
+                              {content.schedule.periods[period]}
+                            </span>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                    {renderError("period")}
+                  </fieldset>
+                )}
 
-                  <div className={styles["field-grid"]}>
-                    {renderInput("name", {
-                      type: "text",
-                      autoComplete: "name",
-                      maxLength: contactLimits.name.max,
-                    })}
-                    {renderInput("phone", {
-                      type: "tel",
-                      inputMode: "tel",
-                      autoComplete: "tel",
-                      hint: content.fields.phone.hint,
-                      maxLength: contactLimits.phone.max,
-                    })}
-                    {renderInput("email", {
-                      type: "email",
-                      inputMode: "email",
-                      autoComplete: "email",
-                      maxLength: contactLimits.email.max,
-                    })}
-
-                    <div
-                      className={styles["field"]}
-                      data-invalid={Boolean(errors.sector)}
-                    >
-                      <label
-                        htmlFor="contact-sector"
-                        className={styles["field-label"]}
-                      >
-                        {content.fields.sector.label}
-                        <span className={styles["field-optional"]}>
-                          {content.optional}
-                        </span>
-                      </label>
-                      <div className={styles["select-wrap"]}>
-                        <select
-                          id="contact-sector"
-                          name="sector"
-                          autoComplete="organization-title"
-                          className={styles["field-input"]}
-                          value={values.sector}
-                          aria-invalid={Boolean(errors.sector)}
-                          aria-describedby={describedBy("sector")}
-                          onChange={(event) =>
-                            updateValue(
-                              "sector",
-                              isSectorKey(event.target.value)
-                                ? event.target.value
-                                : "",
-                            )
-                          }
-                          onBlur={() => handleBlur("sector")}
-                        >
-                          <option value="">
-                            {content.fields.sector.placeholder}
-                          </option>
-                          {sectorKeys.map((key) => (
-                            <option key={key} value={key}>
-                              {content.fields.sector.options[key]}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      {renderError("sector")}
-                    </div>
-                  </div>
-                </fieldset>
-              )}
-
-              {step === 2 && (
-                <fieldset className={styles["fieldset"]}>
-                  <legend className={styles["legend"]}>
-                    <h3 ref={headingRef} tabIndex={-1}>
-                      {content.steps[2]}
-                    </h3>
-                  </legend>
-                  <p className={styles["step-hint"]}>{content.stepHints[2]}</p>
-
+                {values.channel === "visit" && (
                   <div
-                    className={styles["field"]}
-                    data-invalid={Boolean(errors.message)}
+                    className={`${styles["field"]} ${styles["field-wide"]}`}
+                    data-invalid={Boolean(errors.address)}
                   >
                     <label
-                      htmlFor="contact-message"
-                      className={styles["visually-hidden"]}
+                      htmlFor="contact-address"
+                      className={styles["field-label"]}
                     >
-                      {content.fields.message.label}
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      rows={4}
-                      required
-                      aria-required="true"
-                      maxLength={contactLimits.message.max}
-                      placeholder={content.fields.message.placeholder}
-                      aria-invalid={Boolean(errors.message)}
-                      aria-describedby={describedBy("message", true)}
-                      className={`${styles["field-input"]} ${styles["field-textarea"]}`}
-                      value={values.message}
-                      onChange={(event) =>
-                        updateValue("message", event.target.value)
-                      }
-                      onBlur={() => handleBlur("message")}
-                    />
-                    <div className={styles["field-meta"]}>
-                      <p id="contact-message-hint" className={styles["field-hint"]}>
-                        {content.fields.message.hint
-                          .replace("{min}", String(contactLimits.message.min))
-                          .replace("{max}", String(contactLimits.message.max))}
-                      </p>
-                      <span
-                        className={styles["field-counter"]}
-                        data-ready={messageLength >= contactLimits.message.min}
-                        aria-hidden="true"
-                      >
-                        {content.fields.message.counter
-                          .replace("{count}", String(messageLength))
-                          .replace("{max}", String(contactLimits.message.max))}
+                      {content.visit.addressLabel}
+                      <span className={styles["field-optional"]}>
+                        {content.optional}
                       </span>
-                    </div>
-                    {renderError("message")}
+                    </label>
+                    <input
+                      id="contact-address"
+                      name="address"
+                      type="text"
+                      autoComplete="street-address"
+                      maxLength={contactLimits.address.max}
+                      placeholder={content.visit.addressPlaceholder}
+                      className={styles["field-input"]}
+                      value={values.address}
+                      aria-invalid={Boolean(errors.address)}
+                      aria-describedby={describedBy("address", true)}
+                      onChange={(event) =>
+                        updateValue("address", event.target.value)
+                      }
+                      onBlur={() => handleBlur("address")}
+                    />
+                    <p
+                      id="contact-address-hint"
+                      className={styles["field-hint"]}
+                    >
+                      {content.visit.addressHint}
+                    </p>
+                    {renderError("address")}
                   </div>
+                )}
+              </div>
 
-                  <div
-                    className={styles["consent"]}
-                    data-invalid={Boolean(errors.consent)}
-                  >
-                    <div className={styles["consent-row"]}>
-                      <input
-                        id="contact-consent"
-                        name="consent"
-                        type="checkbox"
-                        className={styles["consent-input"]}
-                        checked={values.consent}
-                        required
-                        aria-required="true"
-                        aria-invalid={Boolean(errors.consent)}
-                        aria-describedby={describedBy("consent")}
-                        onChange={(event) =>
-                          updateValue("consent", event.target.checked)
-                        }
-                      />
-                      <label
-                        htmlFor="contact-consent"
-                        className={styles["consent-label"]}
-                      >
-                        <span className={styles["consent-box"]} aria-hidden="true">
-                          <CheckMark />
-                        </span>
-                        <span>{content.consent.label}</span>
-                      </label>
-                    </div>
-                    <details className={styles["consent-details"]}>
-                      <summary>{content.consent.summaryTitle}</summary>
-                      <p>{content.consent.summary}</p>
-                    </details>
-                    {renderError("consent")}
-                  </div>
-                </fieldset>
+              {isMeeting && (
+                <p className={styles["note"]}>{content.schedule.note}</p>
               )}
-            </div>
+
+              <div
+                className={styles["field"]}
+                data-invalid={Boolean(errors.message)}
+              >
+                <label
+                  htmlFor="contact-message"
+                  className={styles["field-label"]}
+                >
+                  {isQuote
+                    ? content.quote.noteLabel
+                    : content.fields.message.label}
+                  {isQuote ? (
+                    <span className={styles["field-optional"]}>
+                      {content.optional}
+                    </span>
+                  ) : (
+                    <span
+                      className={styles["field-required"]}
+                      aria-hidden="true"
+                    >
+                      *
+                    </span>
+                  )}
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={3}
+                  required={!isQuote}
+                  aria-required={!isQuote}
+                  maxLength={contactLimits.message.max}
+                  placeholder={
+                    isQuote
+                      ? content.quote.notePlaceholder
+                      : content.fields.message.placeholder
+                  }
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={describedBy("message", true)}
+                  className={`${styles["field-input"]} ${styles["field-textarea"]}`}
+                  value={values.message}
+                  onChange={(event) =>
+                    updateValue("message", event.target.value)
+                  }
+                  onBlur={() => handleBlur("message")}
+                />
+                <div className={styles["field-meta"]}>
+                  <p id="contact-message-hint" className={styles["field-hint"]}>
+                    {(isQuote
+                      ? content.quote.noteHint
+                      : content.fields.message.hint
+                    )
+                      .replace("{min}", String(contactLimits.message.min))
+                      .replace("{max}", String(contactLimits.message.max))}
+                  </p>
+                  <span
+                    className={styles["field-counter"]}
+                    data-ready={messageLength >= contactLimits.message.min}
+                    aria-hidden="true"
+                  >
+                    {content.fields.message.counter
+                      .replace("{count}", String(messageLength))
+                      .replace("{max}", String(contactLimits.message.max))}
+                  </span>
+                </div>
+                {renderError("message")}
+              </div>
+
+              <div
+                className={styles["consent"]}
+                data-invalid={Boolean(errors.consent)}
+              >
+                <div className={styles["consent-row"]}>
+                  <input
+                    id="contact-consent"
+                    name="consent"
+                    type="checkbox"
+                    className={styles["consent-input"]}
+                    checked={values.consent}
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(errors.consent)}
+                    aria-describedby={describedBy("consent")}
+                    onChange={(event) =>
+                      updateValue("consent", event.target.checked)
+                    }
+                  />
+                  <label
+                    htmlFor="contact-consent"
+                    className={styles["consent-label"]}
+                  >
+                    <span className={styles["consent-box"]} aria-hidden="true">
+                      <CheckMark />
+                    </span>
+                    <span>{content.consent.label}</span>
+                  </label>
+                </div>
+                <div className={styles["consent-extra"]}>
+                  <details className={styles["consent-details"]}>
+                    <summary>{content.consent.summaryTitle}</summary>
+                    <p>{content.consent.summary}</p>
+                  </details>
+                  <Link
+                    href={privacyHref}
+                    className={styles["consent-link"]}
+                  >
+                    {content.consent.linkLabel}
+                  </Link>
+                </div>
+                {renderError("consent")}
+              </div>
+            </fieldset>
 
             {formError && (
               <p className={styles["form-error"]} role="alert">
@@ -944,50 +959,26 @@ export function ContactForm({
             )}
 
             <div className={styles["actions"]}>
-              {step > 0 && (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  theme="light"
-                  size="md"
-                  onClick={() => goToStep(step - 1)}
-                  disabled={isSending}
-                >
-                  {content.back}
-                </Button>
-              )}
-              {step === lastStep && (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  theme="light"
-                  size="md"
-                  icon={<WhatsAppIcon size={18} />}
-                  iconPosition="start"
-                  onClick={handleWhatsApp}
-                  disabled={isSending}
-                  aria-label={content.whatsapp.actionLabel}
-                  className={styles["whatsapp"]}
-                >
-                  {content.whatsapp.action}
-                </Button>
-              )}
               <Button
                 type="submit"
                 variant="primary"
                 theme="lime"
                 size="md"
-                icon={<ArrowIcon />}
+                icon={isSending ? <SubmitSpinner /> : <ArrowIcon />}
                 iconPosition="end"
                 disabled={isSending}
                 aria-busy={isSending}
                 className={styles["submit"]}
               >
-                {step < lastStep
-                  ? content.next
-                  : isSending
-                    ? content.sending
-                    : content.submit}
+                <span className={styles["submit-label"]}>
+                  <span>{isSending ? content.sending : submitLabel}</span>
+                  <span
+                    className={styles["submit-label-ghost"]}
+                    aria-hidden="true"
+                  >
+                    {isSending ? submitLabel : content.sending}
+                  </span>
+                </span>
               </Button>
             </div>
           </form>

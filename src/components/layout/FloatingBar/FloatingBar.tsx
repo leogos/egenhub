@@ -1,4 +1,5 @@
-import { Phone } from "lucide-react";
+import { CalendarDays, Phone } from "lucide-react";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button/Button";
 import { WhatsAppIcon } from "@/app/[lang]/contact/WhatsAppIcon";
 import { getLocalizedPath, type Locale } from "@/i18n/config";
@@ -70,9 +71,21 @@ export function FloatingBar({ lang, content }: FloatingBarProps) {
           <span className={styles["floating-bar-dot"]} aria-hidden="true" />
         </a>
 
+        <Link
+          className={`${styles["floating-bar-icon"]} ${styles["floating-bar-meeting"]}`}
+          href={`${contactPath}?kanal=online#${FORM_ID}`}
+          aria-label={content.meetingLabel}
+          data-meeting-link
+        >
+          <CalendarDays size={20} strokeWidth={1.8} aria-hidden="true" />
+          <span className={styles["floating-bar-meeting-label"]}>
+            {content.meeting}
+          </span>
+        </Link>
+
         <ButtonLink
           className={styles["floating-bar-quote"]}
-          href={`${contactPath}#${FORM_ID}`}
+          href={`${contactPath}?kanal=teklif#${FORM_ID}`}
           variant="primary"
           theme="lime"
           icon={<ArrowIcon />}

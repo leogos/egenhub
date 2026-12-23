@@ -3,6 +3,7 @@
 import { useEffect, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { requestScrollRefresh } from "@/lib/scroll/refresh";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -147,12 +148,9 @@ export function useFAQAnimation(
       }
     }, section);
 
-    const refreshFrame = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
+    requestScrollRefresh();
 
     return () => {
-      window.cancelAnimationFrame(refreshFrame);
       context.revert();
     };
   }, [sectionRef, stageRef, variant]);

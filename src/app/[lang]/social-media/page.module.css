@@ -6,9 +6,10 @@
 }
 
 .hero-section {
+  --hero-eyebrow-gap: 25px;
   position: relative;
   isolation: isolate;
-  padding: 110px max(5.7vw, calc((100vw - 1440px) / 2)) 0;
+  padding: var(--hero-eyebrow-gap) max(5.7vw, calc((100vw - 1440px) / 2)) 0;
 }
 
 .hero-grid {
@@ -53,6 +54,7 @@
 .hero-content {
   position: relative;
   z-index: 2;
+  align-self: start;
   max-width: 690px;
 }
 
@@ -66,9 +68,17 @@
   text-transform: uppercase;
 }
 
+.hero-highlight {
+  color: var(--color-primary);
+}
+
+.hero-emphasis {
+  font-style: italic;
+}
+
 .hero-title {
   max-width: 720px;
-  margin: 25px 0 20px;
+  margin: var(--hero-eyebrow-gap) 0 20px;
   font-size: var(--font-display-size);
   font-weight: var(--font-display-weight);
   letter-spacing: var(--font-display-letter-spacing);

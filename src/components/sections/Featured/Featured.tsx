@@ -16,9 +16,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 type FeaturedProps = {
   content: FeaturedContent;
+  referencesHref: string;
 };
 
-export function Featured({ content }: FeaturedProps) {
+export function Featured({ content, referencesHref }: FeaturedProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -399,7 +400,7 @@ export function Featured({ content }: FeaturedProps) {
 
         <div className={styles["featured-action"]}>
           <ButtonLink
-            href="#work"
+            href={referencesHref}
             variant="primary"
             theme="lime"
             size="lg"

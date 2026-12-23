@@ -5,6 +5,7 @@ import {
 } from "./src/i18n/config";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["192.168.*.*"],
   cacheComponents: true,
   experimental: {
     globalNotFound: true,

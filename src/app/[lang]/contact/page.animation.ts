@@ -109,21 +109,6 @@ export function useContactAnimation(pageRef: RefObject<HTMLElement | null>) {
               },
             },
           );
-
-          gsap.fromTo(
-            "[data-map-frame]",
-            { clipPath: "circle(12% at 50% 50%)" },
-            {
-              clipPath: "circle(75% at 50% 50%)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: "[data-map-frame]",
-                start: "top bottom",
-                end: "center 60%",
-                scrub: true,
-              },
-            },
-          );
         }, page);
 
         return () => scope.revert();

@@ -1,5 +1,5 @@
 import { siteUrl } from "@/i18n/config";
-import { contactDetails } from "@/i18n/dictionaries/contact.details";
+import { contactDetails, socialProfiles } from "@/i18n/dictionaries/contact.details";
 
 export const seoLimits = {
   title: { min: 30, max: 60 },
@@ -25,9 +25,9 @@ export const seoConfig = {
   },
   organization: {
     name: "eGenHub",
-    logo: "/icons/logo.svg",
+    logo: "/icons/egenhub-icon.svg",
     email: contactDetails.email,
-    sameAs: [] as string[],
+    sameAs: socialProfiles.map((profile) => profile.url) as string[],
   },
 } as const;
 

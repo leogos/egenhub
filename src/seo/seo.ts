@@ -1,4 +1,13 @@
 import type { Metadata, MetadataRoute, Viewport } from "next";
+import {
+  getBlogPostPath,
+  getBlogTranslations,
+} from "@/components/sections/Blog/blog.utils";
+import { blogPosts, type BlogPost } from "@/components/sections/Blog/blog.data";
+import {
+  getPageBreadcrumbs,
+  getPostBreadcrumbs,
+} from "@/components/layout/Breadcrumb/Breadcrumb.utils";
 import { contactDetails } from "@/i18n/dictionaries/contact.details";
 import {
   defaultLocale,
@@ -169,19 +178,21 @@ export function buildMetadata(key: SeoPageKey, lang: Locale): Metadata {
       canonical,
       languages,
     },
-    robots: indexable
-      ? {
-          index: true,
-          follow: true,
-          googleBot: {
+    robots: page.noindex
+      ? { index: false, follow: true }
+      : indexable
+        ? {
             index: true,
             follow: true,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-            "max-video-preview": -1,
-          },
-        }
-      : { index: false, follow: false },
+            googleBot: {
+              index: true,
+              follow: true,
+              "max-image-preview": "large",
+              "max-snippet": -1,
+              "max-video-preview": -1,
+            },
+          }
+        : { index: false, follow: false },
     openGraph: {
       type: "website",
       siteName: seoConfig.siteName,
@@ -205,6 +216,141 @@ export function buildMetadata(key: SeoPageKey, lang: Locale): Metadata {
       images: image ? [image.url] : undefined,
     },
   };
+}
+
+export function buildArticleMetadata(post: BlogPost): Metadata {
+  reportSeoIssues();
+
+  const lang = post.lang;
+  const title = `${post.seoTitle ?? post.title} | ${seoConfig.siteName}`;
+  const canonical = getBlogPostPath(post);
+  const translations = getBlogTranslations(post);
+  const languages: Record<string, string> = {};
+
+  translations.forEach((item) => {
+    languages[item.lang] = getBlogPostPath(item);
+  });
+
+  if (translations.length > 1) {
+    const fallback =
+      translations.find((item) => item.lang === defaultLocale) ??
+      translations[0];
+
+    languages["x-default"] = getBlogPostPath(fallback);
+  }
+
+  const shareImage = post.cover?.og ?? post.cover;
+  const image = post.cover && shareImage
+    ? {
+        url: shareImage.src,
+        width: shareImage.width,
+        height: shareImage.height,
+        alt: post.cover.alt,
+      }
+    : seoConfig.defaultOgImage;
+
+  return {
+    title,
+    description: post.description,
+    alternates: { canonical, languages },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    openGraph: {
+      type: "article",
+      siteName: seoConfig.siteName,
+      title,
+      description: post.description,
+      url: canonical,
+      locale: openGraphLocales[lang],
+      alternateLocale: translations
+        .filter((item) => item.lang !== lang)
+        .map((item) => openGraphLocales[item.lang]),
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
+      authors: [seoConfig.organization.name],
+      images: image ? [image] : undefined,
+    },
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title,
+      description: post.description,
+      site: seoConfig.twitter.site,
+      creator: seoConfig.twitter.creator,
+      images: image ? [image.url] : undefined,
+    },
+  };
+}
+
+export function articleStructuredData(post: BlogPost) {
+  const lang = post.lang;
+  const url = absoluteUrl(getBlogPostPath(post));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: post.title,
+        description: post.description,
+        url,
+        mainEntityOfPage: url,
+        inLanguage: lang,
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt,
+        image: post.cover ? absoluteUrl((post.cover.og ?? post.cover).src) : undefined,
+        author: { "@id": organizationId },
+        publisher: { "@id": organizationId },
+        isPartOf: { "@id": websiteId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: getPostBreadcrumbs(post).map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.label,
+          item: absoluteUrl(item.path),
+        })),
+      },
+    ],
+  };
+}
+
+export function getBlogSitemapEntries(): MetadataRoute.Sitemap {
+  return blogPosts.map((post) => {
+    const translations = getBlogTranslations(post);
+    const languages: Record<string, string> = {};
+
+    if (translations.length > 1) {
+      translations.forEach((item) => {
+        languages[item.lang] = absoluteUrl(getBlogPostPath(item));
+      });
+
+      const fallback =
+        translations.find((item) => item.lang === defaultLocale) ??
+        translations[0];
+
+      languages["x-default"] = absoluteUrl(getBlogPostPath(fallback));
+    }
+
+    return {
+      url: absoluteUrl(getBlogPostPath(post)),
+      lastModified: post.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.6,
+      alternates:
+        translations.length > 1 ? { languages } : undefined,
+    };
+  });
 }
 
 export function organizationSchema(): JsonLdObject {
@@ -234,24 +380,14 @@ export function websiteSchema(lang: Locale): JsonLdObject {
 
 export function breadcrumbSchema(key: SeoPageKey, lang: Locale): JsonLdObject {
   const page = getPage(key);
-  const meta = getPageMeta(key, lang);
-  const items: { name: string; path: string }[] = [
-    { name: seoConfig.siteName, path: getLocalizedPath(lang, "/") },
-  ];
-
-  if (page.route !== "/" && meta) {
-    items.push({
-      name: getPlainTitle(meta.title),
-      path: getLocalizedPath(lang, page.route),
-    });
-  }
+  const items = getPageBreadcrumbs(lang, page.route);
 
   return {
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: item.name,
+      name: item.label,
       item: absoluteUrl(item.path),
     })),
   };

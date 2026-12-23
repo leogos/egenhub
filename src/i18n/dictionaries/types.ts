@@ -6,13 +6,23 @@ export type HeaderContent = {
   closeLabel: string;
   navigationLabel: string;
   languageSwitchLabel: string;
-  menuItems: { number: string; label: string; route?: string }[];
+  liveLabel: string;
+  callLabel: string;
+  menuItems: {
+    number: string;
+    label: string;
+    route?: string;
+    overview?: { label: string; route: string };
+    children?: { label: string; route: string }[];
+  }[];
 };
 
 export type FloatingBarContent = {
   navigationLabel: string;
   phoneLabel: string;
   whatsappLabel: string;
+  meeting: string;
+  meetingLabel: string;
   quote: string;
   quoteLabel: string;
 };
@@ -37,9 +47,9 @@ export type FeaturedContent = {
 export type WorkContent = {
   heading: string;
   description: string;
-  projects: { title: string; description: string }[];
+  projects: { title: string; description: string; imageAlt: string }[];
   exploreProject: string;
-  allProjects: string;
+  allServices: string;
 };
 
 export type CustomerCategory = "brandIdentity" | "socialMedia" | "website";
@@ -68,10 +78,29 @@ export type FAQContent = {
   items: { question: string; answer: string }[];
 };
 
+export type FaqPageContent = {
+  hero: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  navLabel: string;
+  categories: {
+    egenhub: string;
+    services: string;
+    websites: string;
+    socialMedia: string;
+    about: string;
+    contact: string;
+  };
+};
+
 export type WebsitesContent = {
   hero: {
     eyebrow: string;
     titleLines: string[];
+    titleHighlight: string;
+    titleEmphasis: string;
     description: string;
     imageAlt: string;
   };
@@ -111,6 +140,8 @@ export type SocialMediaContent = {
   hero: {
     eyebrow: string;
     titleLines: string[];
+    titleHighlight: string;
+    titleEmphasis: string;
     description: string;
     imageAlt: string;
   };
@@ -136,6 +167,46 @@ export type SocialMediaContent = {
     eyebrow: string;
     title: string;
     items: { title: string; text: string }[];
+  };
+  contact: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    action: string;
+  };
+  faq: FAQContent;
+};
+
+export type SeoGeoContent = {
+  hero: {
+    eyebrow: string;
+    titleLines: string[];
+    titleHighlight: string;
+    titleEmphasis: string;
+    description: string;
+    imageAlt: string;
+  };
+  intro: {
+    eyebrow: string;
+    title: string;
+    text: string;
+  };
+  packages: {
+    eyebrow: string;
+    title: string;
+    featuredLabel: string;
+    featuresLabel: string;
+    action: string;
+    actionLabel: string;
+    note: string;
+    items: {
+      label: string;
+      title: string;
+      description: string;
+      price: string;
+      priceNote?: string;
+      features: string[];
+    }[];
   };
   contact: {
     eyebrow: string;
@@ -205,6 +276,8 @@ export type ServicesContent = {
   hero: {
     eyebrow: string;
     titleLines: string[];
+    titleHighlight: string;
+    titleEmphasis: string;
     description: string;
     indexLabel: string;
     scrollPrevious: string;
@@ -254,6 +327,8 @@ export type ContactContent = {
   hero: {
     eyebrow: string;
     titleLines: string[];
+    titleHighlight: string;
+    titleEmphasis: string;
     description: string;
   };
   info: {
@@ -263,8 +338,7 @@ export type ContactContent = {
     addressLabel: string;
     phoneLabel: string;
     emailLabel: string;
-    directions: string;
-    directionsLabel: string;
+    addressNote: string;
     copyLabel: string;
     copied: string;
     whatsapp: {
@@ -280,24 +354,49 @@ export type ContactContent = {
     eyebrow: string;
     title: string;
     description: string;
-    stepsLabel: string;
-    stepLabel: string;
-    steps: string[];
-    stepHints: string[];
-    services: {
+    channel: {
       legend: string;
-      hint: string;
-      none: string;
+      intro: string;
+      visit: { title: string; description: string; info: string };
+      online: { title: string; description: string; info: string };
+      quote: { title: string; description: string; info: string };
     };
+    visit: {
+      legend: string;
+      districtLabel: string;
+      districtPlaceholder: string;
+      addressLabel: string;
+      addressPlaceholder: string;
+      addressHint: string;
+    };
+    online: {
+      legend: string;
+      platforms: Record<"meet" | "phone" | "whatsapp", string>;
+    };
+    schedule: {
+      legend: string;
+      dateLabel: string;
+      dateHint: string;
+      periodLegend: string;
+      periods: Record<"morning" | "noon" | "evening", string>;
+      note: string;
+    };
+    quote: {
+      serviceLabel: string;
+      servicePlaceholder: string;
+      services: Record<"other", string>;
+      noteLabel: string;
+      notePlaceholder: string;
+      noteHint: string;
+      successText: string;
+    };
+    detailsLegend: string;
     fields: {
       name: { label: string; placeholder: string };
       phone: { label: string; placeholder: string; hint: string };
       email: { label: string; placeholder: string };
-      sector: {
-        label: string;
-        placeholder: string;
-        options: Record<ContactSectorKey, string>;
-      };
+      business: { label: string; placeholder: string };
+      sector: { label: string; placeholder: string };
       message: {
         label: string;
         placeholder: string;
@@ -306,24 +405,28 @@ export type ContactContent = {
       };
     };
     optional: string;
-    required: string;
     consent: {
       label: string;
       summaryTitle: string;
       summary: string;
+      linkLabel: string;
     };
     honeypot: string;
-    next: string;
-    back: string;
     submit: string;
     sending: string;
     errors: {
       required: string;
+      channel: string;
+      district: string;
+      platform: string;
+      service: string;
+      date: string;
+      datePast: string;
+      dateFar: string;
+      period: string;
       name: string;
       phone: string;
       email: string;
-      services: string;
-      sector: string;
       messageShort: string;
       messageLong: string;
       tooLong: string;
@@ -331,37 +434,13 @@ export type ContactContent = {
       server: string;
       rateLimited: string;
       invalid: string;
+      unavailable: string;
     };
     success: {
       title: string;
       text: string;
       again: string;
     };
-    whatsapp: {
-      action: string;
-      actionLabel: string;
-      greeting: string;
-      request: string;
-      requestNoSector: string;
-      unsure: string;
-      unsureNoSector: string;
-      closing: string;
-      listSeparator: string;
-      listLastSeparator: string;
-      listLastSeparatorAlt: string;
-      services: Record<ServiceSlug, string>;
-      sectors: Record<ContactSectorKey, string>;
-      successTitle: string;
-      successText: string;
-    };
-  };
-  map: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    iframeTitle: string;
-    directions: string;
-    directionsLabel: string;
   };
   faq: FAQContent;
 };
@@ -386,7 +465,9 @@ export type Dictionary = {
   faq: FAQContent;
   websites: WebsitesContent;
   socialMedia: SocialMediaContent;
+  seoGeo: SeoGeoContent;
   about: AboutContent;
+  faqPage: FaqPageContent;
   services: ServicesContent;
   contact: ContactContent;
   notFound: NotFoundContent;

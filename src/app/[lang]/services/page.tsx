@@ -7,6 +7,7 @@ import type { ServiceSlug } from "@/i18n/dictionaries/types";
 import { buildStructuredData } from "@/seo/seo";
 import { JsonLd } from "@/seo/JsonLd";
 import { ServicesPage } from "./ServicesPage";
+import { Breadcrumb } from "@/components/layout/Breadcrumb/Breadcrumb";
 
 type PageProps = {
   params: Promise<{ lang: string }>;
@@ -34,6 +35,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
+      <Breadcrumb lang={lang} route="/services" />
       <ServicesPage
         content={content}
         images={images}

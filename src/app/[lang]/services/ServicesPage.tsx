@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import Image from "next/image";
 import { Layers, Sparkles, Users, type LucideIcon } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button/Button";
@@ -8,6 +8,7 @@ import { ServicesMotion } from "./ServicesMotion";
 import { ServicesNav } from "./ServicesNav";
 import { ServiceIcon } from "./ServiceIcon";
 import styles from "./page.module.css";
+import { HeroTitleLines } from "../HeroTitleLines";
 
 const benefitIcons: LucideIcon[] = [Users, Sparkles, Layers];
 
@@ -85,12 +86,13 @@ export function ServicesPage({
             </span>
 
             <h1 id="services-hero-title" className={styles["hero-title"]}>
-              {content.hero.titleLines.map((line, index) => (
-                <Fragment key={line}>
-                  {index > 0 && <br />}
-                  {line}
-                </Fragment>
-              ))}
+              <HeroTitleLines
+                lines={content.hero.titleLines}
+                highlight={content.hero.titleHighlight}
+                emphasis={content.hero.titleEmphasis}
+                highlightClassName={styles["hero-highlight"]}
+                emphasisClassName={styles["hero-emphasis"]}
+              />
             </h1>
           </div>
 
@@ -245,7 +247,7 @@ export function ServicesPage({
                           ? service.slug === "social-media"
                             ? socialMediaHref
                             : packagesHref
-                          : `${contactHref}?service=${service.slug}`
+                          : `${contactHref}?kanal=teklif&service=${service.slug}#contact-form`
                       }
                       variant="primary"
                       theme="dark"

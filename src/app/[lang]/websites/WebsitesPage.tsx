@@ -1,10 +1,11 @@
 "use client";
 
-import { Fragment, useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/Button/Button";
 import { FAQ } from "@/components/sections/FAQ/FAQ";
 import { useServicesAnimation } from "./page.animation";
 import styles from "./page.module.css";
+import { HeroTitleLines } from "../HeroTitleLines";
 import Image from "next/image";
 import type { WebsitesContent } from "@/i18n/dictionaries/types";
 
@@ -12,9 +13,8 @@ const packageMeta = [
   { number: "01", icon: "layers", featured: false },
   { number: "02", icon: "store", featured: false },
   { number: "03", icon: "monitor", featured: true },
-  { number: "04", icon: "profile", featured: false },
-  { number: "05", icon: "bolt", featured: false },
-  { number: "06", icon: "cart", featured: false },
+  { number: "04", icon: "bolt", featured: false },
+  { number: "05", icon: "cart", featured: false },
 ];
 
 const includedIcons = [
@@ -24,9 +24,10 @@ const includedIcons = [
   "phone",
   "gauge",
   "chart",
-  "mail",
+  "pin",
   "document",
-  "shield",
+  "backup",
+  "support",
 ];
 
 function PackageIcon({ name }: { name: string }) {
@@ -311,11 +312,30 @@ function IncludedIcon({ name }: { name: string }) {
     );
   }
 
-  if (name === "mail") {
+  if (name === "pin") {
     return (
       <svg {...common}>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m3 7 9 6 9-6" />
+        <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+    );
+  }
+
+  if (name === "backup") {
+    return (
+      <svg {...common}>
+        <path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5 4.5 4.5 0 0 1 17.5 18H7Z" />
+        <path d="M12 16v-5M9.8 13.2 12 11l2.2 2.2" />
+      </svg>
+    );
+  }
+
+  if (name === "support") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="3.5" />
+        <path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9" />
       </svg>
     );
   }
@@ -380,9 +400,14 @@ function ArrowIcon() {
 type WebsitesPageProps = {
   content: WebsitesContent;
   contactHref: string;
+  references: ReactNode;
 };
 
-export function WebsitesPage({ content, contactHref }: WebsitesPageProps) {
+export function WebsitesPage({
+  content,
+  contactHref,
+  references,
+}: WebsitesPageProps) {
   const pageRef = useRef<HTMLElement>(null);
 
   useServicesAnimation(pageRef);
@@ -406,12 +431,13 @@ export function WebsitesPage({ content, contactHref }: WebsitesPageProps) {
             </span>
 
             <h1 className={styles["hero-title"]} data-hero-item>
-              {content.hero.titleLines.map((line, index) => (
-                <Fragment key={line}>
-                  {index > 0 && <br />}
-                  {line}
-                </Fragment>
-              ))}
+              <HeroTitleLines
+                lines={content.hero.titleLines}
+                highlight={content.hero.titleHighlight}
+                emphasis={content.hero.titleEmphasis}
+                highlightClassName={styles["hero-highlight"]}
+                emphasisClassName={styles["hero-emphasis"]}
+              />
             </h1>
 
             <p className={styles["hero-description"]} data-hero-item>
@@ -544,7 +570,7 @@ export function WebsitesPage({ content, contactHref }: WebsitesPageProps) {
               </ul>
 
               <ButtonLink
-                href={`${contactHref}?service=web-design`}
+                href={`${contactHref}?kanal=teklif&service=web-design#contact-form`}
                 variant={item.featured ? "primary" : "secondary"}
                 theme={item.featured ? "lime" : "light"}
                 size="md"
@@ -562,6 +588,8 @@ export function WebsitesPage({ content, contactHref }: WebsitesPageProps) {
           ))}
         </div>
       </section>
+
+      {references}
 
       <section
         className={styles["included-section"]}

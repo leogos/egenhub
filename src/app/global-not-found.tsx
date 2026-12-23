@@ -50,7 +50,11 @@ async function NotFoundDocument() {
       <body>
         <PageLoader />
         <div className="site-shell" data-site-shell>
-          <Header lang={lang} content={dictionary.header} />
+          <Header
+            lang={lang}
+            content={dictionary.header}
+            actions={dictionary.floatingBar}
+          />
           <NotFound
             lang={lang}
             content={dictionary.notFound}
