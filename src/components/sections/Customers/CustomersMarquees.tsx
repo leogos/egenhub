@@ -65,7 +65,7 @@ function CustomerCard({
             decorative ? "" : content.logoAlt.replace("{name}", customer.name)
           }
           fill
-          sizes="(max-width: 639px) 180px, (max-width: 1023px) 220px, 240px"
+          sizes="88px"
         />
       </div>
 
