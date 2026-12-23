@@ -349,16 +349,6 @@ export function useCustomersAnimation(
       return;
     }
 
-    const header = stage.querySelector<HTMLElement>(
-      "[data-customers-header]",
-    );
-
-    const rows = Array.from(
-      stage.querySelectorAll<HTMLElement>("[data-customers-row]"),
-    );
-
-    const cta = stage.querySelector<HTMLElement>("[data-customers-cta]");
-
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -383,56 +373,6 @@ export function useCustomersAnimation(
         },
         0,
       );
-
-      if (header) {
-        timeline.fromTo(
-          header,
-          {
-            autoAlpha: 0,
-          },
-          {
-            autoAlpha: 1,
-            duration: 0.75,
-            ease: "power3.out",
-          },
-          0.12,
-        );
-      }
-
-      rows.forEach((row) => {
-        const cards = Array.from(
-          row.querySelectorAll<HTMLElement>("[data-customers-card]"),
-        );
-
-        timeline.fromTo(
-          cards,
-          {
-            autoAlpha: 0,
-          },
-          {
-            autoAlpha: 1,
-            duration: 0.8,
-            stagger: 0.025,
-            ease: "power3.out",
-          },
-          0.08,
-        );
-      });
-
-      if (cta) {
-        timeline.fromTo(
-          cta,
-          {
-            autoAlpha: 0,
-          },
-          {
-            autoAlpha: 1,
-            duration: 0.65,
-            ease: "power3.out",
-          },
-          0.28,
-        );
-      }
 
       ScrollTrigger.create({
         id: "customers-hold",

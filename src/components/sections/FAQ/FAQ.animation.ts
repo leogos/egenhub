@@ -111,41 +111,6 @@ export function useFAQAnimation(
         },
         0,
       );
-
-      if (header) {
-        timeline.fromTo(
-          header,
-          {
-            y: 28,
-            autoAlpha: 0,
-          },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.7,
-            ease: "power3.out",
-          },
-          0.12,
-        );
-      }
-
-      if (items.length) {
-        timeline.fromTo(
-          items,
-          {
-            y: 24,
-            autoAlpha: 0,
-          },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.65,
-            stagger: 0.055,
-            ease: "power3.out",
-          },
-          0.18,
-        );
-      }
     }, section);
 
     requestScrollRefresh();

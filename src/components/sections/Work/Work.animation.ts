@@ -176,11 +176,9 @@ export function useWorkAnimation(
         images,
         {
           x: () => -viewport.clientWidth,
-          opacity: 0,
         },
         {
           x: 0,
-          opacity: 1,
           duration: entryDuration,
           ease: "none",
         },
@@ -191,11 +189,9 @@ export function useWorkAnimation(
         contents,
         {
           x: () => viewport.clientWidth,
-          opacity: 0,
         },
         {
           x: 0,
-          opacity: 1,
           duration: entryDuration,
           ease: "none",
         },

@@ -231,7 +231,7 @@ export function Featured({ content, referencesHref }: FeaturedProps) {
                 data-suffix=""
                 aria-label={content.stats[0].valueLabel}
               >
-                0
+                150
               </span>
               <span
                 className={styles["featured-symbol"]}
@@ -255,7 +255,7 @@ export function Featured({ content, referencesHref }: FeaturedProps) {
                 data-suffix=""
                 aria-label={content.stats[1].valueLabel}
               >
-                0
+                20
               </span>
               <span
                 className={styles["featured-symbol"]}
@@ -279,7 +279,7 @@ export function Featured({ content, referencesHref }: FeaturedProps) {
                 data-suffix=""
                 aria-label={content.stats[2].valueLabel}
               >
-                0
+                360
               </span>
               <span
                 className={styles["featured-symbol"]}
@@ -303,7 +303,7 @@ export function Featured({ content, referencesHref }: FeaturedProps) {
                 data-suffix=""
                 aria-label={content.stats[3].valueLabel}
               >
-                0
+                100
               </span>
 
               <svg

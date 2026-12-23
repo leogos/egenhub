@@ -234,7 +234,7 @@ export function Testimonials({ content, testimonials }: TestimonialsProps) {
                   const isActive = index === activeIndex;
 
                   return (
-                    <figure
+                    <div
                       key={item.name}
                       id={`testimonial-panel-${index + 1}`}
                       role="tabpanel"
@@ -269,7 +269,7 @@ export function Testimonials({ content, testimonials }: TestimonialsProps) {
                         <p className={styles["testimonials-text"]}>{item.quote}</p>
                       </blockquote>
 
-                      <figcaption className={styles["testimonials-author"]}>
+                      <div className={styles["testimonials-author"]}>
                         <span className={styles["testimonials-avatar"]} aria-hidden="true">
                           {getInitials(item.name)}
                         </span>
@@ -282,8 +282,8 @@ export function Testimonials({ content, testimonials }: TestimonialsProps) {
                             {item.role}
                           </span>
                         </span>
-                      </figcaption>
-                    </figure>
+                      </div>
+                    </div>
                   );
                 })}
               </div>

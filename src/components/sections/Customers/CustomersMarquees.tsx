@@ -57,7 +57,7 @@ function CustomerCard({
   decorative?: boolean;
 }) {
   return (
-    <article className={styles["customer-card"]} data-customers-card>
+    <article className={styles["customer-card"]} role="listitem" data-customers-card>
       <div className={styles["customer-logo"]} data-customers-logo>
         <Image
           src={customer.image}
@@ -65,7 +65,7 @@ function CustomerCard({
             decorative ? "" : content.logoAlt.replace("{name}", customer.name)
           }
           fill
-          sizes="(max-width: 640px) 120px, 160px"
+          sizes="(max-width: 639px) 180px, (max-width: 1023px) 220px, 240px"
         />
       </div>
 

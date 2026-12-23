@@ -23,14 +23,6 @@ export function useTestimonialsAnimation(
       return;
     }
 
-    const header = stage.querySelector<HTMLElement>(
-      "[data-testimonials-header]",
-    );
-    const list = stage.querySelector<HTMLElement>("[data-testimonials-list]");
-    const spotlight = stage.querySelector<HTMLElement>(
-      "[data-testimonials-spotlight]",
-    );
-
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -55,51 +47,6 @@ export function useTestimonialsAnimation(
         },
         0,
       );
-
-      if (header) {
-        timeline.fromTo(
-          header,
-          {
-            autoAlpha: 0,
-          },
-          {
-            autoAlpha: 1,
-            duration: 0.75,
-            ease: "power3.out",
-          },
-          0.12,
-        );
-      }
-
-      if (list) {
-        timeline.fromTo(
-          list,
-          {
-            autoAlpha: 0,
-          },
-          {
-            autoAlpha: 1,
-            duration: 0.75,
-            ease: "power3.out",
-          },
-          0.2,
-        );
-      }
-
-      if (spotlight) {
-        timeline.fromTo(
-          spotlight,
-          {
-            autoAlpha: 0,
-          },
-          {
-            autoAlpha: 1,
-            duration: 0.75,
-            ease: "power3.out",
-          },
-          0.16,
-        );
-      }
 
       ScrollTrigger.create({
         id: "testimonials-hold",
