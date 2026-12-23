@@ -384,7 +384,11 @@
 }
 
 .customers-strip-link {
-  composes: customer-name;
+  color: #17221b;
+  font-size: var(--font-body-small-size);
+  font-weight: var(--font-body-small-weight);
+  line-height: var(--font-body-small-line-height);
+  letter-spacing: var(--font-body-small-letter-spacing);
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
