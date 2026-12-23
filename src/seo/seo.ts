@@ -326,31 +326,12 @@ export function articleStructuredData(post: BlogPost) {
 }
 
 export function getBlogSitemapEntries(): MetadataRoute.Sitemap {
-  return blogPosts.map((post) => {
-    const translations = getBlogTranslations(post);
-    const languages: Record<string, string> = {};
-
-    if (translations.length > 1) {
-      translations.forEach((item) => {
-        languages[item.lang] = absoluteUrl(getBlogPostPath(item));
-      });
-
-      const fallback =
-        translations.find((item) => item.lang === defaultLocale) ??
-        translations[0];
-
-      languages["x-default"] = absoluteUrl(getBlogPostPath(fallback));
-    }
-
-    return {
-      url: absoluteUrl(getBlogPostPath(post)),
-      lastModified: post.updatedAt,
-      changeFrequency: "monthly",
-      priority: 0.6,
-      alternates:
-        translations.length > 1 ? { languages } : undefined,
-    };
-  });
+  return blogPosts.map((post) => ({
+    url: absoluteUrl(getBlogPostPath(post)),
+    lastModified: post.updatedAt,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
 }
 
 export function organizationSchema(): JsonLdObject {
@@ -528,23 +509,11 @@ export function getStaticSitemapEntries(): MetadataRoute.Sitemap {
     if (!page.sitemap.include) return [];
 
     const alternates = getAlternateLocales(page);
-    const languages: Record<string, string> = {};
-
-    if (alternates.length > 1) {
-      alternates.forEach((locale) => {
-        languages[locale] = absoluteUrl(getLocalizedPath(locale, page.route));
-      });
-
-      languages["x-default"] = absoluteUrl(
-        getLocalizedPath(getXDefaultLocale(alternates), page.route),
-      );
-    }
 
     return alternates.map((locale) => ({
       url: absoluteUrl(getLocalizedPath(locale, page.route)),
       changeFrequency: page.sitemap.changeFrequency,
       priority: page.sitemap.priority,
-      alternates: alternates.length > 1 ? { languages } : undefined,
     }));
   });
 }
