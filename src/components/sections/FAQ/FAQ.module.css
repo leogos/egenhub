@@ -36,7 +36,7 @@
 
 .faq-eyebrow {
   display: inline-block;
-  color: var(--color-violet-light);
+  color: var(--color-primary);
   font-size: var(--font-label-size);
   font-weight: var(--font-label-weight);
   line-height: var(--font-label-line-height);
@@ -94,7 +94,7 @@
 
 .faq-number {
   align-self: center;
-  color: var(--color-violet-light);
+  color: var(--color-primary);
   font-size: var(--font-label-size);
   font-weight: var(--font-label-weight);
   line-height: var(--font-label-line-height);

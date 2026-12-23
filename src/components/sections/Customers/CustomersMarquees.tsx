@@ -57,7 +57,7 @@ function CustomerCard({
   decorative?: boolean;
 }) {
   return (
-    <article className={styles["customer-card"]} role="listitem" data-customers-card>
+    <div className={styles["customer-card"]} role="listitem" data-customers-card>
       <div className={styles["customer-logo"]} data-customers-logo>
         <Image
           src={customer.image}
@@ -75,7 +75,7 @@ function CustomerCard({
           {content.categories[customer.category]}
         </p>
       </div>
-    </article>
+    </div>
   );
 }
 
