@@ -60,7 +60,7 @@ export async function GET() {
   const lines = [
     "# eGenHub",
     "",
-    "> İzmir merkezli dijital ajans eGenHub: web tasarımı, SEO-GEO ve sosyal medya yönetimini tek ekipte sunar. Online görüşme herkese açık, yüz yüze görüşme İzmir'de yapılır.",
+    "> eGenHub: web tasarım, sosyal medya yönetimi, SEO, reels ve ürün fotoğrafı çekimi. Bütçenizi veriye dayalı kullanın, hemen teklif alın.",
     "",
     ...languageSection("tr", "Türkçe"),
     "",

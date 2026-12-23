@@ -5,6 +5,7 @@ export type FaqCategoryKey =
   | "services"
   | "websites"
   | "socialMedia"
+  | "seoGeo"
   | "about"
   | "contact";
 
@@ -49,6 +50,13 @@ export function getFaqCategories(dictionary: Dictionary): FaqCategory[] {
       label: categories.socialMedia,
       description: dictionary.socialMedia.faq.description,
       items: dictionary.socialMedia.faq.items,
+    },
+    {
+      key: "seoGeo",
+      anchor: "faq-seo-geo",
+      label: categories.seoGeo,
+      description: dictionary.seoGeo.faq.description,
+      items: dictionary.seoGeo.faq.items,
     },
     {
       key: "about",

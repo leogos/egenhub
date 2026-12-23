@@ -123,7 +123,7 @@ export const tr: Dictionary = {
       {
         question: "Bir web sitesi projesinin fiyatı nasıl belirleniyor?",
         answer:
-          "Her projenin kapsamı ve ihtiyaçları farklı olduğu için fiyatlandırmayı proje özelinde yapıyoruz. Sayfa sayısı, tasarım gereksinimleri, özel işlevler, CMS entegrasyonu ve içerik ihtiyaçları değerlendirilerek teklif hazırlanıyor. Önce ihtiyaçlarınızı netleştiriyor, ardından kapsamı ve maliyeti şeffaf biçimde paylaşıyoruz.",
+          "Hazır web sitesi paketlerimiz var; fiyatları paketler sayfasında yer alıyor. Paketlerin kapsamadığı veya daha özel bir ihtiyacınız varsa, sayfa sayısı, tasarım gereksinimleri, özel işlevler, CMS entegrasyonu ve içerik ihtiyaçları değerlendirilerek projeye özel bir teklif hazırlıyoruz. Önce ihtiyaçlarınızı netleştiriyor, ardından kapsamı ve maliyeti şeffaf biçimde paylaşıyoruz.",
       },
       {
         question: "Bir web sitesi ne kadar sürede tamamlanır?",
@@ -138,7 +138,7 @@ export const tr: Dictionary = {
       {
         question: "Hangi alanlarda hizmet veriyorsunuz?",
         answer:
-          "Web tasarımı ve geliştirme, SEO-GEO ve sosyal medya yönetimi alanlarında çalışıyoruz. Projenizin ihtiyacına göre bu hizmetleri tek başına veya bütünleşik bir dijital çözüm olarak sunabiliyoruz.",
+          "Web tasarımı ve geliştirme, e-ticaret kurulumu, SEO ve GEO, sosyal medya yönetimi, içerik üretimi, reklam yönetimi, fotoğraf ve tanıtım filmi çekimi, marka kimliği ile marka danışmanlığı ve strateji alanlarında hizmet veriyoruz. Hizmetlerimizin tamamını hizmetler sayfamızda bulabilirsiniz. Projenizin ihtiyacına göre bu hizmetleri tek başına veya bütünleşik bir dijital çözüm olarak sunabiliyoruz.",
       },
       {
         question: "Hangi teknolojileri ve platformları kullanıyorsunuz?",
@@ -630,10 +630,46 @@ export const tr: Dictionary = {
     categories: {
       egenhub: "eGenHub",
       services: "Hizmetler",
-      websites: "Websites",
+      websites: "Web Tasarım",
       socialMedia: "Sosyal Medya",
+      seoGeo: "SEO-GEO",
       about: "Hakkımızda",
       contact: "İletişim",
+    },
+  },
+  packagesPage: {
+    faq: {
+      eyebrow: "Paketler",
+      title: "Paketler hakkında merak edilenler.",
+      description:
+        "Paket seçimi, kapsam ve projeye özel teklifler hakkında bilmeniz gerekenler.",
+      items: [
+        {
+          question: "Kaç çeşit paketiniz var ve nelerdir?",
+          answer:
+            "Üç paket grubumuz var: Web Tasarım, Sosyal Medya Yönetimi ve SEO ve GEO. Her grubun kendi sayfasında birden fazla paket seçeneği ve fiyatları yer alır.",
+        },
+        {
+          question: "Paketler arasında nasıl seçim yapmalıyım?",
+          answer:
+            "Seçim ihtiyacınıza bağlıdır: yeni bir web sitesine mi, düzenli sosyal medya yönetimine mi, yoksa arama motoru ve yapay zekâ görünürlüğüne mi öncelik veriyorsunuz? Her paket sayfasında kapsamı inceleyebilir, emin değilseniz bize ulaşarak doğru paketi birlikte belirleyebiliriz.",
+        },
+        {
+          question: "Paketleri birlikte (bütünleşik) alabilir miyim?",
+          answer:
+            "Evet. Web tasarım, sosyal medya yönetimi ve SEO-GEO paketlerini tek başına ya da birlikte planlayabilirsiniz; markanızın ihtiyacına göre bütünleşik bir çözüm oluşturuyoruz.",
+        },
+        {
+          question: "Fiyatlara neler dahil?",
+          answer:
+            "Her paketin kapsamı kendi sayfasında (Web Tasarım, Sosyal Medya, SEO ve GEO) detaylı olarak listelenir. Örneğin web sitesi paketlerinde hosting, SSL sertifikası, mobil uyumlu tasarım ve temel SEO gibi teknik altyapı dahildir; sosyal medya paketleri aylıktır ve belirli sayıda gönderi, reels ve story içerir.",
+        },
+        {
+          question: "Paketler dışında projeye özel teklif alabilir miyim?",
+          answer:
+            "Evet. Özel bir projeniz varsa görüşebiliriz; ihtiyacınızı birlikte netleştirip size özel bir teklif hazırlayalım.",
+        },
+      ],
     },
   },
   about: {

@@ -32,14 +32,14 @@ export const seoPages = {
     sitemap: { include: true, priority: 1, changeFrequency: "monthly" },
     meta: {
       tr: {
-        title: "eGenHub | Web Tasarım, SEO ve Sosyal Medya Ajansı, İzmir",
+        title: "eGenHub | İzmir Reklam Ajansı ve Dijital Pazarlama",
         description:
-          "İzmir merkezli dijital ajans eGenHub: web sitesi, SEO-GEO ve sosyal medya yönetimi tek ekipte. Online görüşme herkese açık, yüz yüze görüşme İzmir'de.",
+          "Web tasarım, sosyal medya yönetimi, SEO, reels ve ürün fotoğrafı çekimi. Bütçenizi veriye dayalı kullanın, hemen teklif alın.",
       },
       en: {
-        title: "eGenHub | Web Design, SEO and Social Media Agency, İzmir",
+        title: "eGenHub | Advertising Agency and Digital Marketing in İzmir",
         description:
-          "İzmir-based digital agency eGenHub: web design, SEO-GEO and social media management in one team, for businesses in Turkey and abroad.",
+          "Web design, social media management, SEO, reels and product photography. Use your budget based on data. Get a quote today.",
       },
     },
   }),
@@ -100,7 +100,7 @@ export const seoPages = {
   packages: definePage({
     route: "/packages",
     breadcrumb: true,
-    structuredData: [],
+    structuredData: ["FAQPage"],
     sitemap: { include: true, priority: 0.8, changeFrequency: "monthly" },
     meta: {
       tr: {

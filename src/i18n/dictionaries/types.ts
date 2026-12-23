@@ -90,9 +90,14 @@ export type FaqPageContent = {
     services: string;
     websites: string;
     socialMedia: string;
+    seoGeo: string;
     about: string;
     contact: string;
   };
+};
+
+export type PackagesPageContent = {
+  faq: FAQContent;
 };
 
 export type WebsitesContent = {
@@ -468,6 +473,7 @@ export type Dictionary = {
   seoGeo: SeoGeoContent;
   about: AboutContent;
   faqPage: FaqPageContent;
+  packagesPage: PackagesPageContent;
   services: ServicesContent;
   contact: ContactContent;
   notFound: NotFoundContent;

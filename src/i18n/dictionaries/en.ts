@@ -126,7 +126,7 @@ export const en: Dictionary = {
       {
         question: "How is the price of a website project determined?",
         answer:
-          "Every project has a different scope and different needs, so we price each one individually. The quote is based on the number of pages, design requirements, custom features, CMS integration and content needs. We first clarify your needs, then share the scope and cost transparently.",
+          "We have ready-made website packages; their prices are listed on our packages page. For anything the packages don't cover, or for a more custom project, we price it individually based on the number of pages, design requirements, custom features, CMS integration and content needs. We first clarify your needs, then share the scope and cost transparently.",
       },
       {
         question: "How long does it take to complete a website?",
@@ -141,7 +141,7 @@ export const en: Dictionary = {
       {
         question: "Which services do you offer?",
         answer:
-          "We work in web design and development, SEO-GEO and social media management. Depending on what your project needs, we can deliver these services individually or as one integrated digital solution.",
+          "We offer web design and development, e-commerce setup, SEO and GEO, social media management, content production, ad management, photo and promotional film production, brand identity, and brand consulting and strategy. You can find our full range of services on our services page. Depending on what your project needs, we can deliver these services individually or as one integrated digital solution.",
       },
       {
         question: "Which technologies and platforms do you use?",
@@ -633,10 +633,46 @@ export const en: Dictionary = {
     categories: {
       egenhub: "eGenHub",
       services: "Services",
-      websites: "Websites",
+      websites: "Website",
       socialMedia: "Social Media",
+      seoGeo: "SEO-GEO",
       about: "About Us",
       contact: "Contact",
+    },
+  },
+  packagesPage: {
+    faq: {
+      eyebrow: "Packages",
+      title: "Questions about our packages.",
+      description:
+        "What to know about choosing a package, scope and custom quotes.",
+      items: [
+        {
+          question: "How many package groups do you offer, and what are they?",
+          answer:
+            "We have three package groups: Website, Social Media Management, and SEO and GEO. Each group's own page lists several package options and their prices.",
+        },
+        {
+          question: "How should I choose between the packages?",
+          answer:
+            "It depends on your priority: a new website, regular social media management, or visibility in search engines and AI tools? You can review the scope on each package page, and if you're not sure, get in touch and we'll help you choose the right one together.",
+        },
+        {
+          question: "Can I combine packages into one integrated solution?",
+          answer:
+            "Yes. You can take website, social media management and SEO-GEO packages on their own or combine them; we build an integrated solution based on your brand's needs.",
+        },
+        {
+          question: "What's included in the price?",
+          answer:
+            "Each package's scope is listed in detail on its own page (Website, Social Media, SEO and GEO). Website packages, for example, include technical essentials like hosting, an SSL certificate, mobile-friendly design and basic SEO; social media packages are monthly and include a set number of posts, reels and stories.",
+        },
+        {
+          question: "Can I get a custom quote outside the packages?",
+          answer:
+            "Yes. If you have a custom project, let's talk; we'll scope it out together and prepare a quote tailored to you.",
+        },
+      ],
     },
   },
   about: {

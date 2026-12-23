@@ -52,8 +52,13 @@ export default async function Page({ params }: PageProps) {
         items={items}
         action={dictionary.services.list.packagesAction}
         actionLabel={dictionary.services.list.packagesActionLabel}
+        faq={dictionary.packagesPage.faq}
       />
-      <JsonLd data={buildStructuredData("packages", lang)} />
+      <JsonLd
+        data={buildStructuredData("packages", lang, {
+          faq: dictionary.packagesPage.faq,
+        })}
+      />
     </>
   );
 }

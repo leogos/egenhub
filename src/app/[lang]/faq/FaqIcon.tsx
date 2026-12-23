@@ -35,6 +35,13 @@ function IconParts({ category }: { category: FaqCategoryKey }) {
           d="M12 20.5s-8.5-5.1-8.5-11a4.6 4.6 0 0 1 8.5-2.4 4.6 4.6 0 0 1 8.5 2.4c0 5.9-8.5 11-8.5 11Z"
         />
       );
+    case "seoGeo":
+      return (
+        <>
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m20 20-4.3-4.3" />
+        </>
+      );
     case "about":
       return (
         <>
